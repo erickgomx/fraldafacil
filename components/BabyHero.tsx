@@ -24,7 +24,7 @@ const rise: Variants = {
 function RollingNumber({ value }: { value: number }) {
   const text = String(value).padStart(2, '0');
   return (
-    <span className="relative block h-8 overflow-hidden font-serif text-2xl text-charcoal-900 tabular-nums">
+    <span className="relative block h-8 overflow-hidden t-metric">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={text}
@@ -182,20 +182,20 @@ export default function BabyHero({
                 : 'bg-gradient-to-b from-dusty-rose-light/90 via-cream-50/80 to-white dark:from-[#29171C] dark:via-[#1D1618] dark:to-[#141210] border-dusty-rose/30 dark:border-dusty-rose/40 shadow-dusty-rose/10'
             }`}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-widest font-semibold mb-3 border border-warm-border dark:border-white/15 bg-white/90 dark:bg-white/10 shadow-subtle text-charcoal-700 dark:text-stone-200">
+            <div className="badge gap-2 px-4 py-1.5 mb-3 border border-warm-border dark:border-white/15 bg-white/90 dark:bg-white/10 shadow-subtle text-charcoal-700 dark:text-stone-200">
               <span className={`w-2 h-2 rounded-full animate-ping ${isBoy ? 'bg-dusty-blue' : 'bg-dusty-rose'}`} />
               <span>{dict.revealedBadge}</span>
             </div>
 
             <span
-              className={`block text-xs sm:text-sm font-mono uppercase tracking-widest font-bold mb-2 ${
+              className={`block text-sm font-semibold mb-2 ${
                 isBoy ? 'text-dusty-blue dark:text-sky-300' : 'text-dusty-rose dark:text-pink-300'
               }`}
             >
               {isBoy ? dict.revealedBoyBanner : dict.revealedGirlBanner}
             </span>
 
-            <h1 className="font-serif text-4xl sm:text-6xl text-charcoal-900 dark:text-[#FAF8F5] font-normal tracking-tight leading-tight mb-3">
+            <h1 className="t-display mb-3">
               {isBoy ? dict.boyArticle : dict.girlArticle}
               <span
                 className={`italic font-medium underline decoration-2 underline-offset-8 ${
@@ -209,7 +209,7 @@ export default function BabyHero({
               {dict.comingSoonSuffix}
             </h1>
 
-            <p className="text-xs sm:text-sm text-charcoal-600 dark:text-stone-300 font-sans max-w-md mx-auto leading-relaxed">
+            <p className="t-body max-w-md mx-auto">
               {dict.revealedParentsLineStart}{' '}
               <strong className="font-medium text-charcoal-900 dark:text-[#FAF8F5]">
                 {parentsNames}
@@ -220,7 +220,7 @@ export default function BabyHero({
         ) : (
           <>
             <motion.div variants={rise} className="mb-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-white/10 backdrop-blur-sm border border-warm-border dark:border-white/15 text-charcoal-600 dark:text-stone-300 text-xs font-mono uppercase tracking-wider shadow-subtle">
+              <div className="badge gap-2 px-3.5 py-1 bg-white/90 dark:bg-white/10 backdrop-blur-sm border border-warm-border dark:border-white/15 text-charcoal-600 dark:text-stone-300 shadow-subtle">
                 <span className="relative flex w-1.5 h-1.5">
                   <span className="absolute inset-0 rounded-full bg-terracotta animate-pulse-ring" />
                   <span className="relative w-1.5 h-1.5 rounded-full bg-terracotta" />
@@ -231,7 +231,7 @@ export default function BabyHero({
 
             <motion.h1
               variants={rise}
-              className="font-serif text-3xl sm:text-5xl text-charcoal-900 dark:text-[#FAF8F5] font-normal tracking-tight leading-tight mb-4"
+              className="t-display mb-4"
             >
               {boyName && girlName ? (
                 <>
@@ -255,7 +255,7 @@ export default function BabyHero({
 
             <motion.p
               variants={rise}
-              className="text-xs sm:text-sm text-charcoal-600 dark:text-stone-300 max-w-lg mx-auto leading-relaxed font-sans mb-8"
+              className="t-body max-w-lg mx-auto mb-8"
             >
               {localizeDefaultStoryMessage(storyMessage, locale) || dict.defaultStory}
             </motion.p>
@@ -283,8 +283,8 @@ export default function BabyHero({
 
         <motion.div variants={rise}>
           {timeLeft ? (
-            <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 max-w-md mx-auto border border-warm-border shadow-card">
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-charcoal-500 uppercase tracking-widest mb-4">
+            <div className="card bg-white/90 backdrop-blur-sm p-6 max-w-md mx-auto">
+              <div className="flex items-center justify-center gap-1.5 t-caption font-semibold mb-4">
                 <Clock className="w-3.5 h-3.5 text-charcoal-500" />
                 <span>{dict.countdownTitle}</span>
               </div>
@@ -300,7 +300,7 @@ export default function BabyHero({
                     className="bg-cream-50/80 rounded-xl p-2.5 text-center border border-warm-border/60"
                   >
                     <RollingNumber value={unit.value} />
-                    <span className="text-[10px] font-mono text-charcoal-500 uppercase">
+                    <span className="t-caption">
                       {unit.label}
                     </span>
                   </div>
@@ -308,7 +308,7 @@ export default function BabyHero({
               </div>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-charcoal-600 bg-white py-2 px-4 rounded-lg border border-warm-border shadow-subtle">
+            <div className="card inline-flex items-center gap-2 t-caption font-medium py-2 px-4 rounded-full">
               <Calendar className="w-3.5 h-3.5 text-charcoal-500" />
               <span>{t(dict.celebrationDate, { date: formatEventDate(eventDate) })}</span>
             </div>

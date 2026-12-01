@@ -35,13 +35,13 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
         transition={{ duration: 0.8, ease: EASE }}
         className="text-center mb-10"
       >
-        <span className="text-[11px] font-mono uppercase tracking-widest text-charcoal-500 block mb-1">
+        <span className="t-hand block mb-1">
           {dict.eyebrow}
         </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal">
+        <h2 className="t-h2">
           {dict.title}
         </h2>
-        <p className="text-xs sm:text-sm text-charcoal-500 mt-1 font-sans">
+        <p className="t-body mt-1">
           {dict.subtitle}
         </p>
       </motion.div>
@@ -52,17 +52,17 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="bg-white rounded-2xl p-10 text-center border border-warm-border shadow-subtle max-w-md mx-auto"
+          className="card p-8 sm:p-10 text-center max-w-md mx-auto"
         >
-          <p className="font-serif text-lg text-charcoal-800 font-normal mb-1">
+          <p className="t-h3 mb-1">
             {dict.emptyTitle}
           </p>
-          <p className="text-xs text-charcoal-500 font-sans mb-5 max-w-xs mx-auto">
+          <p className="t-body mb-5 max-w-xs mx-auto">
             {dict.emptySubtitle}
           </p>
           <button
             onClick={onOpenGiftModal}
-            className="py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle"
+            className="btn btn-md btn-primary"
           >
             {dict.emptyButton}
           </button>
@@ -78,15 +78,15 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
               viewport={{ once: true, margin: '-40px' }}
               whileHover={{ y: -4, transition: { duration: 0.35, ease: EASE } }}
               transition={{ duration: 0.7, ease: EASE, delay: (i % 2) * 0.08 }}
-              className="bg-white p-6 rounded-2xl border border-warm-border shadow-subtle flex flex-col justify-between transition-[box-shadow,border-color] duration-500 hover:shadow-lift hover:border-stone-300"
+              className="card p-5 sm:p-6 flex flex-col justify-between transition-[box-shadow,border-color] duration-500 hover:shadow-lift hover:border-stone-300"
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
-                    <h4 className="font-serif text-base text-charcoal-900 font-medium">
+                    <h4 className="t-h3">
                       {item.name}
                     </h4>
-                    <span className="text-[11px] font-mono text-charcoal-400">
+                    <span className="t-caption">
                       {formatDate(item.createdAt, {
                         day: '2-digit',
                         month: 'short',
@@ -97,7 +97,7 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
 
                   {item.order?.pollGuess && (
                     <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+                      className={`badge border ${
                         item.order.pollGuess === 'BOY'
                           ? 'bg-dusty-blue-light border-dusty-blue/30 text-dusty-blue'
                           : 'bg-dusty-rose-light border-dusty-rose/30 text-dusty-rose'
@@ -108,7 +108,7 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
                   )}
                 </div>
 
-                <p className="text-xs sm:text-[13px] text-charcoal-700 leading-relaxed font-sans bg-cream-50/70 p-3.5 rounded-xl border border-warm-border/50">
+                <p className="text-sm text-charcoal-700 leading-relaxed bg-cream-50/70 p-3.5 rounded-xl border border-warm-border/50">
                   &ldquo;{item.message}&rdquo;
                 </p>
               </div>

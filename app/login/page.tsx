@@ -63,27 +63,27 @@ function LoginForm() {
   return (
     <>
       <BrandLoader visible={loading} fullScreen minDurationMs={500} />
-      <div className="bg-white rounded-2xl p-8 shadow-subtle border border-warm-border">
-        <h1 className="font-serif text-xl font-normal text-charcoal-900 mb-6">
+      <div className="card p-8">
+        <h1 className="t-h1 mb-6">
           {dict.cardTitle}
         </h1>
 
         {resetSuccess && (
-          <div className="mb-5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-sans flex items-start gap-2.5">
+          <div className="mb-5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <span>{dict.resetSuccess}</span>
           </div>
         )}
 
         {error && (
-          <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-xs font-sans">
+          <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+            <label className="field-label">
               {dict.emailLabel}
             </label>
             <div className="relative">
@@ -94,19 +94,19 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={dict.emailPlaceholder}
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                className="field-input pl-9"
               />
             </div>
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block text-[11px] font-mono uppercase text-charcoal-500">
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="field-label mb-0">
                 {dict.passwordLabel}
               </label>
               <Link
                 href="/recuperar-senha"
-                className="text-[11px] font-sans text-charcoal-500 hover:text-charcoal-900 underline underline-offset-2 transition"
+                className="text-xs text-charcoal-500 hover:text-charcoal-900 underline underline-offset-2 transition"
               >
                 {dict.forgotPassword}
               </Link>
@@ -119,7 +119,7 @@ function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                className="field-input pl-9"
               />
             </div>
           </div>
@@ -127,21 +127,21 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2 disabled:opacity-60"
+            className="btn btn-md btn-primary w-full"
           >
             {loading ? (
               <span>{dict.submitting}</span>
             ) : (
               <>
                 <span>{dict.submit}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>
         </form>
 
         <div className="mt-6 pt-5 border-t border-warm-border/60 text-center">
-          <p className="text-xs text-charcoal-500 font-sans">
+          <p className="t-body">
             {dict.noAccountPrompt}{' '}
             <Link href="/cadastro" className="font-medium text-charcoal-900 underline underline-offset-2">
               {dict.createAccountLink}
@@ -168,14 +168,14 @@ export default function LoginPage() {
           <Link href="/" className="inline-flex items-center gap-2 mb-2 group">
             <BrandLogo size="md" />
           </Link>
-          <p className="text-xs text-charcoal-500 font-sans mt-2">
+          <p className="t-body mt-2">
             {dict.pageSubtitle}
           </p>
         </div>
 
         <Suspense
           fallback={
-            <div className="bg-white rounded-2xl p-12 border border-warm-border flex items-center justify-center">
+            <div className="card p-12 flex items-center justify-center">
               <BrandLoader fullScreen={false} />
             </div>
           }
@@ -183,7 +183,7 @@ export default function LoginPage() {
           <LoginForm />
         </Suspense>
 
-        <div className="mt-8 text-center text-[11px] text-charcoal-400 space-x-3">
+        <div className="mt-8 text-center text-xs text-charcoal-400 space-x-3">
           <Link href="/termos" className="hover:text-charcoal-700 transition-colors">
             {dict.terms}
           </Link>

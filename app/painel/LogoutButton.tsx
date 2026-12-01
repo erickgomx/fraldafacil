@@ -26,7 +26,7 @@ export default function LogoutButton() {
       onClick={handleLogout}
       title={dict.signOutTitle}
       aria-label={dict.signOutAria}
-      className="w-8 h-8 rounded-lg border border-warm-border/80 bg-white/80 hover:bg-dusty-rose-light hover:text-dusty-rose hover:border-dusty-rose/30 text-charcoal-600 shrink-0 flex items-center justify-center transition cursor-pointer"
+      className="w-9 h-9 rounded-lg border border-warm-border/80 bg-white/80 hover:bg-dusty-rose-light hover:text-dusty-rose hover:border-dusty-rose/30 text-charcoal-600 shrink-0 flex items-center justify-center transition cursor-pointer"
     >
       <LogOut className="w-4 h-4" />
     </button>

@@ -819,13 +819,13 @@ export default function AdminDashboardClient({
   return (
     <div className="space-y-6 pb-12">
       {/* Cabeçalho e recorte de período */}
-      <section className="bg-white rounded-2xl p-5 sm:p-7 border border-warm-border shadow-subtle">
+      <section className="card p-5 sm:p-7">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal-900">
+            <h1 className="t-h1">
               {copy.header.title}
             </h1>
-            <p className="text-sm text-charcoal-500 mt-1 max-w-2xl">
+            <p className="t-body mt-1 max-w-2xl">
               {copy.header.subtitle}
             </p>
           </div>
@@ -835,10 +835,10 @@ export default function AdminDashboardClient({
               type="button"
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-warm-border bg-white hover:bg-cream-100 text-charcoal-800 text-xs sm:text-sm font-medium transition disabled:opacity-50"
+              className="btn btn-md btn-secondary"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 text-charcoal-500 ${isRefreshing ? 'animate-spin' : ''}`}
+                className={`w-4 h-4 text-charcoal-500 ${isRefreshing ? 'animate-spin' : ''}`}
               />
               <span>{isRefreshing ? copy.header.refreshing : copy.header.refresh}</span>
             </button>
@@ -846,10 +846,10 @@ export default function AdminDashboardClient({
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-warm-border bg-white hover:bg-cream-100 text-charcoal-800 text-xs sm:text-sm font-medium transition"
+              className="btn btn-md btn-secondary"
               title={copy.header.exportCsvTitle}
             >
-              <Download className="w-3.5 h-3.5 text-charcoal-500" />
+              <Download className="w-4 h-4 text-charcoal-500" />
               <span>{copy.header.exportCsv}</span>
             </button>
 
@@ -857,17 +857,17 @@ export default function AdminDashboardClient({
               type="button"
               onClick={handleExportPDF}
               disabled={isExportingPDF}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs sm:text-sm font-medium transition disabled:opacity-50"
+              className="btn btn-md btn-primary"
               title={copy.header.exportPdfTitle}
             >
-              <FileText className="w-3.5 h-3.5" />
+              <FileText className="w-4 h-4" />
               <span>{isExportingPDF ? copy.header.exportingPdf : copy.header.exportPdf}</span>
             </button>
           </div>
         </div>
 
         <div className="mt-5 pt-5 border-t border-warm-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <span className="text-xs font-medium text-charcoal-500">
+          <span className="t-caption font-medium">
             {copy.header.periodRangeLabel}
           </span>
 
@@ -896,16 +896,16 @@ export default function AdminDashboardClient({
       {/* Faixa unificada de resumo financeiro */}
       <section
         id="relatorios-financeiros"
-        className="bg-white rounded-2xl border border-warm-border shadow-subtle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-warm-border"
+        className="card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-warm-border"
       >
         <div className="p-5 sm:p-6">
-          <span className="text-xs font-medium text-charcoal-500 block">
+          <span className="t-caption font-medium block">
             {t(copy.kpis.totalRaisedWithPeriod, { period: currentPeriodData.label })}
           </span>
-          <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block mt-1.5">
+          <strong className="t-metric block mt-1.5">
             {formatBRL(currentPeriodData.gross)}
           </strong>
-          <p className="text-xs text-charcoal-500 mt-1.5">
+          <p className="t-caption mt-1.5">
             {copy.kpis.averageTicketLabel}{' '}
             <span className="font-medium text-charcoal-800 tabular-nums">
               {formatBRL(metrics.averageTicket)}
@@ -915,49 +915,49 @@ export default function AdminDashboardClient({
 
         <div className="p-5 sm:p-6 sm:border-l lg:border-l-0 border-warm-border">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-charcoal-500">
+            <span className="t-caption font-medium">
               {copy.kpis.platformEarnings}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">
               {copy.kpis.platformFeeRate}
             </span>
           </div>
-          <strong className="font-serif text-2xl sm:text-3xl font-semibold text-emerald-700 tabular-nums block mt-1.5">
+          <strong className="t-metric text-emerald-700 block mt-1.5">
             {formatBRL(currentPeriodData.earnings)}
           </strong>
-          <p className="text-xs text-charcoal-500 mt-1.5">{copy.kpis.netProfitLabel}</p>
+          <p className="t-caption mt-1.5">{copy.kpis.netProfitLabel}</p>
         </div>
 
         <div className="p-5 sm:p-6 sm:border-t lg:border-t-0 border-warm-border">
-          <span className="text-xs font-medium text-charcoal-500 block">
+          <span className="t-caption font-medium block">
             {copy.kpis.parentsNet}
           </span>
-          <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block mt-1.5">
+          <strong className="t-metric block mt-1.5">
             {formatBRL(metrics.totalParentsNet)}
           </strong>
-          <p className="text-xs text-charcoal-500 mt-1.5">{copy.kpis.netPayoutLabel}</p>
+          <p className="t-caption mt-1.5">{copy.kpis.netPayoutLabel}</p>
         </div>
 
         <div className="p-5 sm:p-6 sm:border-t sm:border-l lg:border-t-0 lg:border-l-0 border-warm-border">
-          <span className="text-xs font-medium text-charcoal-500 block">
+          <span className="t-caption font-medium block">
             {copy.kpis.gatewayFee}
           </span>
-          <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block mt-1.5">
+          <strong className="t-metric block mt-1.5">
             {formatBRL(metrics.totalGatewayFee)}
           </strong>
-          <p className="text-xs text-charcoal-500 mt-1.5">{copy.kpis.gatewayRatesLabel}</p>
+          <p className="t-caption mt-1.5">{copy.kpis.gatewayRatesLabel}</p>
         </div>
       </section>
 
       {/* Indicadores operacionais sem caixas aninhadas */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Conversão de pedidos */}
-        <div className="bg-white border border-warm-border rounded-2xl p-5 sm:p-6 shadow-subtle flex flex-col justify-between gap-4">
+        <div className="card p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-serif text-lg font-medium text-charcoal-900">
+            <h2 className="t-h3">
               {copy.panels.funnelTitle}
             </h2>
-            <span className="text-xs font-medium text-charcoal-500 tabular-nums">
+            <span className="t-caption font-medium tabular-nums">
               {t(copy.panels.funnelApprovedPct, { pct: metrics.conversionRate.toFixed(1) })}
             </span>
           </div>
@@ -1001,29 +1001,29 @@ export default function AdminDashboardClient({
 
             <div className="grid grid-cols-3 gap-2 pt-1 divide-x divide-warm-border/70">
               <div className="pr-2 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs text-charcoal-500 min-w-0">
+                <div className="flex items-center gap-1.5 t-caption min-w-0">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                   <span className="truncate">{copy.panels.funnelApproved}</span>
                 </div>
-                <strong className="font-serif text-xl font-medium text-charcoal-900 tabular-nums block mt-1">
+                <strong className="font-sans text-xl font-semibold text-charcoal-900 tabular-nums block mt-1">
                   {metrics.approvedOrdersCount}
                 </strong>
               </div>
               <div className="px-2 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs text-charcoal-500 min-w-0">
+                <div className="flex items-center gap-1.5 t-caption min-w-0">
                   <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
                   <span className="truncate">{copy.panels.funnelPending}</span>
                 </div>
-                <strong className="font-serif text-xl font-medium text-charcoal-900 tabular-nums block mt-1">
+                <strong className="font-sans text-xl font-semibold text-charcoal-900 tabular-nums block mt-1">
                   {metrics.pendingOrdersCount}
                 </strong>
               </div>
               <div className="pl-2 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs text-charcoal-500 min-w-0">
+                <div className="flex items-center gap-1.5 t-caption min-w-0">
                   <span className="w-2 h-2 rounded-full bg-rose-400 shrink-0" />
                   <span className="truncate">{copy.panels.funnelCanceled}</span>
                 </div>
-                <strong className="font-serif text-xl font-medium text-charcoal-900 tabular-nums block mt-1">
+                <strong className="font-sans text-xl font-semibold text-charcoal-900 tabular-nums block mt-1">
                   {metrics.rejectedOrdersCount}
                 </strong>
               </div>
@@ -1032,12 +1032,12 @@ export default function AdminDashboardClient({
         </div>
 
         {/* Métodos de pagamento e taxa */}
-        <div className="bg-white border border-warm-border rounded-2xl p-5 sm:p-6 shadow-subtle">
-          <h2 className="font-serif text-lg font-medium text-charcoal-900 mb-3">
+        <div className="card p-5 sm:p-6">
+          <h2 className="t-h3 mb-3">
             {copy.panels.methodsTitle}
           </h2>
 
-          <div className="divide-y divide-warm-border/70 text-xs sm:text-sm">
+          <div className="divide-y divide-warm-border/70 text-sm">
             <div className="py-2.5 flex items-center justify-between gap-2">
               <span className="text-charcoal-600">
                 {t(copy.panels.methodsPix, { count: metrics.pixOrdersCount })}
@@ -1073,33 +1073,33 @@ export default function AdminDashboardClient({
         </div>
 
         {/* Base da plataforma */}
-        <div className="bg-white border border-warm-border rounded-2xl p-5 sm:p-6 shadow-subtle flex flex-col justify-between">
-          <h2 className="font-serif text-lg font-medium text-charcoal-900 mb-4">
+        <div className="card p-5 sm:p-6 flex flex-col justify-between">
+          <h2 className="t-h3 mb-4">
             {copy.panels.communityTitle}
           </h2>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-4">
             <div>
-              <span className="text-xs text-charcoal-500 block">{copy.panels.communityUsers}</span>
-              <strong className="font-serif text-2xl font-medium text-charcoal-900 tabular-nums block mt-0.5">
+              <span className="t-caption block">{copy.panels.communityUsers}</span>
+              <strong className="t-metric block mt-0.5">
                 {metrics.totalUsers}
               </strong>
             </div>
 
             <div>
-              <span className="text-xs text-charcoal-500 block">{copy.panels.communityEvents}</span>
-              <strong className="font-serif text-2xl font-medium text-charcoal-900 tabular-nums block mt-0.5">
+              <span className="t-caption block">{copy.panels.communityEvents}</span>
+              <strong className="t-metric block mt-0.5">
                 {metrics.totalEvents}
               </strong>
             </div>
 
             <div className="pt-3 border-t border-warm-border/70">
-              <span className="text-xs text-charcoal-500 block">
+              <span className="t-caption block">
                 {copy.panels.communityMpConnected}
               </span>
-              <strong className="font-serif text-xl font-medium text-emerald-700 tabular-nums block mt-0.5">
+              <strong className="font-sans text-xl font-semibold text-emerald-700 tabular-nums block mt-0.5">
                 {metrics.mpConnectedCount}{' '}
-                <span className="font-sans text-xs font-normal text-charcoal-500">
+                <span className="t-caption font-normal">
                   (
                   {metrics.totalEvents > 0
                     ? Math.round((metrics.mpConnectedCount / metrics.totalEvents) * 100)
@@ -1110,10 +1110,10 @@ export default function AdminDashboardClient({
             </div>
 
             <div className="pt-3 border-t border-warm-border/70">
-              <span className="text-xs text-charcoal-500 block">
+              <span className="t-caption block">
                 {copy.panels.communityMessagesAndPolls}
               </span>
-              <strong className="font-serif text-xl font-medium text-charcoal-900 tabular-nums block mt-0.5">
+              <strong className="font-sans text-xl font-semibold text-charcoal-900 tabular-nums block mt-0.5">
                 {metrics.totalGuestMessages} / {metrics.totalPollVotes}
               </strong>
             </div>
@@ -1124,14 +1124,14 @@ export default function AdminDashboardClient({
       {/* Gráfico de evolução de arrecadação */}
       <section
         id="evolucao-receita"
-        className="bg-white border border-warm-border rounded-2xl p-5 sm:p-7 shadow-subtle"
+        className="card p-5 sm:p-7"
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div>
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900">
+            <h2 className="t-h3">
               {t(copy.chart.title, { period: currentPeriodData.label })}
             </h2>
-            <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5">{copy.chart.subtitle}</p>
+            <p className="t-body mt-0.5">{copy.chart.subtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
             <span className="flex items-center gap-1.5 text-charcoal-700">
@@ -1149,17 +1149,17 @@ export default function AdminDashboardClient({
           {/* Linhas de grade de fundo */}
           <div className="absolute inset-x-0 top-6 h-48 flex flex-col justify-between pointer-events-none opacity-60">
             <div className="border-b border-dashed border-warm-border w-full flex justify-end">
-              <span className="text-[11px] tabular-nums text-charcoal-400 -mt-2.5 bg-white px-1">
+              <span className="text-xs tabular-nums text-charcoal-400 -mt-2.5 bg-white px-1">
                 {formatBRL(maxChartValue)}
               </span>
             </div>
             <div className="border-b border-dashed border-warm-border w-full flex justify-end">
-              <span className="text-[11px] tabular-nums text-charcoal-400 -mt-2.5 bg-white px-1">
+              <span className="text-xs tabular-nums text-charcoal-400 -mt-2.5 bg-white px-1">
                 {formatBRL(maxChartValue / 2)}
               </span>
             </div>
             <div className="border-b border-dashed border-warm-border w-full flex justify-end">
-              <span className="text-[11px] tabular-nums text-charcoal-400 -mt-2.5 bg-white px-1">
+              <span className="text-xs tabular-nums text-charcoal-400 -mt-2.5 bg-white px-1">
                 {formatBRL(0)}
               </span>
             </div>
@@ -1229,11 +1229,11 @@ export default function AdminDashboardClient({
                 {computedChartData.map((pt, idx) => (
                   <div key={idx} className="flex-1 min-w-[16px] text-center">
                     {idx % labelInterval === 0 ? (
-                      <span className="text-[11px] tabular-nums text-charcoal-400 block truncate">
+                      <span className="text-xs tabular-nums text-charcoal-400 block truncate">
                         {pt.label}
                       </span>
                     ) : (
-                      <span className="text-[11px] block opacity-0 select-none">--</span>
+                      <span className="text-xs block opacity-0 select-none">--</span>
                     )}
                   </div>
                 ))}
@@ -1242,7 +1242,7 @@ export default function AdminDashboardClient({
           </div>
 
           {currentPeriodData.gross === 0 && (
-            <div className="text-center py-4 px-3 text-xs text-charcoal-500 mt-3 bg-cream-50 rounded-xl border border-warm-border/70">
+            <div className="text-center py-4 px-3 text-sm text-charcoal-500 mt-3 bg-cream-50 rounded-xl border border-warm-border/70">
               {copy.chart.emptyPeriodPrefix}{' '}
               <strong className="text-charcoal-700">{currentPeriodData.label.toLowerCase()}</strong>.
               {ordersList.some((o) => o.status === 'PENDING') && (
@@ -1260,22 +1260,22 @@ export default function AdminDashboardClient({
       {/* Ranking dos chás */}
       <section
         id="top-eventos"
-        className="bg-white border border-warm-border rounded-2xl shadow-subtle overflow-hidden"
+        className="card overflow-hidden"
       >
         <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-warm-border/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900">
+            <h2 className="t-h3">
               {copy.topEvents.title}
             </h2>
-            <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5">{copy.topEvents.subtitle}</p>
+            <p className="t-body mt-0.5">{copy.topEvents.subtitle}</p>
           </div>
-          <span className="text-xs text-charcoal-500 tabular-nums shrink-0">
+          <span className="t-caption tabular-nums shrink-0">
             {t(copy.topEvents.monitoredCount, { count: topEvents.length })}
           </span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
+          <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
               <tr className="border-b border-warm-border/70 text-xs font-medium text-charcoal-500 bg-cream-50/50">
                 <th className="py-3 px-4">{copy.topEvents.columns.rank}</th>
@@ -1314,7 +1314,7 @@ export default function AdminDashboardClient({
                     </span>
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-cream-100 text-charcoal-700">
+                    <span className="badge bg-cream-100 text-charcoal-700">
                       {translateEventType(ev.eventType)}
                     </span>
                   </td>
@@ -1358,17 +1358,17 @@ export default function AdminDashboardClient({
       {/* Auditoria geral de pedidos */}
       <section
         id="transacoes-gerais"
-        className="bg-white border border-warm-border rounded-2xl shadow-subtle overflow-hidden"
+        className="card overflow-hidden"
       >
         <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-warm-border/70 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <div>
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900">
+            <h2 className="t-h3">
               {copy.audit.title}
             </h2>
-            <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5">{copy.audit.subtitle}</p>
+            <p className="t-body mt-0.5">{copy.audit.subtitle}</p>
           </div>
 
-          <div className="text-xs text-charcoal-500 md:text-right">
+          <div className="t-caption md:text-right">
             <span className="tabular-nums font-medium text-charcoal-700">
               {t(copy.audit.showingCount, {
                 shown: filteredOrders.length,
@@ -1389,7 +1389,7 @@ export default function AdminDashboardClient({
         <div className="px-5 sm:px-6 py-4 border-b border-warm-border/60 bg-cream-50/40 space-y-4">
           {feedback && (
             <div
-              className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs sm:text-sm transition-all ${
+              className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 text-sm transition-all ${
                 feedback.type === 'success'
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                   : feedback.type === 'info'
@@ -1410,7 +1410,7 @@ export default function AdminDashboardClient({
               <button
                 type="button"
                 onClick={() => setFeedback(null)}
-                className="text-charcoal-400 hover:text-charcoal-700 p-1 text-base font-bold leading-none cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-charcoal-400 hover:text-charcoal-700 text-base font-bold leading-none cursor-pointer"
               >
                 ×
               </button>
@@ -1425,7 +1425,7 @@ export default function AdminDashboardClient({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={copy.audit.searchPlaceholder}
-                className="w-full pl-10 pr-4 py-2 rounded-xl border border-warm-border bg-white text-charcoal-900 placeholder:text-charcoal-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-charcoal-900/10 focus:border-charcoal-400"
+                className="field-input pl-10 pr-4"
               />
             </div>
 
@@ -1443,7 +1443,7 @@ export default function AdminDashboardClient({
                       | 'CHARGED_BACK'
                   )
                 }
-                className="w-full px-3 py-2 rounded-xl border border-warm-border text-xs sm:text-sm bg-white text-charcoal-800 focus:outline-none focus:ring-2 focus:ring-charcoal-900/10 focus:border-charcoal-400"
+                className="field-input"
               >
                 <option value="ALL">{copy.audit.statusOptions.ALL}</option>
                 <option value="APPROVED">{copy.audit.statusOptions.APPROVED}</option>
@@ -1460,7 +1460,7 @@ export default function AdminDashboardClient({
                 onChange={(e) =>
                   setMethodFilter(e.target.value as 'ALL' | 'PIX' | 'CREDIT_CARD')
                 }
-                className="w-full px-3 py-2 rounded-xl border border-warm-border text-xs sm:text-sm bg-white text-charcoal-800 focus:outline-none focus:ring-2 focus:ring-charcoal-900/10 focus:border-charcoal-400"
+                className="field-input"
               >
                 <option value="ALL">{copy.audit.methodOptions.ALL}</option>
                 <option value="PIX">{copy.audit.methodOptions.PIX}</option>
@@ -1502,7 +1502,7 @@ export default function AdminDashboardClient({
                       </span>
                       <ExternalLink className="w-3 h-3 text-charcoal-400 group-hover:text-terracotta" />
                     </Link>
-                    <span className="text-[11px] text-charcoal-400 block">
+                    <span className="text-xs text-charcoal-400 block">
                       /{ord.eventSlug}
                     </span>
                   </td>
@@ -1510,12 +1510,12 @@ export default function AdminDashboardClient({
                     <span className="font-medium text-charcoal-900 block truncate max-w-[140px]">
                       {ord.payerName}
                     </span>
-                    <span className="text-[11px] text-charcoal-400 block truncate max-w-[140px]">
+                    <span className="text-xs text-charcoal-400 block truncate max-w-[140px]">
                       {ord.payerEmail}
                     </span>
                   </td>
                   <td className="py-3.5 px-3.5 whitespace-nowrap">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-cream-100 text-charcoal-700">
+                    <span className="badge bg-cream-100 text-charcoal-700">
                       {ord.paymentMethod === 'PIX'
                         ? copy.audit.methods.PIX
                         : copy.audit.methods.CREDIT_CARD}
@@ -1533,7 +1533,7 @@ export default function AdminDashboardClient({
                   <td className="py-3.5 px-3.5">
                     {ord.status === 'APPROVED' ? (
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">
                           <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                           {copy.audit.statuses.APPROVED}
                         </span>
@@ -1541,11 +1541,11 @@ export default function AdminDashboardClient({
                           type="button"
                           onClick={() => handleVerifyPayment(ord.id)}
                           disabled={verifyingId === ord.id}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white hover:bg-cream-100 text-charcoal-600 border border-warm-border transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                          className="btn btn-sm btn-secondary"
                           title={copy.audit.actions.syncTitle}
                         >
                           <RefreshCw
-                            className={`w-2.5 h-2.5 ${
+                            className={`w-4 h-4 ${
                               verifyingId === ord.id ? 'animate-spin text-terracotta' : 'text-charcoal-400'
                             }`}
                           />
@@ -1558,7 +1558,7 @@ export default function AdminDashboardClient({
                       </div>
                     ) : ord.status === 'PENDING' ? (
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                        <span className="badge bg-amber-50 text-amber-700 border border-amber-200">
                           <Clock className="w-3 h-3 text-amber-600" />
                           {copy.audit.statuses.PENDING}
                         </span>
@@ -1566,11 +1566,11 @@ export default function AdminDashboardClient({
                           type="button"
                           onClick={() => handleVerifyPayment(ord.id)}
                           disabled={verifyingId === ord.id}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white hover:bg-cream-100 text-charcoal-800 border border-warm-border transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                          className="btn btn-sm btn-secondary"
                           title={copy.audit.actions.verifyTitle}
                         >
                           <RefreshCw
-                            className={`w-2.5 h-2.5 ${
+                            className={`w-4 h-4 ${
                               verifyingId === ord.id ? 'animate-spin text-terracotta' : 'text-charcoal-500'
                             }`}
                           />
@@ -1582,17 +1582,17 @@ export default function AdminDashboardClient({
                         </button>
                       </div>
                     ) : ord.status === 'REFUNDED' ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                      <span className="badge bg-amber-50 text-amber-800 border border-amber-200">
                         <XCircle className="w-3 h-3 text-amber-600" />
                         {copy.audit.statuses.REFUNDED}
                       </span>
                     ) : ord.status === 'CHARGED_BACK' ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-100 text-rose-800 border border-rose-300">
+                      <span className="badge bg-rose-100 text-rose-800 border border-rose-300">
                         <XCircle className="w-3 h-3 text-rose-700" />
                         {copy.audit.statuses.CHARGED_BACK}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">
+                      <span className="badge bg-rose-50 text-rose-700 border border-rose-200">
                         <XCircle className="w-3 h-3 text-rose-600" />
                         {translateOrderStatus(ord.status)}
                       </span>

@@ -18,7 +18,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         return (
           <div
             key={idx}
-            className="rounded-2xl bg-white border border-warm-border overflow-hidden transition shadow-subtle"
+            className="card overflow-hidden transition"
           >
             <button
               type="button"
@@ -26,7 +26,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               onClick={() => setOpenFaq(isOpen ? null : idx)}
               className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream-50/60 transition cursor-pointer"
             >
-              <span className="font-serif text-base sm:text-lg text-charcoal-900">
+              <span className="t-h3">
                 {item.q}
               </span>
               <span className="w-8 h-8 rounded-full bg-cream-100 dark:bg-stone-800 text-terracotta dark:text-[#E3A088] flex items-center justify-center shrink-0">
@@ -39,7 +39,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               </span>
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 text-sm text-charcoal-600 leading-relaxed border-t border-warm-border/40 pt-3">
+              <div className="px-6 pb-5 t-body border-t border-warm-border/40 pt-3">
                 {item.a}
               </div>
             )}

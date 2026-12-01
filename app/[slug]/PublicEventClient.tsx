@@ -104,16 +104,16 @@ export default function PublicEventClient({
               onClick={handleShare}
               aria-label={copiedLink ? dict.linkCopiedDesktop : dict.shareDesktop}
               title={copiedLink ? dict.linkCopiedDesktop : dict.shareDesktop}
-              className="inline-flex items-center justify-center sm:justify-start gap-1.5 w-8 h-8 px-0 sm:w-auto sm:h-auto sm:py-1.5 sm:px-3.5 rounded-lg text-xs font-medium bg-white hover:bg-stone-50 border border-warm-border text-charcoal-700 shadow-subtle transition active:scale-[0.98] whitespace-nowrap shrink-0"
+              className="btn btn-sm btn-secondary w-9 px-0 sm:w-auto sm:px-4 shrink-0"
             >
               {copiedLink ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-stone-900" />
+                  <Check className="w-4 h-4 text-charcoal-900" />
                   <span className="hidden sm:inline">{dict.linkCopiedDesktop}</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="w-3.5 h-3.5 text-charcoal-400" />
+                  <Share2 className="w-4 h-4 text-charcoal-500" />
                   <span className="hidden sm:inline">{dict.shareDesktop}</span>
                 </>
               )}
@@ -152,39 +152,39 @@ export default function PublicEventClient({
       {event.raffleEnabled && (
         <section className="max-w-3xl mx-auto px-6 mt-8">
           {event.raffleDrawnAt && event.raffleWinnerName && event.raffleWinnerTicket ? (
-            <div className="rounded-2xl bg-white border border-warm-border shadow-subtle p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div className="card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div className="flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
                   <Trophy className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-terracotta block">
+                  <span className="text-xs font-semibold text-terracotta block">
                     {dict.raffleDrawnEyebrow}
                   </span>
-                  <p className="font-serif text-lg text-charcoal-900 font-medium">
+                  <p className="t-h3">
                     {t(dict.raffleWinnerCongratulation, { winner: event.raffleWinnerName })}
                   </p>
                   {event.rafflePrize && (
-                    <p className="text-xs text-charcoal-500 font-sans">
+                    <p className="t-body">
                       {t(dict.rafflePrizePrefix, { prize: event.rafflePrize })}
                     </p>
                   )}
                 </div>
               </div>
-              <span className="px-3.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-mono text-xs font-semibold tabular-nums shrink-0">
+              <span className="badge px-3.5 py-1.5 bg-charcoal-900 text-white tabular-nums shrink-0">
                 Nº #{String(event.raffleWinnerTicket).padStart(3, '0')}
               </span>
             </div>
           ) : (
-            <div className="rounded-2xl bg-white/90 border border-warm-border shadow-subtle p-5 flex items-center gap-3.5">
+            <div className="card p-5 flex items-center gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-cream-100 border border-warm-border text-terracotta flex items-center justify-center shrink-0">
                 <Ticket className="w-5 h-5" />
               </div>
               <div className="text-left">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-terracotta block">
+                <span className="text-xs font-semibold text-terracotta block">
                   {dict.raffleActiveEyebrow}
                 </span>
-                <p className="text-xs sm:text-sm text-charcoal-700 font-sans leading-relaxed">
+                <p className="t-body">
                   {dict.raffleActiveBefore}{' '}
                   <strong className="font-semibold text-charcoal-900">
                     {dict.raffleActiveHighlight}
@@ -215,10 +215,10 @@ export default function PublicEventClient({
               <Clock className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-800 block font-semibold">
+              <span className="text-xs font-semibold text-amber-800 block">
                 {dict.mpPendingTitle}
               </span>
-              <p className="text-xs sm:text-sm text-amber-950/85 font-sans leading-relaxed mt-0.5">
+              <p className="text-sm text-amber-950/85 leading-relaxed mt-0.5">
                 {event.eventType !== 'FRALDA' ? dict.mpPendingWithPoll : dict.mpPendingNoPoll}
               </p>
             </div>
@@ -256,7 +256,7 @@ export default function PublicEventClient({
         }}
       />
 
-      <footer className="mt-24 py-8 border-t border-warm-border/60 bg-cream-100/50 text-center text-xs text-charcoal-500 font-sans">
+      <footer className="mt-24 py-8 border-t border-warm-border/60 bg-cream-100/50 text-center t-caption">
         <p>
           {t(dict.footerPrefix, { parents: event.parentsNames })}{' '}
           <Link href="/" className="font-serif text-charcoal-800 underline underline-offset-2">

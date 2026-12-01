@@ -98,22 +98,22 @@ export default function GenderPoll({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.8, ease: EASE }}
-        className="bg-white rounded-2xl p-6 sm:p-8 border border-warm-border shadow-card"
+        className="card p-6 sm:p-8"
       >
         <div className="text-center mb-6">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-charcoal-500 block mb-1">
+          <span className="t-hand block mb-1">
             {dict.eyebrow}
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl text-charcoal-900 font-normal">
+          <h2 className="t-h2">
             {isRevealed ? dict.titleRevealed : dict.titleOpen}
           </h2>
-          <p className="text-xs text-charcoal-500 mt-1 font-sans">
+          <p className="t-body mt-1">
             {isRevealed ? dict.subtitleRevealed : dict.subtitleOpen}
           </p>
         </div>
 
         <div className="mb-8">
-          <div className="flex justify-between items-baseline text-xs font-mono mb-2">
+          <div className="flex justify-between items-baseline text-xs mb-2">
             <span className="text-dusty-blue font-medium flex items-center gap-1.5">
               <span>{dict.boy}</span>
               <span className="text-charcoal-500 tabular-nums font-normal">
@@ -145,25 +145,25 @@ export default function GenderPoll({
         </div>
 
         {isRevealed ? (
-          <div className="p-3.5 rounded-xl bg-cream-50 border border-warm-border text-center text-xs text-charcoal-600 font-sans">
+          <div className="p-3.5 rounded-xl bg-cream-50 border border-warm-border text-center t-body">
             {dict.closedNotice}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               onClick={() => handleOpenVoteModal('BOY')}
-              className="py-3 px-4 rounded-xl font-medium text-xs bg-dusty-blue-light border border-dusty-blue/30 text-dusty-blue hover:bg-dusty-blue/20 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.98] transition-all duration-300 flex flex-col items-center justify-center gap-0.5"
+              className="py-3 px-4 rounded-xl font-medium text-sm bg-dusty-blue-light border border-dusty-blue/30 text-dusty-blue hover:bg-dusty-blue/20 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.98] transition-all duration-300 flex flex-col items-center justify-center gap-0.5"
             >
               <span className="font-semibold">{dict.cheerBoy}</span>
-              {boyName && <span className="text-[11px] font-serif italic text-dusty-blue/90">({boyName})</span>}
+              {boyName && <span className="text-xs italic text-dusty-blue/90">({boyName})</span>}
             </button>
 
             <button
               onClick={() => handleOpenVoteModal('GIRL')}
-              className="py-3 px-4 rounded-xl font-medium text-xs bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose hover:bg-dusty-rose/20 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.98] transition-all duration-300 flex flex-col items-center justify-center gap-0.5"
+              className="py-3 px-4 rounded-xl font-medium text-sm bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose hover:bg-dusty-rose/20 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.98] transition-all duration-300 flex flex-col items-center justify-center gap-0.5"
             >
               <span className="font-semibold">{dict.cheerGirl}</span>
-              {girlName && <span className="text-[11px] font-serif italic text-dusty-rose/90">({girlName})</span>}
+              {girlName && <span className="text-xs italic text-dusty-rose/90">({girlName})</span>}
             </button>
           </div>
         )}
@@ -174,9 +174,9 @@ export default function GenderPoll({
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="mt-4 p-3 rounded-lg bg-cream-50 border border-warm-border text-charcoal-700 text-xs font-sans flex items-center justify-center gap-2 text-center"
+              className="mt-4 p-3 rounded-xl bg-cream-50 border border-warm-border text-charcoal-700 text-sm flex items-center justify-center gap-2 text-center"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-stone-700" />
+              <CheckCircle2 className="w-4 h-4 text-charcoal-700" />
               <span>{dict.voteSuccess}</span>
             </motion.div>
           )}
@@ -199,13 +199,13 @@ export default function GenderPoll({
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ duration: 0.4, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full shadow-elevated border border-warm-border"
+              className="card p-6 sm:p-8 max-w-sm w-full shadow-elevated"
             >
               <div className="text-center mb-6">
-                <span className="text-xs font-mono uppercase tracking-wider text-charcoal-400 block mb-1">
+                <span className="t-caption font-semibold block mb-1">
                   {dict.modalEyebrow}
                 </span>
-                <h3 className="font-serif text-xl text-charcoal-900 font-normal">
+                <h3 className="t-h3">
                   {dict.modalBetPrefix}{' '}
                   {selectedGuess === 'BOY'
                     ? boyName
@@ -215,14 +215,14 @@ export default function GenderPoll({
                     ? `${dict.girl} (${girlName})`
                     : dict.girl}
                 </h3>
-                <p className="text-xs text-charcoal-500 mt-1 font-sans">
+                <p className="t-body mt-1">
                   {dict.modalSubtitle}
                 </p>
               </div>
 
               <form onSubmit={handleFreeVote} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                  <label className="field-label">
                     {dict.modalNameLabel}
                   </label>
                   <div className="relative">
@@ -233,7 +233,7 @@ export default function GenderPoll({
                       value={voterName}
                       onChange={(e) => setVoterName(e.target.value)}
                       placeholder={dict.modalNamePlaceholder}
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                      className="field-input pl-9"
                     />
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export default function GenderPoll({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition"
+                    className="btn btn-md btn-primary w-full"
                   >
                     {loading ? dict.modalSubmitting : dict.modalSubmit}
                   </button>
@@ -254,7 +254,7 @@ export default function GenderPoll({
                         setIsModalOpen(false);
                         onOpenPixModalWithGuess(selectedGuess);
                       }}
-                      className="w-full py-2.5 px-4 rounded-lg font-medium text-charcoal-700 bg-cream-100 hover:bg-cream-200/80 border border-warm-border text-xs transition"
+                      className="btn btn-md btn-secondary w-full"
                     >
                       {dict.modalVoteAndGift}
                     </button>
@@ -263,7 +263,7 @@ export default function GenderPoll({
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="w-full py-1.5 text-xs text-charcoal-400 hover:text-charcoal-600 transition"
+                    className="btn btn-sm btn-ghost w-full"
                   >
                     {dict.modalCancel}
                   </button>

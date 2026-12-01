@@ -191,10 +191,10 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-warm-border">
         <div>
-          <h1 className="font-serif text-2xl font-medium text-charcoal-900">
+          <h1 className="t-h1">
             {dict.pageTitle}
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-500 font-sans mt-1">
+          <p className="t-body mt-1">
             {dict.pageSubtitle}
           </p>
         </div>
@@ -202,7 +202,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl font-medium text-xs sm:text-sm bg-charcoal-900 text-white hover:bg-charcoal-800 transition shadow-subtle self-start sm:self-auto shrink-0"
+          className="btn btn-md btn-primary self-start sm:self-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>{dict.newGiftButton}</span>
@@ -239,7 +239,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
           ))}
         </div>
 
-        <span className="text-xs text-charcoal-500">
+        <span className="t-caption">
           {t(dict.activeCount, { count: activeGiftsCount })}
         </span>
       </div>
@@ -250,10 +250,10 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
           return (
             <div
               key={item.id}
-              className={`bg-white rounded-2xl p-4 border transition flex flex-col justify-between ${
+              className={`card p-4 transition flex flex-col justify-between ${
                 item.active
-                  ? 'border-warm-border shadow-subtle'
-                  : 'border-warm-border/60 opacity-65 bg-cream-50/50'
+                  ? ''
+                  : 'border-warm-border/60 opacity-65 bg-cream-50/50 shadow-none'
               }`}
             >
               <div>
@@ -268,16 +268,16 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                     }}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-2.5 left-2.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-charcoal-700 border border-warm-border/60">
+                  <span className="badge absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm text-charcoal-700 border border-warm-border/60">
                     {dict.categories[item.category as keyof typeof dict.categories] ?? item.category}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => handleToggleActive(item.id, item.active)}
-                    className={`absolute top-2.5 right-2.5 text-[11px] px-2.5 py-0.5 rounded-full transition border ${
+                    className={`badge absolute top-2.5 right-2.5 transition border ${
                       item.active
-                        ? 'bg-emerald-50/95 text-emerald-800 border-emerald-200 font-medium'
+                        ? 'bg-emerald-50/95 text-emerald-800 border-emerald-200'
                         : 'bg-stone-100/95 text-charcoal-600 border-stone-200'
                     }`}
                   >
@@ -285,10 +285,10 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                   </button>
                 </div>
 
-                <h3 className="font-serif text-base font-medium text-charcoal-900 line-clamp-1">
+                <h3 className="t-h3 line-clamp-1">
                   {localizedGift.title}
                 </h3>
-                <p className="text-xs text-charcoal-500 mt-1 line-clamp-2 leading-relaxed">
+                <p className="t-body mt-1 line-clamp-2">
                   {localizedGift.description || dict.defaultDescription}
                 </p>
               </div>
@@ -303,9 +303,9 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                     type="button"
                     onClick={() => openEditModal(item)}
                     title={dict.editTitle}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-charcoal-700 bg-cream-50 hover:bg-cream-100 border border-warm-border transition"
+                    className="btn btn-sm btn-secondary"
                   >
-                    <Pencil className="w-3.5 h-3.5" />
+                    <Pencil className="w-4 h-4" />
                     <span>{dict.editButton}</span>
                   </button>
 
@@ -313,7 +313,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                     type="button"
                     onClick={() => handleDelete(item.id)}
                     title={dict.deleteTitle}
-                    className="w-8 h-8 rounded-lg text-charcoal-400 hover:text-dusty-rose hover:bg-dusty-rose-light/60 flex items-center justify-center transition"
+                    className="w-9 h-9 rounded-lg text-charcoal-400 hover:text-dusty-rose hover:bg-dusty-rose-light/60 flex items-center justify-center transition"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -326,34 +326,34 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-900/40 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl p-6 sm:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-card border border-warm-border relative">
+          <div className="card p-6 sm:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto relative">
             <button
               type="button"
               onClick={() => {
                 setIsModalOpen(false);
                 resetForm();
               }}
-              className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-cream-100 text-charcoal-600 flex items-center justify-center hover:bg-cream-200 transition"
+              className="absolute top-4 right-4 w-9 h-9 rounded-lg bg-cream-100 text-charcoal-600 flex items-center justify-center hover:bg-cream-200 transition"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <h2 className="font-serif text-xl font-medium text-charcoal-900 mb-1">
+            <h2 className="t-h3 mb-1">
               {editingGift ? dict.modalEditTitle : dict.modalCreateTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-charcoal-500 mb-5">
+            <p className="t-body mb-5">
               {editingGift ? dict.modalEditSubtitle : dict.modalCreateSubtitle}
             </p>
 
             {formError && (
-              <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-dusty-rose/10 border border-dusty-rose/30 text-xs text-dusty-rose">
+              <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-dusty-rose/10 border border-dusty-rose/30 text-sm text-dusty-rose">
                 {formError}
               </div>
             )}
 
             <form onSubmit={handleSaveGift} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                <label className="field-label">
                   {dict.fieldTitleLabel}
                 </label>
                 <input
@@ -362,12 +362,12 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={dict.fieldTitlePlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                  className="field-input"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                <label className="field-label">
                   {dict.fieldDescriptionLabel}
                 </label>
                 <input
@@ -375,13 +375,13 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder={dict.fieldDescriptionPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                  className="field-input"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                  <label className="field-label">
                     {dict.fieldPriceLabel}
                   </label>
                   <input
@@ -392,12 +392,12 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder={dict.fieldPricePlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm font-semibold text-charcoal-900 tabular-nums focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                    className="field-input font-semibold tabular-nums"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                  <label className="field-label">
                     {dict.fieldCategoryLabel}
                   </label>
                   <select
@@ -405,7 +405,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                     onChange={(e) =>
                       handleCategoryChange(e.target.value as 'fraldas' | 'higiene' | 'brincadeiras')
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900 bg-white"
+                    className="field-input"
                   >
                     <option value="fraldas">{dict.categories.fraldas}</option>
                     <option value="higiene">{dict.categories.higiene}</option>
@@ -416,10 +416,10 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-xs font-medium text-charcoal-700">
+                  <label className="field-label mb-0">
                     {dict.fieldPhotoLabel}
                   </label>
-                  <span className="text-xs text-charcoal-500">{selectedGalleryOption.label}</span>
+                  <span className="t-caption">{selectedGalleryOption.label}</span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -455,7 +455,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                           )}
                         </div>
                         <div className="px-2 py-1.5 bg-white">
-                          <span className="block text-[11px] font-medium text-charcoal-800 truncate">
+                          <span className="block text-xs font-medium text-charcoal-800 truncate">
                             {option.label}
                           </span>
                         </div>
@@ -464,7 +464,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                   })}
                 </div>
 
-                <p className="text-xs text-charcoal-400 mt-2">
+                <p className="t-caption mt-2">
                   {dict.occasionPrefix} {selectedGalleryOption.occasion}
                 </p>
               </div>
@@ -472,7 +472,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-charcoal-900 text-white hover:bg-charcoal-800 transition shadow-subtle mt-2 disabled:opacity-60"
+                className="btn btn-md btn-primary w-full mt-2"
               >
                 {loading
                   ? dict.savingButton

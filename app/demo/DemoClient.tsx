@@ -111,7 +111,7 @@ export default function DemoClient() {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-stone-700 shrink-0" />
-            <span className="text-xs font-mono text-charcoal-700">
+            <span className="text-xs font-medium text-charcoal-700">
               {dict.topBanner}
             </span>
           </div>
@@ -119,10 +119,10 @@ export default function DemoClient() {
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Link
               href="/cadastro"
-              className="py-1 px-3.5 rounded-lg text-xs font-medium bg-charcoal-900 text-white hover:bg-charcoal-800 transition flex items-center gap-1.5 shadow-subtle shrink-0"
+              className="btn btn-sm btn-primary shrink-0"
             >
               <span>{dict.createShower}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
             <LanguageSwitcher size="sm" />
             <ThemeToggle size="sm" />
@@ -131,8 +131,8 @@ export default function DemoClient() {
       </div>
 
       <div className="max-w-2xl mx-auto px-6 pt-4">
-        <div className="bg-white rounded-xl p-3 border border-warm-border shadow-subtle flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-1.5 font-mono text-charcoal-500">
+        <div className="card p-3 sm:px-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="t-caption font-medium flex items-center gap-1.5">
             <Eye className="w-3.5 h-3.5 text-charcoal-400" />
             <span>{dict.simulatorLabel}</span>
           </div>
@@ -141,7 +141,7 @@ export default function DemoClient() {
             <button
               type="button"
               onClick={() => handleToggleReveal('BOY')}
-              className={`py-1 px-2.5 rounded text-[11px] font-medium transition ${
+              className={`py-1 px-2.5 rounded-lg text-xs font-medium transition ${
                 revealedGender === 'BOY'
                   ? 'bg-dusty-blue text-white'
                   : 'bg-dusty-blue-light text-dusty-blue hover:bg-dusty-blue/20'
@@ -153,7 +153,7 @@ export default function DemoClient() {
             <button
               type="button"
               onClick={() => handleToggleReveal('GIRL')}
-              className={`py-1 px-2.5 rounded text-[11px] font-medium transition ${
+              className={`py-1 px-2.5 rounded-lg text-xs font-medium transition ${
                 revealedGender === 'GIRL'
                   ? 'bg-dusty-rose text-white'
                   : 'bg-dusty-rose-light text-dusty-rose hover:bg-dusty-rose/20'
@@ -165,7 +165,7 @@ export default function DemoClient() {
             <button
               type="button"
               onClick={handleSimulateRaffleDraw}
-              className={`py-1 px-2.5 rounded text-[11px] font-medium transition inline-flex items-center gap-1 ${
+              className={`py-1 px-2.5 rounded-lg text-xs font-medium transition inline-flex items-center gap-1 ${
                 demoRaffleDrawn
                   ? 'bg-terracotta text-white'
                   : 'bg-cream-100 text-terracotta border border-terracotta/30 hover:bg-terracotta/10'
@@ -182,7 +182,7 @@ export default function DemoClient() {
                   handleToggleReveal(null);
                   setDemoRaffleDrawn(false);
                 }}
-                className="py-1 px-2 rounded text-[11px] font-mono text-charcoal-500 hover:text-charcoal-800 flex items-center gap-1"
+                className="py-1 px-2 rounded-lg text-xs font-medium text-charcoal-500 hover:text-charcoal-800 flex items-center gap-1"
                 title={dict.resetTitle}
               >
                 <RefreshCw className="w-3 h-3" />
@@ -215,37 +215,37 @@ export default function DemoClient() {
 
       <section className="max-w-3xl mx-auto px-6 mt-8">
         {demoRaffleDrawn ? (
-          <div className="rounded-2xl bg-white border border-warm-border shadow-subtle p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div className="flex items-center gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
                 <Trophy className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-terracotta block">
+                <span className="text-xs font-semibold text-terracotta block">
                   {publicDict.raffleDrawnEyebrow}
                 </span>
-                <p className="font-serif text-lg text-charcoal-900 font-medium">
+                <p className="t-h3">
                   {t(publicDict.raffleWinnerCongratulation, { winner: dict.raffleWinnerName })}
                 </p>
-                <p className="text-xs text-charcoal-500 font-sans">
+                <p className="t-body">
                   {t(publicDict.rafflePrizePrefix, { prize: dict.rafflePrize })}
                 </p>
               </div>
             </div>
-            <span className="px-3.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-mono text-xs font-semibold tabular-nums shrink-0">
+            <span className="badge px-3.5 py-1.5 bg-charcoal-900 text-white tabular-nums shrink-0">
               Nº #012
             </span>
           </div>
         ) : (
-          <div className="rounded-2xl bg-white/90 border border-warm-border shadow-subtle p-5 flex items-center gap-3.5">
+          <div className="card p-5 flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-cream-100 border border-warm-border text-terracotta flex items-center justify-center shrink-0">
               <Ticket className="w-5 h-5" />
             </div>
             <div className="text-left">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-terracotta block">
+              <span className="text-xs font-semibold text-terracotta block">
                 {publicDict.raffleActiveEyebrow}
               </span>
-              <p className="text-xs sm:text-sm text-charcoal-700 font-sans leading-relaxed">
+              <p className="t-body">
                 {publicDict.raffleActiveBefore}{' '}
                 <strong className="font-semibold text-charcoal-900">
                   {publicDict.raffleActiveHighlight}
@@ -308,19 +308,19 @@ export default function DemoClient() {
         }}
       />
 
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-md w-[92%] bg-charcoal-900 text-white p-3.5 rounded-xl shadow-elevated border border-charcoal-800 flex items-center justify-between gap-3">
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-md w-[92%] bg-charcoal-900 text-white p-3.5 rounded-2xl shadow-elevated border border-charcoal-800 flex items-center justify-between gap-3">
         <div className="truncate pr-2">
-          <span className="font-serif text-sm font-medium block">
+          <span className="font-sans text-sm font-semibold block">
             {dict.floatingTitle}
           </span>
-          <span className="text-[11px] text-stone-400 font-sans block truncate">
+          <span className="text-xs text-stone-400 block truncate">
             {dict.floatingSubtitle}
           </span>
         </div>
 
         <Link
           href="/cadastro"
-          className="shrink-0 py-2 px-3.5 rounded-lg text-xs font-medium bg-cream-50 text-charcoal-900 hover:bg-white transition"
+          className="btn btn-sm shrink-0 bg-cream-50 text-charcoal-900 hover:bg-white"
         >
           {dict.floatingCta}
         </Link>

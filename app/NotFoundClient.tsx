@@ -24,19 +24,19 @@ export default function NotFoundClient() {
           <BrandLogo size="md" />
         </Link>
 
-        <div className="bg-white rounded-2xl p-8 sm:p-10 border border-warm-border shadow-subtle space-y-4">
+        <div className="card p-8 sm:p-10 space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-cream-100 border border-warm-border text-charcoal-700 mx-auto flex items-center justify-center">
             <Search className="w-5 h-5" />
           </div>
 
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-terracotta block mb-1">
+            <span className="t-eyebrow block mb-1.5">
               {dict.codeLabel}
             </span>
-            <h1 className="font-serif text-2xl sm:text-3xl font-normal text-charcoal-900">
+            <h1 className="t-h1">
               {dict.title}
             </h1>
-            <p className="text-xs sm:text-sm text-charcoal-500 font-sans mt-2 leading-relaxed">
+            <p className="t-body mt-2">
               {dict.description}
             </p>
           </div>
@@ -44,18 +44,18 @@ export default function NotFoundClient() {
           <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
             <Link
               href="/"
-              className="py-2.5 px-4 rounded-xl text-xs font-semibold bg-charcoal-900 text-white hover:bg-charcoal-800 transition shadow-subtle inline-flex items-center justify-center gap-1.5"
+              className="btn btn-md btn-primary"
             >
-              <Home className="w-3.5 h-3.5" />
+              <Home className="w-4 h-4" />
               <span>{dict.goHome}</span>
             </Link>
 
             <Link
               href="/demo"
-              className="py-2.5 px-4 rounded-xl text-xs font-medium bg-cream-50 text-charcoal-800 border border-warm-border hover:bg-cream-100 transition inline-flex items-center justify-center gap-1.5"
+              className="btn btn-md btn-secondary"
             >
               <span>{dict.viewDemo}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

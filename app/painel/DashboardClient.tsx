@@ -297,7 +297,7 @@ export default function DashboardClient({
   return (
     <div className="space-y-6">
       {/* Cabeçalho do evento */}
-      <section className="bg-white rounded-2xl p-5 sm:p-7 border border-warm-border shadow-subtle">
+      <section className="card p-5 sm:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -324,10 +324,10 @@ export default function DashboardClient({
               </Link>
             </div>
 
-            <h1 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal-900">
+            <h1 className="t-h1">
               {pageTitle}
             </h1>
-            <p className="text-sm text-charcoal-500 font-sans">
+            <p className="t-body">
               {t(dict.subtitleGreeting, { parents: event.parentsNames })}
             </p>
           </div>
@@ -338,7 +338,7 @@ export default function DashboardClient({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setSharedInvite(true)}
-              className="py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold text-xs sm:text-sm transition shadow-subtle inline-flex items-center gap-2"
+              className="btn btn-md bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-subtle"
             >
               <MessageCircle className="w-4 h-4" />
               <span>{dict.shareWhatsApp}</span>
@@ -347,7 +347,7 @@ export default function DashboardClient({
             <button
               type="button"
               onClick={copyPublicLink}
-              className="py-2.5 px-4 rounded-xl bg-white hover:bg-cream-100 text-charcoal-800 border border-warm-border font-medium text-xs sm:text-sm transition inline-flex items-center gap-2"
+              className="btn btn-md btn-secondary"
             >
               {copiedLink ? (
                 <>
@@ -367,9 +367,9 @@ export default function DashboardClient({
 
       {/* Primeiros passos guiados */}
       {showSetupChecklist && (
-        <section className="bg-white rounded-2xl border border-warm-border shadow-subtle overflow-hidden">
+        <section className="card overflow-hidden">
           <div className="px-5 sm:px-6 py-4 border-b border-warm-border/70 flex items-center justify-between gap-2">
-            <h2 className="font-serif text-lg font-medium text-charcoal-900">
+            <h2 className="t-h3">
               {dict.checklist.title}
             </h2>
             <span className="text-xs font-medium text-charcoal-500">
@@ -394,7 +394,7 @@ export default function DashboardClient({
                   <h3 className="text-sm font-medium text-charcoal-900">
                     {event.mpConnected ? dict.checklist.mpTitleDone : dict.checklist.mpTitlePending}
                   </h3>
-                  <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+                  <p className="t-body mt-0.5">
                     {event.mpConnected ? dict.checklist.mpDescDone : dict.checklist.mpDescPending}
                   </p>
                 </div>
@@ -403,7 +403,7 @@ export default function DashboardClient({
               {!event.mpConnected && (
                 <Link
                   href="/painel/configuracoes?tab=payments"
-                  className="py-2 px-4 rounded-xl bg-[#009EE3] hover:bg-[#0082ba] text-white font-semibold text-xs sm:text-sm transition shadow-subtle text-center shrink-0 self-start sm:self-center"
+                  className="btn btn-md bg-[#009EE3] hover:bg-[#0082ba] text-white shadow-subtle shrink-0 self-start sm:self-center"
                 >
                   {dict.checklist.mpCta}
                 </Link>
@@ -420,7 +420,7 @@ export default function DashboardClient({
                   <h3 className="text-sm font-medium text-charcoal-900">
                     {dict.checklist.customizeTitle}
                   </h3>
-                  <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+                  <p className="t-body mt-0.5">
                     {dict.checklist.customizeDesc}
                   </p>
                 </div>
@@ -429,13 +429,13 @@ export default function DashboardClient({
               <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
                 <Link
                   href="/painel/configuracoes?tab=page"
-                  className="py-2 px-3.5 rounded-xl text-xs font-medium border border-warm-border bg-white hover:bg-cream-100 text-charcoal-800 transition"
+                  className="btn btn-sm btn-secondary"
                 >
                   {dict.checklist.customizeCtaPage}
                 </Link>
                 <Link
                   href="/painel/presentes"
-                  className="py-2 px-3.5 rounded-xl text-xs font-medium border border-warm-border bg-white hover:bg-cream-100 text-charcoal-800 transition"
+                  className="btn btn-sm btn-secondary"
                 >
                   {dict.checklist.customizeCtaGifts}
                 </Link>
@@ -458,7 +458,7 @@ export default function DashboardClient({
                   <h3 className="text-sm font-medium text-charcoal-900">
                     {dict.checklist.shareTitle}
                   </h3>
-                  <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+                  <p className="t-body mt-0.5">
                     {dict.checklist.shareDesc}
                   </p>
                 </div>
@@ -469,7 +469,7 @@ export default function DashboardClient({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setSharedInvite(true)}
-                className="py-2 px-4 rounded-xl text-xs font-semibold border border-warm-border bg-cream-50 hover:bg-cream-100 text-charcoal-800 transition shrink-0 self-start sm:self-center"
+                className="btn btn-sm btn-secondary shrink-0 self-start sm:self-center"
               >
                 {dict.checklist.shareCta}
               </a>
@@ -479,12 +479,12 @@ export default function DashboardClient({
       )}
 
       {/* Faixa unificada de resumo */}
-      <section className="bg-white rounded-2xl border border-warm-border shadow-subtle grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-warm-border/80">
+      <section className="card grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-warm-border/80">
         <div className="p-5 sm:p-6">
           <span className="text-xs font-medium text-charcoal-500 block mb-1.5">
             {dict.summary.receivedLabel}
           </span>
-          <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block">
+          <strong className="t-metric block">
             {formatCurrency(metrics.netAmount)}
           </strong>
           <p className="text-xs text-charcoal-500 mt-1.5">
@@ -504,7 +504,7 @@ export default function DashboardClient({
             <span className="text-xs font-medium text-charcoal-500 block mb-1.5">
               {dict.summary.giftsLabel}
             </span>
-            <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block">
+            <strong className="t-metric block">
               {metrics.totalOrders}
             </strong>
           </div>
@@ -522,7 +522,7 @@ export default function DashboardClient({
               <span className="text-xs font-medium text-charcoal-500 block mb-1.5">
                 {dict.summary.messagesLabel}
               </span>
-              <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block">
+              <strong className="t-metric block">
                 {metrics.totalMessages ?? 0}
               </strong>
             </div>
@@ -539,7 +539,7 @@ export default function DashboardClient({
               <span className="text-xs font-medium text-charcoal-500 block mb-1.5">
                 {dict.summary.pollLabel}
               </span>
-              <strong className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tabular-nums block">
+              <strong className="t-metric block">
                 {metrics.totalVotes}
               </strong>
             </div>
@@ -550,18 +550,18 @@ export default function DashboardClient({
 
       {/* Bolão & Revelação segura em 2 etapas */}
       {event.eventType !== 'FRALDA' && (
-        <section className="bg-white rounded-2xl p-5 sm:p-7 border border-warm-border shadow-subtle space-y-5">
+        <section className="card p-5 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900">
+              <h2 className="t-h3">
                 {dict.poll.title}
               </h2>
-              <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5">{dict.poll.subtitle}</p>
+              <p className="t-body mt-0.5">{dict.poll.subtitle}</p>
             </div>
 
             {revealed && (
               <span
-                className={`py-1.5 px-3 rounded-full text-xs font-medium border self-start sm:self-auto shrink-0 ${
+                className={`badge border py-1 px-3 self-start sm:self-auto shrink-0 ${
                   revealed === 'BOY'
                     ? 'bg-dusty-blue-light border-dusty-blue/30 text-dusty-blue'
                     : 'bg-dusty-rose-light border-dusty-rose/30 text-dusty-rose'
@@ -582,7 +582,7 @@ export default function DashboardClient({
           </div>
 
           <div className="space-y-2">
-            <div className="flex justify-between items-baseline text-xs sm:text-sm gap-2">
+            <div className="flex justify-between items-baseline text-sm gap-2">
               <span className="text-dusty-blue font-medium">
                 {t(dict.poll.boyVotesLabel, {
                   votes: metrics.boyVotes,
@@ -609,13 +609,13 @@ export default function DashboardClient({
           </div>
 
           <div className="pt-1 space-y-3">
-            <p className="text-xs font-medium text-charcoal-600">{dict.poll.revealPrompt}</p>
+            <p className="text-sm font-medium text-charcoal-600">{dict.poll.revealPrompt}</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <button
                 type="button"
                 onClick={() => setPendingReveal('BOY')}
                 disabled={loadingGender || revealed === 'BOY'}
-                className={`py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition border flex flex-col items-center justify-center ${
+                className={`py-2.5 px-4 rounded-xl text-sm font-medium transition border flex flex-col items-center justify-center ${
                   revealed === 'BOY'
                     ? 'bg-dusty-blue text-white border-dusty-blue shadow-subtle'
                     : 'bg-dusty-blue-light/70 text-dusty-blue border-dusty-blue/30 hover:bg-dusty-blue/15'
@@ -623,7 +623,7 @@ export default function DashboardClient({
               >
                 <span>{dict.poll.revealBoyBtn}</span>
                 {event.boyName && (
-                  <span className="text-xs opacity-90 font-serif italic">({event.boyName})</span>
+                  <span className="text-xs opacity-90 italic">({event.boyName})</span>
                 )}
               </button>
 
@@ -631,7 +631,7 @@ export default function DashboardClient({
                 type="button"
                 onClick={() => setPendingReveal('GIRL')}
                 disabled={loadingGender || revealed === 'GIRL'}
-                className={`py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition border flex flex-col items-center justify-center ${
+                className={`py-2.5 px-4 rounded-xl text-sm font-medium transition border flex flex-col items-center justify-center ${
                   revealed === 'GIRL'
                     ? 'bg-dusty-rose text-white border-dusty-rose shadow-subtle'
                     : 'bg-dusty-rose-light/70 text-dusty-rose border-dusty-rose/30 hover:bg-dusty-rose/15'
@@ -639,7 +639,7 @@ export default function DashboardClient({
               >
                 <span>{dict.poll.revealGirlBtn}</span>
                 {event.girlName && (
-                  <span className="text-xs opacity-90 font-serif italic">({event.girlName})</span>
+                  <span className="text-xs opacity-90 italic">({event.girlName})</span>
                 )}
               </button>
 
@@ -647,7 +647,7 @@ export default function DashboardClient({
                 type="button"
                 onClick={() => setPendingReveal('HIDE')}
                 disabled={loadingGender || !revealed}
-                className="py-2.5 px-4 rounded-xl text-xs sm:text-sm text-charcoal-600 bg-cream-50 hover:bg-cream-100 border border-warm-border transition disabled:opacity-45"
+                className="py-2.5 px-4 rounded-xl text-sm font-medium text-charcoal-600 bg-cream-50 hover:bg-cream-100 border border-warm-border transition disabled:opacity-45"
               >
                 {dict.poll.keepSecretBtn}
               </button>
@@ -655,7 +655,7 @@ export default function DashboardClient({
 
             {pendingReveal && (
               <div className="p-4 rounded-xl bg-cream-50 border border-warm-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs sm:text-sm text-charcoal-800">
+                <p className="text-sm text-charcoal-800">
                   {pendingReveal === 'BOY'
                     ? dict.poll.confirmRevealBoy
                     : pendingReveal === 'GIRL'
@@ -667,7 +667,7 @@ export default function DashboardClient({
                     type="button"
                     disabled={loadingGender}
                     onClick={handleConfirmReveal}
-                    className="py-2 px-4 rounded-lg text-xs font-semibold bg-charcoal-900 text-white hover:bg-charcoal-800 transition disabled:opacity-50"
+                    className="btn btn-sm btn-primary"
                   >
                     {dict.poll.confirmActionBtn}
                   </button>
@@ -675,7 +675,7 @@ export default function DashboardClient({
                     type="button"
                     disabled={loadingGender}
                     onClick={() => setPendingReveal(null)}
-                    className="py-2 px-3 rounded-lg text-xs font-medium bg-white border border-warm-border text-charcoal-600 hover:bg-cream-100 transition"
+                    className="btn btn-sm btn-secondary"
                   >
                     {dict.poll.cancelBtn}
                   </button>
@@ -689,7 +689,7 @@ export default function DashboardClient({
               <button
                 type="button"
                 onClick={() => setShowPollVoters((prev) => !prev)}
-                className="w-full flex items-center justify-between text-xs sm:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition py-1"
+                className="w-full flex items-center justify-between text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition py-1"
               >
                 <span className="inline-flex items-center gap-2">
                   <Users className="w-4 h-4 text-charcoal-500" />
@@ -762,7 +762,7 @@ export default function DashboardClient({
 
                   <div className="max-h-64 overflow-y-auto divide-y divide-warm-border/60 rounded-xl border border-warm-border/80 px-3.5">
                     {filteredPollVotes.length === 0 ? (
-                      <p className="py-4 text-center text-xs text-charcoal-500">
+                      <p className="py-4 text-center text-sm text-charcoal-500">
                         {dict.poll.votersEmpty}
                       </p>
                     ) : (
@@ -771,14 +771,14 @@ export default function DashboardClient({
                         return (
                           <div
                             key={vote.id}
-                            className="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm"
+                            className="py-2.5 flex items-center justify-between gap-3 text-sm"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="font-medium text-charcoal-900 truncate">
                                 {vote.voterName}
                               </span>
                               {isWinner && (
-                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium shrink-0">
+                                <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                                   {dict.poll.winnerTag}
                                 </span>
                               )}
@@ -813,18 +813,18 @@ export default function DashboardClient({
       )}
 
       {/* Sorteio entre convidados (sempre visível para deixar claro e permitir ativar em 1 clique) */}
-      <section className="bg-white rounded-2xl p-5 sm:p-7 border border-warm-border shadow-subtle space-y-4">
+      <section className="card p-5 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <Ticket className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-              <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900">
+              <h2 className="t-h3">
                 {isRaffleEnabled && currentRafflePrize.trim()
                   ? t(dict.raffle.titleWithPrize, { prize: currentRafflePrize.trim() })
                   : dict.raffle.titleDefault}
               </h2>
               <span
-                className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
+                className={`badge border ${
                   !isRaffleEnabled
                     ? 'bg-cream-100 text-charcoal-600 border-warm-border'
                     : raffleWinner
@@ -840,7 +840,7 @@ export default function DashboardClient({
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-charcoal-500 leading-relaxed">
+            <p className="t-body">
               {!isRaffleEnabled
                 ? dict.raffle.inactiveDescription
                 : raffleWinner
@@ -865,7 +865,7 @@ export default function DashboardClient({
                   type="button"
                   disabled={!metrics.raffleParticipantsCount}
                   onClick={() => setConfirmDraw(true)}
-                  className="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-900 text-white hover:bg-charcoal-800 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-subtle"
+                  className="btn btn-md btn-primary"
                 >
                   {dict.raffle.drawButton}
                 </button>
@@ -875,7 +875,7 @@ export default function DashboardClient({
                     type="button"
                     disabled={drawingRaffle}
                     onClick={handleDrawRaffle}
-                    className="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta text-white hover:opacity-90 disabled:opacity-50 transition shadow-subtle"
+                    className="btn btn-md btn-primary"
                   >
                     {drawingRaffle ? dict.raffle.drawingButton : dict.raffle.confirmDrawButton}
                   </button>
@@ -883,7 +883,7 @@ export default function DashboardClient({
                     type="button"
                     disabled={drawingRaffle}
                     onClick={() => setConfirmDraw(false)}
-                    className="py-2.5 px-3 rounded-xl text-xs sm:text-sm text-charcoal-600 bg-cream-100 hover:bg-cream-200 border border-warm-border transition"
+                    className="btn btn-md btn-secondary"
                   >
                     {dict.raffle.cancelButton}
                   </button>
@@ -903,19 +903,19 @@ export default function DashboardClient({
               value={currentRafflePrize}
               onChange={(e) => setCurrentRafflePrize(e.target.value)}
               placeholder={dict.raffle.prizeInputPlaceholder}
-              className="flex-1 px-3.5 py-2.5 rounded-xl border border-warm-border bg-cream-50/40 text-xs sm:text-sm text-charcoal-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+              className="field-input flex-1"
             />
             <button
               type="submit"
               disabled={enablingRaffle}
-              className="py-2.5 px-5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-900 text-white hover:bg-charcoal-800 disabled:opacity-50 transition shadow-subtle shrink-0"
+              className="btn btn-md btn-primary shrink-0"
             >
               {enablingRaffle ? dict.raffle.enablingButton : dict.raffle.enableNowButton}
             </button>
           </form>
         )}
 
-        {raffleError && <p className="text-xs text-rose-600">{raffleError}</p>}
+        {raffleError && <p className="text-sm text-rose-600">{raffleError}</p>}
 
         {isRaffleEnabled && raffleWinner && (
           <div className="p-4 rounded-xl bg-cream-50 border border-warm-border flex items-center justify-between gap-4">
@@ -927,7 +927,7 @@ export default function DashboardClient({
                 <span className="text-xs text-charcoal-500 block">
                   {dict.raffle.winnerLabel}
                 </span>
-                <strong className="font-serif text-base font-medium text-charcoal-900">
+                <strong className="font-sans text-base font-semibold text-charcoal-900">
                   {raffleWinner.name}
                 </strong>
               </div>
@@ -940,10 +940,10 @@ export default function DashboardClient({
       </section>
 
       {/* Lista de presentes recebidos */}
-      <section className="bg-white rounded-2xl p-5 sm:p-7 border border-warm-border shadow-subtle space-y-4">
+      <section className="card p-5 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900">
+            <h2 className="t-h3">
               {dict.orders.title}
             </h2>
             <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-600 tabular-nums">
@@ -969,20 +969,20 @@ export default function DashboardClient({
               value={orderSearch}
               onChange={(e) => setOrderSearch(e.target.value)}
               placeholder={dict.orders.searchPlaceholder}
-              className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-warm-border bg-cream-50/40 text-xs sm:text-sm text-charcoal-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+              className="field-input pl-9"
             />
           </div>
         )}
 
         {orders.length === 0 ? (
           <div className="py-8 px-4 text-center bg-cream-50/40 rounded-xl border border-dashed border-warm-border">
-            <p className="text-xs sm:text-sm text-charcoal-500 max-w-md mx-auto">
+            <p className="t-body max-w-md mx-auto">
               {dict.orders.empty}
             </p>
           </div>
         ) : visibleOrders.length === 0 ? (
           <div className="py-8 px-4 text-center bg-cream-50/40 rounded-xl border border-dashed border-warm-border">
-            <p className="text-xs sm:text-sm text-charcoal-500">
+            <p className="t-body">
               {t(dict.orders.emptySearch, { query: orderSearch })}
             </p>
           </div>
@@ -1012,7 +1012,7 @@ export default function DashboardClient({
                         <span className="text-xs text-charcoal-500">· {localizedGiftTitle}</span>
                         {order.pollGuess && (
                           <span
-                            className={`text-[11px] px-2 py-0.5 rounded-full border ${
+                            className={`text-xs px-2 py-0.5 rounded-full border ${
                               order.pollGuess === 'BOY'
                                 ? 'bg-dusty-blue-light border-dusty-blue/30 text-dusty-blue'
                                 : 'bg-dusty-rose-light border-dusty-rose/30 text-dusty-rose'
@@ -1023,14 +1023,14 @@ export default function DashboardClient({
                         )}
                         {order.raffleTicketNumber !== null &&
                           order.raffleTicketNumber !== undefined && (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-700 tabular-nums">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-700 tabular-nums">
                               #{String(order.raffleTicketNumber).padStart(3, '0')}
                             </span>
                           )}
                       </div>
 
                       {order.payerMessage && (
-                        <p className="text-xs text-charcoal-600 italic line-clamp-2">
+                        <p className="text-sm text-charcoal-600 italic line-clamp-2">
                           &ldquo;{order.payerMessage}&rdquo;
                         </p>
                       )}
@@ -1066,7 +1066,7 @@ export default function DashboardClient({
                       <span className="text-sm font-semibold text-charcoal-900 tabular-nums block">
                         {formatCurrency(order.netAmount)}
                       </span>
-                      <span className="text-[11px] text-charcoal-400 block">
+                      <span className="text-xs text-charcoal-400 block">
                         {Math.abs(order.amount - order.netAmount) > 0.01
                           ? t(dict.orders.paidGross, { amount: formatCurrency(order.amount) })
                           : dict.orders.netHint}
@@ -1082,7 +1082,7 @@ export default function DashboardClient({
                 <button
                   type="button"
                   onClick={() => setShowAllOrders((prev) => !prev)}
-                  className="py-2 px-4 rounded-xl text-xs font-medium bg-cream-50 hover:bg-cream-100 text-charcoal-700 border border-warm-border transition"
+                  className="btn btn-sm btn-secondary"
                 >
                   {showAllOrders
                     ? dict.orders.showLess

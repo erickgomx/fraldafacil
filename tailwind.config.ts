@@ -20,8 +20,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         serif: ["var(--font-serif)", "Fraunces", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "DM Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
-        mono: ["var(--font-sans)", "DM Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        sans: ["var(--font-sans)", "Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        mono: ["var(--font-sans)", "Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
         hand: ["var(--font-hand)", "Caveat", "cursive"],
       },
       colors: {

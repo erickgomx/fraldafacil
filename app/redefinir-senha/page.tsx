@@ -30,16 +30,16 @@ function ResetPasswordForm() {
         <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
           <AlertCircle className="w-6 h-6" />
         </div>
-        <h1 className="font-serif text-xl font-normal text-charcoal-900">
+        <h1 className="t-h1">
           {dict.invalidTitle}
         </h1>
-        <p className="text-xs text-charcoal-600 font-sans leading-relaxed">
+        <p className="t-body">
           {dict.invalidBody}
         </p>
         <div className="pt-2">
           <Link
             href="/recuperar-senha"
-            className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2"
+            className="btn btn-md btn-primary w-full"
           >
             <span>{dict.requestNewLink}</span>
           </Link>
@@ -98,19 +98,19 @@ function ResetPasswordForm() {
         <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h1 className="font-serif text-xl font-normal text-charcoal-900">
+        <h1 className="t-h1">
           {dict.successTitle}
         </h1>
-        <p className="text-xs text-charcoal-600 font-sans leading-relaxed">
+        <p className="t-body">
           {dict.successBody}
         </p>
         <div className="pt-2">
           <Link
             href="/login?reset=success"
-            className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2"
+            className="btn btn-md btn-primary w-full"
           >
             <span>{dict.loginNow}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
@@ -120,22 +120,22 @@ function ResetPasswordForm() {
   return (
     <>
       <BrandLoader visible={loading} fullScreen minDurationMs={500} />
-      <h1 className="font-serif text-xl font-normal text-charcoal-900 mb-2">
+      <h1 className="t-h1 mb-2">
         {dict.title}
       </h1>
-      <p className="text-xs text-charcoal-500 font-sans mb-6 leading-relaxed">
+      <p className="t-body mb-6">
         {dict.subtitle}
       </p>
 
       {error && (
-        <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-xs font-sans">
+        <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-sm">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+          <label className="field-label">
             {dict.newPasswordLabel}
           </label>
           <div className="relative">
@@ -147,13 +147,13 @@ function ResetPasswordForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+              className="field-input pl-9"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+          <label className="field-label">
             {dict.confirmPasswordLabel}
           </label>
           <div className="relative">
@@ -165,7 +165,7 @@ function ResetPasswordForm() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+              className="field-input pl-9"
             />
           </div>
         </div>
@@ -173,14 +173,14 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2 disabled:opacity-60"
+          className="btn btn-md btn-primary w-full"
         >
           {loading ? (
             <span>{dict.submitting}</span>
           ) : (
             <>
               <span>{dict.submit}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </>
           )}
         </button>
@@ -204,12 +204,12 @@ export default function ResetPasswordPage() {
           <Link href="/" className="inline-flex items-center gap-2 mb-2 group">
             <BrandLogo size="md" />
           </Link>
-          <p className="text-xs text-charcoal-500 font-sans mt-2">
+          <p className="t-body mt-2">
             {dict.pageSubtitle}
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-8 shadow-subtle border border-warm-border">
+        <div className="card p-8">
           <Suspense
             fallback={
               <div className="py-8 flex items-center justify-center">

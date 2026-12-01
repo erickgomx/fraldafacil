@@ -66,28 +66,28 @@ export default function ForgotPasswordPage() {
             <Link href="/" className="inline-flex items-center gap-2 mb-2 group">
               <BrandLogo size="md" />
             </Link>
-            <p className="text-xs text-charcoal-500 font-sans mt-2">
+            <p className="t-body mt-2">
               {dict.pageSubtitle}
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 shadow-subtle border border-warm-border">
+          <div className="card p-8">
             {submitted ? (
               <div className="text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
 
-                <h1 className="font-serif text-xl font-normal text-charcoal-900">
+                <h1 className="t-h1">
                   {dict.submittedTitle}
                 </h1>
 
-                <p className="text-xs text-charcoal-600 font-sans leading-relaxed">
+                <p className="t-body">
                   {dict.submittedBodyBefore}{' '}
                   <strong className="text-charcoal-900">{email}</strong>.
                 </p>
 
-                <div className="p-3 bg-cream-50 rounded-xl border border-warm-border/80 text-[11px] text-charcoal-500 text-left space-y-1">
+                <div className="p-3 bg-cream-50 rounded-xl border border-warm-border/80 t-caption text-left space-y-1">
                   <p>💡 <strong>{dict.tipValidity}</strong></p>
                   <p>
                     {dict.tipSpamPrefix} <em>{dict.tipSpamFolder}</em> {dict.tipOr}{' '}
@@ -96,11 +96,11 @@ export default function ForgotPasswordPage() {
                 </div>
 
                 {devLink && (
-                  <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-amber-900 text-left">
+                  <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 text-left">
                     <span className="font-bold block mb-1">{dict.devLinkTitle}</span>
                     <a
                       href={devLink}
-                      className="underline text-amber-900 break-all hover:text-amber-950 font-mono"
+                      className="underline text-amber-900 break-all hover:text-amber-950"
                     >
                       {dict.devLinkCta}
                     </a>
@@ -110,24 +110,24 @@ export default function ForgotPasswordPage() {
                 <div className="pt-2">
                   <Link
                     href="/login"
-                    className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2"
+                    className="btn btn-md btn-primary w-full"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-4 h-4" />
                     <span>{dict.backToLogin}</span>
                   </Link>
                 </div>
               </div>
             ) : (
               <>
-                <h1 className="font-serif text-xl font-normal text-charcoal-900 mb-2">
+                <h1 className="t-h1 mb-2">
                   {dict.title}
                 </h1>
-                <p className="text-xs text-charcoal-500 font-sans mb-6 leading-relaxed">
+                <p className="t-body mb-6">
                   {dict.subtitle}
                 </p>
 
                 {error && (
-                  <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-xs font-sans leading-relaxed">
+                  <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-sm leading-relaxed">
                     <p>{error}</p>
                     {error.includes('Não encontramos') && (
                       <div className="mt-2 pt-2 border-t border-dusty-rose/20">
@@ -144,7 +144,7 @@ export default function ForgotPasswordPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                    <label className="field-label">
                       {dict.emailLabel}
                     </label>
                     <div className="relative">
@@ -155,7 +155,7 @@ export default function ForgotPasswordPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={dict.emailPlaceholder}
-                        className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                        className="field-input pl-9"
                       />
                     </div>
                   </div>
@@ -163,14 +163,14 @@ export default function ForgotPasswordPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2 disabled:opacity-60"
+                    className="btn btn-md btn-primary w-full"
                   >
                     {loading ? (
                       <span>{dict.submitting}</span>
                     ) : (
                       <>
                         <span>{dict.submit}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-4 h-4" />
                       </>
                     )}
                   </button>
@@ -179,9 +179,9 @@ export default function ForgotPasswordPage() {
                 <div className="mt-6 pt-5 border-t border-warm-border/60 text-center">
                   <Link
                     href="/login"
-                    className="inline-flex items-center gap-1.5 text-xs text-charcoal-600 hover:text-charcoal-900 font-medium"
+                    className="btn btn-sm btn-ghost"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5 text-charcoal-400" />
+                    <ArrowLeft className="w-4 h-4 text-charcoal-400" />
                     <span>{dict.backToLogin}</span>
                   </Link>
                 </div>

@@ -439,14 +439,14 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="font-serif text-2xl text-charcoal-900 font-medium">
+            <h1 className="t-h1">
               {dict.pageTitle}
             </h1>
-            <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5">{dict.pageSubtitle}</p>
+            <p className="t-body mt-0.5">{dict.pageSubtitle}</p>
           </div>
 
           {success && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto shrink-0">
+            <span className="badge text-emerald-700 bg-emerald-50 border border-emerald-200 self-start sm:self-auto shrink-0">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {dict.savedBadge}
             </span>
@@ -482,7 +482,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
 
       {oauthNotice && (
         <div
-          className={`p-4 rounded-xl text-xs sm:text-sm border flex items-start gap-3 ${
+          className={`p-4 rounded-xl text-sm border flex items-start gap-3 ${
             oauthNotice.type === 'success'
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
               : oauthNotice.type === 'error'
@@ -505,7 +505,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-dusty-rose-light text-dusty-rose text-xs sm:text-sm border border-dusty-rose/30 flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-dusty-rose-light text-dusty-rose text-sm border border-dusty-rose/30 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -515,19 +515,19 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       {activeTab === 'page' && (
         <div className="space-y-6">
           {/* Foto de Capa */}
-          <section className="bg-white p-5 sm:p-6 rounded-2xl border border-warm-border shadow-subtle space-y-4">
+          <section className="card p-5 sm:p-6 space-y-4">
             <div>
-              <h2 className="font-serif text-lg text-charcoal-900 font-medium">
+              <h2 className="t-h3">
                 {dict.coverSection.title}
               </h2>
-              <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+              <p className="t-body mt-0.5">
                 {dict.coverSection.subtitle}
               </p>
             </div>
 
             {coverNotice && (
               <div
-                className={`p-3 rounded-xl text-xs border flex items-center gap-2 ${
+                className={`p-3 rounded-xl text-sm border flex items-center gap-2 ${
                   coverNotice.type === 'success'
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                     : 'bg-dusty-rose-light text-dusty-rose border-dusty-rose/30'
@@ -565,16 +565,16 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                     type="button"
                     disabled={uploadingCover || removingCover}
                     onClick={() => coverInputRef.current?.click()}
-                    className="py-2 px-4 rounded-xl text-xs sm:text-sm font-medium bg-charcoal-900 text-white hover:bg-charcoal-800 transition inline-flex items-center gap-1.5 disabled:opacity-60"
+                    className="btn btn-sm btn-primary"
                   >
                     {uploadingCover ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                         <span>{dict.coverSection.uploading}</span>
                       </>
                     ) : (
                       <>
-                        <Upload className="w-3.5 h-3.5" />
+                        <Upload className="w-4 h-4" />
                         <span>{dict.coverSection.changePhoto}</span>
                       </>
                     )}
@@ -584,9 +584,9 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                     type="button"
                     disabled={uploadingCover || removingCover}
                     onClick={handleRemoveCover}
-                    className="py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium text-dusty-rose bg-white hover:bg-dusty-rose-light border border-dusty-rose/30 transition inline-flex items-center gap-1.5 disabled:opacity-60"
+                    className="btn btn-sm btn-secondary text-dusty-rose border-dusty-rose/30 hover:bg-dusty-rose-light"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                     <span>
                       {removingCover
                         ? dict.coverSection.removing
@@ -610,12 +610,12 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   )}
                 </div>
                 <div>
-                  <span className="text-xs sm:text-sm font-medium text-charcoal-900 block">
+                  <span className="text-sm font-medium text-charcoal-900 block">
                     {uploadingCover
                       ? dict.coverSection.emptyUploading
                       : dict.coverSection.emptyPrompt}
                   </span>
-                  <span className="text-xs text-charcoal-500 block mt-0.5">
+                  <span className="t-caption block mt-0.5">
                     {dict.coverSection.emptyHint}
                   </span>
                 </div>
@@ -624,14 +624,14 @@ export default function ConfigClient({ event }: ConfigClientProps) {
           </section>
 
           {/* Dados do Chá */}
-          <section className="bg-white p-5 sm:p-6 rounded-2xl border border-warm-border shadow-subtle space-y-5">
-            <h2 className="font-serif text-lg text-charcoal-900 font-medium">
+          <section className="card p-5 sm:p-6 space-y-5">
+            <h2 className="t-h3">
               {dict.eventForm.detailsTitle}
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                <label className="field-label">
                   {dict.eventForm.eventTypeLabel}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -659,7 +659,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                <label className="field-label">
                   {dict.eventForm.parentsNamesLabel}
                 </label>
                 <input
@@ -667,7 +667,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   required
                   value={parentsNames}
                   onChange={(e) => setParentsNames(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                  className="field-input"
                 />
               </div>
 
@@ -677,7 +677,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   <h3 className="text-sm font-medium text-charcoal-900">
                     {dict.eventForm.babyIdentityTitle}
                   </h3>
-                  <p className="text-xs text-charcoal-500 mt-0.5">
+                  <p className="t-caption mt-0.5">
                     {eventType === 'FRALDA'
                       ? dict.eventForm.babyIdentityHintSimple
                       : dict.eventForm.babyIdentityHintReveal}
@@ -700,10 +700,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                     className="mt-0.5 h-4 w-4 rounded border-warm-border text-charcoal-900 focus:ring-charcoal-900 cursor-pointer accent-charcoal-900"
                   />
                   <div>
-                    <span className="text-xs sm:text-sm font-medium text-charcoal-900 block">
+                    <span className="text-sm font-medium text-charcoal-900 block">
                       {dict.eventForm.noNameTitle}
                     </span>
-                    <span className="text-xs text-charcoal-500 block">
+                    <span className="t-caption block">
                       {t(dict.eventForm.noNameHint, {
                         parents: parentsNames || dict.eventForm.noNameDefaultParents,
                       })}
@@ -714,7 +714,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 {!noNameYet &&
                   (eventType === 'FRALDA' ? (
                     <div>
-                      <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                      <label className="field-label">
                         {dict.eventForm.singleBabyLabel}
                       </label>
                       <input
@@ -722,13 +722,13 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                         value={babyName}
                         onChange={(e) => setBabyName(e.target.value)}
                         placeholder={dict.eventForm.singleBabyPlaceholder}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                        className="field-input"
                       />
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-dusty-blue mb-1.5">
+                        <label className="field-label text-dusty-blue">
                           {dict.eventForm.boyLabel}
                         </label>
                         <input
@@ -736,12 +736,12 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                           value={boyName}
                           onChange={(e) => setBoyName(e.target.value)}
                           placeholder={dict.eventForm.boyPlaceholder}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-dusty-blue/35 bg-white text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-dusty-blue"
+                          className="field-input border-dusty-blue/35 focus:border-dusty-blue focus:ring-dusty-blue/15"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-dusty-rose mb-1.5">
+                        <label className="field-label text-dusty-rose">
                           {dict.eventForm.girlLabel}
                         </label>
                         <input
@@ -749,7 +749,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                           value={girlName}
                           onChange={(e) => setGirlName(e.target.value)}
                           placeholder={dict.eventForm.girlPlaceholder}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-dusty-rose/35 bg-white text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-dusty-rose"
+                          className="field-input border-dusty-rose/35 focus:border-dusty-rose focus:ring-dusty-rose/15"
                         />
                       </div>
                     </div>
@@ -757,26 +757,26 @@ export default function ConfigClient({ event }: ConfigClientProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                <label className="field-label">
                   {dict.eventForm.eventDateLabel}
                 </label>
                 <input
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                  className="field-input"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+                <label className="field-label">
                   {dict.eventForm.welcomeMessageLabel}
                 </label>
                 <textarea
                   rows={3}
                   value={storyMessage}
                   onChange={(e) => setStoryMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900 resize-none leading-relaxed"
+                  className="field-input h-auto py-3 min-h-[96px] resize-none leading-relaxed"
                 />
               </div>
             </div>
@@ -786,7 +786,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 type="button"
                 disabled={loading || !hasUnsavedChanges}
                 onClick={() => void saveChanges()}
-                className="py-2.5 px-5 rounded-xl font-semibold text-xs sm:text-sm bg-charcoal-900 text-white hover:bg-charcoal-800 shadow-subtle transition inline-flex items-center gap-2 disabled:opacity-45"
+                className="btn btn-md btn-primary"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -806,24 +806,24 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       {activeTab === 'payments' && (
         <div className="space-y-6">
           {/* Mercado Pago */}
-          <section className="bg-white p-5 sm:p-6 rounded-2xl border border-warm-border shadow-subtle space-y-4">
+          <section className="card p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-lg text-charcoal-900 font-medium">
+              <h2 className="t-h3">
                 {dict.mpSection.title}
               </h2>
               {mpConnected ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                <span className="badge text-emerald-700 bg-emerald-50 border border-emerald-200">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   {dict.mpSection.connectedBadge}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                <span className="badge text-amber-800 bg-amber-50 border border-amber-200">
                   {dict.mpSection.pendingBadge}
                 </span>
               )}
             </div>
 
-            <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
+            <p className="t-body">
               {dict.mpSection.subtitle}
             </p>
 
@@ -837,12 +837,12 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                         {dict.mpSection.readyTitle}
                       </span>
                       {event.mpUserId && (
-                        <span className="text-xs text-charcoal-500 tabular-nums">
+                        <span className="t-caption tabular-nums">
                           {t(dict.mpSection.accountIdLabel, { id: event.mpUserId })}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-charcoal-500 mt-0.5">
+                    <p className="t-caption mt-0.5">
                       {dict.mpSection.readyDescription}
                     </p>
                   </div>
@@ -852,9 +852,9 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   type="button"
                   onClick={handleDisconnectMP}
                   disabled={disconnecting}
-                  className="py-2 px-3.5 rounded-xl text-xs font-medium text-dusty-rose bg-white hover:bg-dusty-rose-light border border-dusty-rose/30 transition inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center"
+                  className="btn btn-sm btn-secondary text-dusty-rose border-dusty-rose/30 hover:bg-dusty-rose-light shrink-0 self-start sm:self-center"
                 >
-                  <Unlink className="w-3.5 h-3.5" />
+                  <Unlink className="w-4 h-4" />
                   <span>
                     {disconnecting
                       ? dict.mpSection.disconnecting
@@ -867,10 +867,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 <ol className="space-y-2.5 border-l-2 border-warm-border pl-4">
                   {dict.mpSection.steps.map((step) => (
                     <li key={step.title}>
-                      <strong className="text-xs sm:text-sm font-medium text-charcoal-900 block">
+                      <strong className="text-sm font-medium text-charcoal-900 block">
                         {step.title}
                       </strong>
-                      <span className="text-xs text-charcoal-500">{step.description}</span>
+                      <span className="t-caption">{step.description}</span>
                     </li>
                   ))}
                 </ol>
@@ -878,7 +878,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 <div>
                   <a
                     href={`/api/auth/mercadopago/connect?eventId=${event.id}`}
-                    className="py-3 px-5 rounded-xl text-xs sm:text-sm font-semibold bg-[#009EE3] hover:bg-[#0082ba] text-white shadow-subtle transition inline-flex items-center justify-center gap-2 group w-full sm:w-auto"
+                    className="btn btn-md bg-[#009EE3] hover:bg-[#0082ba] text-white shadow-subtle group w-full sm:w-auto"
                   >
                     <span>{dict.mpSection.connectButton}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -903,12 +903,12 @@ export default function ConfigClient({ event }: ConfigClientProps) {
           </section>
 
           {/* Escolha das taxas */}
-          <section className="bg-white p-5 sm:p-6 rounded-2xl border border-warm-border shadow-subtle space-y-4">
+          <section className="card p-5 sm:p-6 space-y-4">
             <div>
-              <h2 className="font-serif text-lg text-charcoal-900 font-medium">
+              <h2 className="t-h3">
                 {dict.feesSection.title}
               </h2>
-              <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+              <p className="t-body mt-0.5">
                 {dict.feesSection.subtitle}
               </p>
             </div>
@@ -929,15 +929,15 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       {feePayer === 'GUEST' && <Check className="w-4 h-4 text-charcoal-900" />}
                       {dict.feesSection.guestTitle}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium shrink-0">
+                    <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                       {dict.feesSection.recommendedBadge}
                     </span>
                   </div>
-                  <p className="text-xs text-charcoal-600 leading-relaxed">
+                  <p className="t-body">
                     {dict.feesSection.guestBody}
                   </p>
                 </div>
-                <span className="mt-3 text-xs font-medium text-charcoal-500 block">
+                <span className="mt-3 t-caption font-medium block">
                   {dict.feesSection.guestExample}
                 </span>
               </button>
@@ -958,18 +958,18 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       {dict.feesSection.parentsTitle}
                     </span>
                   </div>
-                  <p className="text-xs text-charcoal-600 leading-relaxed">
+                  <p className="t-body">
                     {dict.feesSection.parentsBody}
                   </p>
                 </div>
-                <span className="mt-3 text-xs font-medium text-charcoal-500 block">
+                <span className="mt-3 t-caption font-medium block">
                   {dict.feesSection.parentsExample}
                 </span>
               </button>
             </div>
 
             <div className="pt-2">
-              <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
+              <label className="field-label">
                 {dict.feesSection.pixKeyLabel}
               </label>
               <input
@@ -977,7 +977,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 value={pixKey}
                 onChange={(e) => setPixKey(e.target.value)}
                 placeholder={dict.feesSection.pixKeyPlaceholder}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                className="field-input"
               />
             </div>
 
@@ -986,7 +986,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 type="button"
                 disabled={loading || !hasUnsavedChanges}
                 onClick={() => void saveChanges()}
-                className="py-2.5 px-5 rounded-xl font-semibold text-xs sm:text-sm bg-charcoal-900 text-white hover:bg-charcoal-800 shadow-subtle transition inline-flex items-center gap-2 disabled:opacity-45"
+                className="btn btn-md btn-primary"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -1004,13 +1004,13 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       {activeTab === 'extras' && (
         <div className="space-y-6">
           {/* Sorteio */}
-          <section className="bg-white p-5 sm:p-6 rounded-2xl border border-warm-border shadow-subtle space-y-4">
+          <section className="card p-5 sm:p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="font-serif text-lg text-charcoal-900 font-medium">
+                <h2 className="t-h3">
                   {dict.raffleSection.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+                <p className="t-body mt-0.5">
                   {dict.raffleSection.subtitle}
                 </p>
               </div>
@@ -1034,7 +1034,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
 
             {raffleEnabled && (
               <div className="pt-3 border-t border-warm-border/70 space-y-2">
-                <label className="block text-xs font-medium text-charcoal-700">
+                <label className="field-label">
                   {dict.raffleSection.prizeLabel}
                 </label>
                 <input
@@ -1043,7 +1043,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   value={rafflePrize}
                   onChange={(e) => setRafflePrize(e.target.value)}
                   placeholder={dict.raffleSection.prizePlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border bg-cream-50/40 text-charcoal-900 text-sm focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900 disabled:opacity-60"
+                  className="field-input bg-cream-50/40 focus:bg-white disabled:opacity-60"
                 />
                 {isRaffleLocked && (
                   <p className="text-xs text-amber-700">{dict.raffleSection.lockedNotice}</p>
@@ -1056,7 +1056,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 type="button"
                 disabled={loading || !hasUnsavedChanges}
                 onClick={() => void saveChanges()}
-                className="py-2.5 px-5 rounded-xl font-semibold text-xs sm:text-sm bg-charcoal-900 text-white hover:bg-charcoal-800 shadow-subtle transition inline-flex items-center gap-2 disabled:opacity-45"
+                className="btn btn-md btn-primary"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -1069,13 +1069,13 @@ export default function ConfigClient({ event }: ConfigClientProps) {
           </section>
 
           {/* Excluir conta */}
-          <section className="bg-white p-5 sm:p-6 rounded-2xl border border-warm-border shadow-subtle space-y-4">
+          <section className="card p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="font-serif text-lg text-charcoal-900 font-medium">
+                <h2 className="t-h3">
                   {dict.deleteSection.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-charcoal-500 mt-0.5 leading-relaxed">
+                <p className="t-body mt-0.5">
                   {dict.deleteSection.description}
                 </p>
               </div>
@@ -1087,7 +1087,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                     setShowDeleteAccount(true);
                     setDeleteError('');
                   }}
-                  className="py-2 px-4 rounded-xl text-xs font-medium text-dusty-rose bg-white hover:bg-dusty-rose-light border border-dusty-rose/30 transition shrink-0 self-start sm:self-center"
+                  className="btn btn-sm btn-secondary text-dusty-rose border-dusty-rose/30 hover:bg-dusty-rose-light shrink-0 self-start sm:self-center"
                 >
                   {dict.deleteSection.openButton}
                 </button>
@@ -1099,12 +1099,12 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 onSubmit={handleDeleteAccount}
                 className="p-4 rounded-xl bg-dusty-rose-light/50 border border-dusty-rose/30 space-y-3"
               >
-                <p className="text-xs sm:text-sm text-charcoal-800 leading-relaxed">
+                <p className="text-sm text-charcoal-800 leading-relaxed">
                   {dict.deleteSection.confirmPrompt}
                 </p>
 
                 {deleteError && (
-                  <div className="p-2.5 rounded-lg bg-white border border-dusty-rose/40 text-xs text-dusty-rose">
+                  <div className="p-2.5 rounded-lg bg-white border border-dusty-rose/40 text-sm text-dusty-rose">
                     {deleteError}
                   </div>
                 )}
@@ -1115,14 +1115,14 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   value={deletePassword}
                   onChange={(e) => setDeletePassword(e.target.value)}
                   placeholder={dict.deleteSection.passwordPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-warm-border bg-white text-sm text-charcoal-900 focus:outline-none focus:ring-1 focus:ring-dusty-rose"
+                  className="field-input focus:border-dusty-rose focus:ring-dusty-rose/15"
                 />
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="submit"
                     disabled={deletingAccount}
-                    className="py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-rose-700 hover:bg-rose-800 text-white transition disabled:opacity-60"
+                    className="btn btn-sm bg-rose-700 hover:bg-rose-800 text-white"
                   >
                     {deletingAccount
                       ? dict.deleteSection.deletingButton
@@ -1136,7 +1136,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       setDeletePassword('');
                       setDeleteError('');
                     }}
-                    className="py-2 px-4 rounded-xl text-xs sm:text-sm text-charcoal-600 bg-white border border-warm-border hover:bg-cream-50 transition"
+                    className="btn btn-sm btn-secondary"
                   >
                     {dict.deleteSection.cancelButton}
                   </button>
@@ -1150,17 +1150,17 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       {/* Barra flutuante discreta quando houver alterações não salvas */}
       {hasUnsavedChanges && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-xl bg-charcoal-900 text-white px-4 py-3 rounded-2xl shadow-elevated flex items-center justify-between gap-3">
-          <span className="text-xs sm:text-sm">{dict.unsavedNotice}</span>
+          <span className="text-sm">{dict.unsavedNotice}</span>
           <button
             type="button"
             disabled={loading}
             onClick={() => void saveChanges()}
-            className="py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-900 hover:bg-cream-100 transition inline-flex items-center gap-1.5 shrink-0 disabled:opacity-60"
+            className="btn btn-sm btn-secondary shrink-0"
           >
             {loading ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Save className="w-3.5 h-3.5" />
+              <Save className="w-4 h-4" />
             )}
             <span>{loading ? dict.savingButton : dict.saveChangesButton}</span>
           </button>

@@ -94,13 +94,13 @@ export default function DiaperCatalog({ items, onSelectGift }: DiaperCatalogProp
       >
         <motion.span
           variants={fadeUp}
-          className="text-[11px] font-mono uppercase tracking-[0.25em] text-charcoal-500 block mb-2"
+          className="t-hand block mb-1.5"
         >
           {dict.eyebrow}
         </motion.span>
         <motion.h2
           variants={fadeUp}
-          className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal"
+          className="t-h2"
         >
           {dict.titlePrefix} <span className="italic">{dict.titleHighlight}</span>
         </motion.h2>
@@ -110,7 +110,7 @@ export default function DiaperCatalog({ items, onSelectGift }: DiaperCatalogProp
         />
         <motion.p
           variants={fadeUp}
-          className="text-xs sm:text-sm text-charcoal-500 max-w-md mx-auto mt-4 font-sans"
+          className="t-body max-w-md mx-auto mt-4"
         >
           {dict.subtitle}
         </motion.p>
@@ -230,7 +230,7 @@ const GiftCard = forwardRef<
       viewport={{ once: true, margin: '-60px' }}
       whileHover={{ y: -6 }}
       transition={{ layout: { duration: 0.5, ease: EASE } }}
-      className="group relative bg-white rounded-2xl overflow-hidden border border-warm-border shadow-subtle flex flex-col justify-between transition-[box-shadow,border-color] duration-500 hover:shadow-lift hover:border-stone-300"
+      className="group relative card overflow-hidden flex flex-col justify-between transition-[box-shadow,border-color] duration-500 hover:shadow-lift hover:border-stone-300"
     >
       <div className="relative h-48 w-full overflow-hidden bg-cream-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -245,27 +245,27 @@ const GiftCard = forwardRef<
           className="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <span className="absolute top-3 right-3 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-sm text-charcoal-600 border border-warm-border/50">
+        <span className="badge absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-charcoal-600 border border-warm-border/50">
           {categoryBadge}
         </span>
       </div>
 
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="font-serif text-base text-charcoal-900 font-medium line-clamp-1">
+          <h3 className="t-h3 line-clamp-1">
             {item.title}
           </h3>
-          <p className="text-xs text-charcoal-500 mt-1 line-clamp-2 leading-relaxed font-sans">
+          <p className="t-body mt-1 line-clamp-2">
             {item.description || defaultDescription}
           </p>
         </div>
 
         <div className="mt-5 pt-3.5 border-t border-warm-border/60 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-charcoal-500 block uppercase tracking-wider">
+            <span className="t-caption block">
               {suggestedValueLabel}
             </span>
-            <span className="font-mono text-sm font-semibold text-charcoal-900 tabular-nums">
+            <span className="text-sm font-semibold text-charcoal-900 tabular-nums">
               {formattedPrice}
             </span>
           </div>
@@ -273,10 +273,10 @@ const GiftCard = forwardRef<
           <motion.button
             onClick={onClick}
             whileTap={{ scale: 0.96 }}
-            className="relative overflow-hidden inline-flex items-center gap-1 py-2 pl-3.5 pr-3 rounded-lg text-xs font-medium text-white bg-charcoal-900 hover:bg-charcoal-800 transition-colors shadow-subtle"
+            className="btn btn-sm btn-primary relative overflow-hidden"
           >
             <span>{giftButtonLabel}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </motion.button>
         </div>
       </div>
@@ -323,7 +323,7 @@ const FeaturedCustomCard = forwardRef<
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent animate-shimmer" />
 
         <div className="relative flex-1 flex flex-col items-center justify-center text-center px-6 pt-8 pb-6">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-cream-200/80 px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.04] mb-6">
+          <span className="badge gap-1.5 text-cream-200/80 py-1 border border-white/10 bg-white/[0.04] mb-6">
             <Sparkles className="w-3 h-3 text-terracotta" />
             {labels.badge}
           </span>
@@ -336,10 +336,10 @@ const FeaturedCustomCard = forwardRef<
             </div>
           </div>
 
-          <h3 className="font-serif text-2xl font-normal leading-tight">
+          <h3 className="font-sans text-2xl font-semibold leading-tight text-cream-50">
             {labels.titlePrefix} <span className="italic text-cream-200">{labels.titleHighlight}</span>
           </h3>
-          <p className="text-xs text-stone-400 mt-2.5 leading-relaxed font-sans max-w-[240px]">
+          <p className="text-sm text-stone-400 mt-2.5 leading-relaxed max-w-[240px]">
             {labels.description}
           </p>
         </div>
@@ -348,12 +348,12 @@ const FeaturedCustomCard = forwardRef<
           <motion.button
             onClick={onClick}
             whileTap={{ scale: 0.97 }}
-            className="group/btn relative w-full overflow-hidden inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-semibold bg-cream-50 text-charcoal-900 hover:bg-white transition-colors shadow-lg"
+            className="btn btn-md group/btn relative w-full overflow-hidden bg-cream-50 text-charcoal-900 hover:bg-white shadow-lg"
           >
             <span>{labels.button}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </motion.button>
-          <p className="mt-2.5 text-center text-[10px] font-mono uppercase tracking-wider text-stone-500">
+          <p className="mt-2.5 text-center text-xs text-stone-500">
             {labels.footer}
           </p>
         </div>

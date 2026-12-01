@@ -38,7 +38,7 @@ body {
 }
 
 /* =========================================================
-   TIPOGRAFIA CONTEMPORÂNEA & ENCORPADA (Fraunces + DM Sans)
+   TIPOGRAFIA CONTEMPORÂNEA & ENCORPADA (Fraunces + Plus Jakarta Sans)
    ========================================================= */
 h1, h2, h3, h4 {
   text-wrap: balance;
@@ -73,9 +73,9 @@ p {
   font-weight: 500;
 }
 
-/* Substitui o aspecto técnico/terminal de font-mono por DM Sans tabular refinada */
+/* Substitui o aspecto técnico/terminal de font-mono por Plus Jakarta Sans tabular refinada */
 .font-mono {
-  font-family: var(--font-sans), "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
@@ -806,3 +806,38 @@ html.dark .text-teal-600 {
 html.dark .text-blue-600 {
   color: #60A5FA !important;
 }
+
+@layer components {
+  .t-display { @apply font-serif text-[2.25rem] sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.025em] text-charcoal-900; }
+  .t-h1 { @apply font-serif text-2xl sm:text-3xl leading-tight tracking-[-0.02em] text-charcoal-900; }
+  .t-h2 { @apply font-serif text-[1.75rem] sm:text-4xl leading-[1.15] tracking-[-0.02em] text-charcoal-900; }
+  .t-h3 { @apply font-sans text-lg font-semibold leading-snug tracking-[-0.01em] text-charcoal-900; }
+  .t-eyebrow { @apply inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta; }
+  .t-hand { @apply font-hand text-xl sm:text-2xl font-semibold leading-tight text-terracotta; }
+  .t-lead { @apply text-base sm:text-lg leading-relaxed text-charcoal-600; }
+  .t-body { @apply text-sm leading-relaxed text-charcoal-600; }
+  .t-caption { @apply text-xs leading-normal text-charcoal-500; }
+  .t-metric { @apply font-sans text-2xl sm:text-3xl font-semibold tabular-nums tracking-[-0.02em] text-charcoal-900; }
+  .field-label { @apply block text-sm font-medium text-charcoal-700 mb-1.5; }
+  .field-input { @apply w-full h-11 px-3.5 rounded-xl border border-warm-border bg-white text-sm text-charcoal-900 placeholder:text-charcoal-400 transition focus:outline-none focus:border-terracotta focus:ring-4 focus:ring-terracotta/15; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-terracotta/25; }
+  .btn-sm { @apply h-9 px-4 text-sm; }
+  .btn-md { @apply h-11 px-5 text-sm; }
+  .btn-lg { @apply h-12 sm:h-[52px] px-7 text-base; }
+  .btn-primary { @apply bg-terracotta text-white shadow-subtle hover:bg-[#934932]; }
+  .btn-secondary { @apply bg-white text-charcoal-800 border border-warm-border hover:bg-cream-100; }
+  .btn-ghost { @apply text-charcoal-700 hover:bg-cream-100; }
+  .card { @apply bg-white rounded-2xl border border-warm-border shadow-card; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+html.dark .t-display, html.dark .t-h1, html.dark .t-h2, html.dark .t-h3, html.dark .t-metric { color: #FAF8F5; }
+html.dark .t-lead, html.dark .t-body { color: #DDD7CC; }
+html.dark .t-caption { color: #B5AFA8; }
+html.dark .t-eyebrow, html.dark .t-hand { color: #E3A088; }
+html.dark .field-label { color: #EAE4DB; }
+html.dark .card { background-color: #1C1917; border-color: #2D2824; }
+html.dark .btn-secondary { background-color: #1C1917; color: #F4EFE6; border-color: #38322D; }
+html.dark .btn-secondary:hover, html.dark .btn-ghost:hover { background-color: #26221E; }
+html.dark .btn-ghost { color: #EAE4DB; }
+html.dark .btn-primary { color: #FFFFFF; }

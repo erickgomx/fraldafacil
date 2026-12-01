@@ -42,28 +42,28 @@ export default function HomeClient() {
           <nav className="flex items-center gap-1.5 sm:gap-3 shrink-0" aria-label={dict.nav.ariaLabel}>
             <Link
               href="#taxas"
-              className="hidden lg:inline-flex text-xs sm:text-sm font-medium text-charcoal-600 hover:text-charcoal-900 px-2.5 py-2 transition whitespace-nowrap"
+              className="hidden lg:inline-flex text-sm font-medium text-charcoal-600 hover:text-charcoal-900 px-2.5 py-2 transition whitespace-nowrap"
             >
               {dict.nav.fees}
             </Link>
             <Link
               href="/demo"
-              className="hidden md:inline-flex text-xs sm:text-sm font-medium text-charcoal-600 hover:text-charcoal-900 px-3 py-2 transition whitespace-nowrap"
+              className="hidden md:inline-flex text-sm font-medium text-charcoal-600 hover:text-charcoal-900 px-3 py-2 transition whitespace-nowrap"
             >
               {dict.nav.viewDemo}
             </Link>
             <Link
               href="/login"
-              className="hidden sm:inline-flex text-xs sm:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 px-3 py-1.5 transition whitespace-nowrap"
+              className="hidden sm:inline-flex text-sm font-medium text-charcoal-700 hover:text-charcoal-900 px-3 py-1.5 transition whitespace-nowrap"
             >
               {dict.nav.login}
             </Link>
             <Link
               href="/cadastro"
-              className="hidden sm:flex text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-terracotta text-white hover:bg-[#934932] transition shadow-subtle whitespace-nowrap shrink-0 items-center gap-1.5"
+              className="hidden sm:inline-flex btn btn-sm btn-primary shrink-0"
             >
               <span>{dict.nav.createShower}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-white/90" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-white/90" aria-hidden="true" />
             </Link>
             <LanguageSwitcher size="sm" />
             <ThemeToggle size="sm" />
@@ -72,7 +72,7 @@ export default function HomeClient() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={dict.nav.ariaLabel}
               aria-expanded={mobileMenuOpen}
-              className="sm:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg border border-warm-border/80 bg-white/80 text-charcoal-700 hover:bg-cream-100 transition shrink-0"
+              className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-warm-border/80 bg-white/80 text-charcoal-700 hover:bg-cream-100 transition shrink-0"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -85,14 +85,14 @@ export default function HomeClient() {
               <Link
                 href="/demo"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg text-xs font-medium bg-white border border-warm-border text-charcoal-700 hover:bg-cream-100 transition"
+                className="btn btn-sm btn-secondary"
               >
                 {dict.nav.viewDemo}
               </Link>
               <Link
                 href="#taxas"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg text-xs font-medium bg-white border border-warm-border text-charcoal-700 hover:bg-cream-100 transition"
+                className="btn btn-sm btn-secondary"
               >
                 {dict.nav.fees}
               </Link>
@@ -101,17 +101,17 @@ export default function HomeClient() {
               <Link
                 href="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3 rounded-xl text-xs font-medium text-center bg-white border border-warm-border text-charcoal-800 hover:bg-cream-100 transition"
+                className="btn btn-sm btn-secondary"
               >
                 {dict.nav.login}
               </Link>
               <Link
                 href="/cadastro"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3 rounded-full text-xs font-semibold bg-terracotta text-white hover:bg-[#934932] transition flex items-center justify-center gap-1.5 shadow-subtle"
+                className="btn btn-sm btn-primary"
               >
                 <span>{dict.nav.createShower}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-white/90" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-white/90" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -128,19 +128,19 @@ export default function HomeClient() {
 
           <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             <div className="lg:col-span-7 text-center lg:text-left">
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] text-charcoal-900 font-medium tracking-[-0.025em] leading-[1.12] mb-6">
+              <h1 className="t-display mb-6">
                 {dict.hero.titlePrefix}{' '}
                 <span className="italic text-terracotta marker-highlight">{dict.hero.titleHighlight}</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-charcoal-600 font-sans max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+              <p className="t-lead max-w-xl mx-auto lg:mx-0 mb-8">
                 {dict.hero.subtitle}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                 <Link
                   href="/cadastro"
-                  className="w-full sm:w-auto px-7 py-4 rounded-full text-sm sm:text-base font-semibold bg-terracotta text-white hover:bg-[#934932] transition shadow-elevated flex items-center justify-center gap-2.5 group"
+                  className="w-full sm:w-auto btn btn-lg btn-primary group"
                 >
                   <span>{dict.hero.primaryCta}</span>
                   <ArrowRight className="w-4 h-4 text-white/90 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function HomeClient() {
 
                 <Link
                   href="/demo"
-                  className="w-full sm:w-auto px-6 py-4 rounded-full text-sm sm:text-base font-medium bg-white text-charcoal-800 border border-warm-border hover:bg-cream-100 transition shadow-subtle flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto btn btn-lg btn-secondary"
                 >
                   <span>{dict.hero.secondaryCta}</span>
                 </Link>
@@ -174,23 +174,23 @@ export default function HomeClient() {
         <section className="py-20 sm:py-24 px-4 sm:px-6 bg-white border-b border-warm-border/60">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="font-hand text-xl sm:text-2xl text-terracotta dark:text-[#E3A088] font-semibold block mb-1.5">
+              <span className="t-hand block mb-1.5">
                 {dict.contrast.eyebrow}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal tracking-tight mb-4">
+              <h2 className="t-h2 mb-4">
                 {dict.contrast.title}
               </h2>
-              <p className="text-sm sm:text-base text-charcoal-600 font-sans">
+              <p className="t-lead">
                 {dict.contrast.subtitle}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-3xl bg-cream-50/70 dark:bg-[#161412] border border-warm-border dark:border-[#2A2521] p-7 sm:p-8">
-                <span className="inline-block text-xs font-mono uppercase tracking-wider text-charcoal-600 dark:text-stone-400 mb-4">
+                <span className="inline-block t-caption font-semibold mb-4">
                   {dict.contrast.traditional.badge}
                 </span>
-                <h3 className="font-serif text-xl text-charcoal-800 dark:text-stone-200 mb-5">
+                <h3 className="t-h3 mb-5">
                   {dict.contrast.traditional.title}
                 </h3>
                 <ul className="space-y-3.5 text-sm text-charcoal-600 dark:text-stone-400">
@@ -206,10 +206,10 @@ export default function HomeClient() {
               </div>
 
               <div className="rounded-3xl bg-dusty-rose-light/25 dark:bg-[#201C19] border-2 border-terracotta/70 dark:border-stone-400/80 p-7 sm:p-8 shadow-card relative">
-                <span className="inline-block text-xs font-mono uppercase tracking-wider text-terracotta dark:text-[#E8957D] font-semibold mb-4">
+                <span className="inline-block text-xs text-terracotta dark:text-[#E8957D] font-semibold mb-4">
                   {dict.contrast.online.badge}
                 </span>
-                <h3 className="font-serif text-xl text-charcoal-900 dark:text-[#FAF8F5] mb-5">
+                <h3 className="t-h3 mb-5">
                   {dict.contrast.online.title}
                 </h3>
                 <ul className="space-y-3.5 text-sm text-charcoal-800 dark:text-[#F0ECE4]">
@@ -236,10 +236,10 @@ export default function HomeClient() {
         <section className="py-20 sm:py-24 px-4 sm:px-6 bg-cream-50 border-b border-warm-border/60">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-xl mx-auto mb-16">
-              <span className="font-hand text-xl sm:text-2xl text-terracotta dark:text-[#E3A088] font-semibold block mb-1.5">
+              <span className="t-hand block mb-1.5">
                 {dict.steps.eyebrow}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal tracking-tight">
+              <h2 className="t-h2">
                 {dict.steps.title}
               </h2>
             </div>
@@ -250,62 +250,62 @@ export default function HomeClient() {
                 className="hidden md:block absolute top-12 left-[16%] right-[16%] border-t-2 border-dashed border-terracotta/25 pointer-events-none"
               />
 
-              <div className="relative z-10 bg-white rounded-3xl p-7 border border-warm-border shadow-subtle flex flex-col justify-between">
+              <div className="relative z-10 card p-7 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="w-11 h-11 rounded-2xl bg-dusty-rose-light text-dusty-rose -rotate-3 border border-dusty-rose/20 flex items-center justify-center shadow-subtle">
                       <Gift className="w-5 h-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs text-charcoal-600">{dict.steps.cards[0].step}</span>
+                    <span className="t-caption font-semibold tabular-nums">{dict.steps.cards[0].step}</span>
                   </div>
-                  <h3 className="font-serif text-xl text-charcoal-900 mb-2.5">
+                  <h3 className="t-h3 mb-2.5">
                     {dict.steps.cards[0].title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed">
+                  <p className="t-body">
                     {dict.steps.cards[0].description}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-warm-border/60 text-xs font-mono text-charcoal-600">
+                <div className="mt-6 pt-4 border-t border-warm-border/60 t-caption">
                   {dict.steps.cards[0].footer}
                 </div>
               </div>
 
-              <div className="relative z-10 bg-white rounded-3xl p-7 border border-warm-border shadow-subtle flex flex-col justify-between">
+              <div className="relative z-10 card p-7 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="w-11 h-11 rounded-2xl bg-dusty-blue-light text-dusty-blue rotate-3 border border-dusty-blue/20 flex items-center justify-center shadow-subtle">
                       <Share2 className="w-5 h-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs text-charcoal-600">{dict.steps.cards[1].step}</span>
+                    <span className="t-caption font-semibold tabular-nums">{dict.steps.cards[1].step}</span>
                   </div>
-                  <h3 className="font-serif text-xl text-charcoal-900 mb-2.5">
+                  <h3 className="t-h3 mb-2.5">
                     {dict.steps.cards[1].title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed">
+                  <p className="t-body">
                     {dict.steps.cards[1].description}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-warm-border/60 text-xs font-mono text-dusty-blue font-medium">
+                <div className="mt-6 pt-4 border-t border-warm-border/60 text-xs text-dusty-blue font-medium">
                   {dict.steps.cards[1].footer}
                 </div>
               </div>
 
-              <div className="relative z-10 bg-white rounded-3xl p-7 border border-warm-border shadow-subtle flex flex-col justify-between">
+              <div className="relative z-10 card p-7 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="w-11 h-11 rounded-2xl bg-butter-light text-amber-700 dark:text-amber-300 -rotate-2 border border-amber-300/40 flex items-center justify-center shadow-subtle">
                       <QrCode className="w-5 h-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs text-charcoal-600">{dict.steps.cards[2].step}</span>
+                    <span className="t-caption font-semibold tabular-nums">{dict.steps.cards[2].step}</span>
                   </div>
-                  <h3 className="font-serif text-xl text-charcoal-900 mb-2.5">
+                  <h3 className="t-h3 mb-2.5">
                     {dict.steps.cards[2].title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed">
+                  <p className="t-body">
                     {dict.steps.cards[2].description}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-warm-border/60 flex items-center justify-between text-xs font-mono">
+                <div className="mt-6 pt-4 border-t border-warm-border/60 flex items-center justify-between text-xs">
                   <span className="text-terracotta font-medium">{dict.steps.cards[2].footer}</span>
                   <MercadoPagoLogo size="xs" />
                 </div>
@@ -317,19 +317,19 @@ export default function HomeClient() {
         {/* INTERMEDIAÇÃO FINANCEIRA & SEGURANÇA BANCÁRIA */}
         <section className="py-16 sm:py-20 px-4 sm:px-6 bg-[#FAF7F2] dark:bg-[#151311] border-b border-warm-border/60">
           <div className="max-w-4xl mx-auto">
-            <div className="rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border dark:border-[#2D2824] p-7 sm:p-10 shadow-subtle relative overflow-hidden">
+            <div className="card p-7 sm:p-10 relative overflow-hidden">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-warm-border/60">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-100 dark:bg-stone-800/80 border border-warm-border dark:border-stone-700 text-xs text-charcoal-700 dark:text-stone-300 mb-3">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                    <span className="font-mono uppercase tracking-wider text-[11px]">{dict.security.badge}</span>
+                    <span className="font-semibold">{dict.security.badge}</span>
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal-900 dark:text-stone-100 font-normal">
+                  <h2 className="t-h2">
                     {dict.security.title}
                   </h2>
                 </div>
                 <div className="shrink-0 flex items-center gap-3">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-charcoal-600 dark:text-stone-400">
+                  <span className="t-caption font-semibold">
                     {dict.security.processorLabel}
                   </span>
                   <MercadoPagoLogo size="md" />
@@ -338,21 +338,21 @@ export default function HomeClient() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
                 <div className="space-y-2">
-                  <h3 className="font-serif text-lg text-charcoal-900 dark:text-stone-200 flex items-center gap-2">
+                  <h3 className="t-h3 flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-terracotta" aria-hidden="true" />
                     {dict.security.leftTitle}
                   </h3>
-                  <p className="text-sm text-charcoal-600 dark:text-stone-400 leading-relaxed font-sans">
+                  <p className="t-body">
                     {dict.security.leftBody}
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="font-serif text-lg text-charcoal-900 dark:text-stone-200 flex items-center gap-2">
+                  <h3 className="t-h3 flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-terracotta" aria-hidden="true" />
                     {dict.security.rightTitle}
                   </h3>
-                  <p className="text-sm text-charcoal-600 dark:text-stone-400 leading-relaxed font-sans">
+                  <p className="t-body">
                     {dict.security.rightBody}
                   </p>
                 </div>
@@ -374,22 +374,22 @@ export default function HomeClient() {
         <section className="py-20 sm:py-24 px-4 sm:px-6 bg-dusty-rose-light/30 border-b border-warm-border/60">
           <div className="max-w-5xl mx-auto">
             <div className="max-w-2xl mb-14">
-              <span className="font-hand text-xl sm:text-2xl text-terracotta dark:text-[#E3A088] font-semibold block mb-1.5">
+              <span className="t-hand block mb-1.5">
                 {dict.pillars.eyebrow}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal tracking-tight">
+              <h2 className="t-h2">
                 {dict.pillars.title}
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-              <div className="md:col-span-7 rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border p-7 sm:p-8 flex flex-col justify-between shadow-subtle">
+              <div className="md:col-span-7 card p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono text-charcoal-600 block mb-3">{dict.pillars.card1.tag}</span>
-                  <h3 className="font-serif text-2xl text-charcoal-900 mb-3">
+                  <span className="t-caption font-semibold block mb-3">{dict.pillars.card1.tag}</span>
+                  <h3 className="t-h3 mb-3">
                     {dict.pillars.card1.title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed mb-6">
+                  <p className="t-body mb-6">
                     {dict.pillars.card1.description}
                   </p>
                 </div>
@@ -398,19 +398,19 @@ export default function HomeClient() {
                   {dict.pillars.card1.samples.map((sample) => (
                     <div key={sample.title} className="bg-white rounded-xl p-3 border border-warm-border text-center">
                       <span className="block text-xs font-medium text-charcoal-800">{sample.title}</span>
-                      <span className="block text-xs font-mono text-terracotta font-semibold mt-0.5">{sample.price}</span>
+                      <span className="block text-xs text-terracotta font-semibold tabular-nums mt-0.5">{sample.price}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="md:col-span-5 rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border p-7 sm:p-8 flex flex-col justify-between shadow-subtle">
+              <div className="md:col-span-5 card p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono text-charcoal-600 block mb-3">{dict.pillars.card2.tag}</span>
-                  <h3 className="font-serif text-2xl text-charcoal-900 mb-3">
+                  <span className="t-caption font-semibold block mb-3">{dict.pillars.card2.tag}</span>
+                  <h3 className="t-h3 mb-3">
                     {dict.pillars.card2.title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed mb-6">
+                  <p className="t-body mb-6">
                     {dict.pillars.card2.description}
                   </p>
                 </div>
@@ -427,15 +427,15 @@ export default function HomeClient() {
                 </div>
               </div>
 
-              <div className="md:col-span-6 rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border p-7 sm:p-8 flex flex-col justify-between shadow-subtle">
+              <div className="md:col-span-6 card p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono text-charcoal-600 block mb-3">
+                  <span className="t-caption font-semibold block mb-3">
                     {dict.pillars.cardRaffle.tag}
                   </span>
-                  <h3 className="font-serif text-2xl text-charcoal-900 mb-3">
+                  <h3 className="t-h3 mb-3">
                     {dict.pillars.cardRaffle.title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed mb-6">
+                  <p className="t-body mb-6">
                     {dict.pillars.cardRaffle.description}
                   </p>
                 </div>
@@ -458,26 +458,26 @@ export default function HomeClient() {
                       <span className="block text-xs font-semibold text-charcoal-900 dark:text-[#FAF8F5] truncate">
                         {dict.pillars.cardRaffle.prizeLabel}
                       </span>
-                      <span className="block text-[11px] text-charcoal-600 dark:text-stone-400 truncate">
+                      <span className="block t-caption truncate">
                         {dict.pillars.cardRaffle.prizeHint}
                       </span>
                     </div>
                   </div>
                   <div className="pl-3 border-l border-dashed border-amber-400/70 dark:border-amber-500/40 shrink-0 pr-1">
-                    <span className="inline-block -rotate-2 px-3 py-1 rounded-full bg-terracotta text-white font-mono text-xs font-semibold tabular-nums shadow-subtle">
+                    <span className="inline-block -rotate-2 px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold tabular-nums shadow-subtle">
                       {dict.pillars.cardRaffle.ticketSample}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="md:col-span-6 rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border p-7 sm:p-8 flex flex-col justify-between shadow-subtle">
+              <div className="md:col-span-6 card p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono text-charcoal-600 block mb-3">{dict.pillars.card3.tag}</span>
-                  <h3 className="font-serif text-2xl text-charcoal-900 mb-3">
+                  <span className="t-caption font-semibold block mb-3">{dict.pillars.card3.tag}</span>
+                  <h3 className="t-h3 mb-3">
                     {dict.pillars.card3.title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 leading-relaxed mb-6">
+                  <p className="t-body mb-6">
                     {dict.pillars.card3.description}
                   </p>
                 </div>
@@ -486,9 +486,9 @@ export default function HomeClient() {
                   <div className="flex items-center gap-2 text-xs font-medium text-charcoal-900 mb-2">
                     <MessageSquareHeart className="w-4 h-4 text-terracotta" aria-hidden="true" />
                     <span>{dict.pillars.card3.author}</span>
-                    <span className="ml-auto text-[11px] font-mono text-charcoal-600">{dict.pillars.card3.badge}</span>
+                    <span className="ml-auto t-caption">{dict.pillars.card3.badge}</span>
                   </div>
-                  <p className="text-xs text-charcoal-600 italic leading-relaxed">
+                  <p className="t-body italic">
                     &ldquo;{dict.pillars.card3.quote}&rdquo;
                   </p>
                 </div>
@@ -501,32 +501,32 @@ export default function HomeClient() {
         <section id="taxas" className="py-20 sm:py-24 px-4 sm:px-6 bg-[#FAF7F2] dark:bg-[#151311] border-b border-warm-border/60 scroll-mt-20">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="font-hand text-xl sm:text-2xl text-terracotta dark:text-[#E3A088] font-semibold block mb-1.5">
+              <span className="t-hand block mb-1.5">
                 {dict.fees.eyebrow}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 dark:text-[#FAF8F5] font-normal tracking-tight mb-4">
+              <h2 className="t-h2 mb-4">
                 {dict.fees.title}
               </h2>
-              <p className="text-sm sm:text-base text-charcoal-600 dark:text-stone-300 font-sans leading-relaxed">
+              <p className="t-lead">
                 {dict.fees.subtitle}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border dark:border-[#2D2824] p-7 shadow-subtle flex flex-col justify-between">
+              <div className="card p-7 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-charcoal-600 dark:text-stone-400 mb-3">
+                  <span className="inline-block t-caption font-semibold mb-3">
                     {dict.fees.freeCard.badge}
                   </span>
                   <div className="flex items-baseline gap-2 mb-3">
-                    <span className="font-serif text-3xl text-charcoal-900 dark:text-[#FAF8F5] font-medium">
+                    <span className="t-metric">
                       {dict.fees.freeCard.price}
                     </span>
-                    <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-medium">
+                    <span className="text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                       {dict.fees.freeCard.priceTag}
                     </span>
                   </div>
-                  <p className="text-sm text-charcoal-600 dark:text-stone-300 leading-relaxed font-sans mb-5">
+                  <p className="t-body mb-5">
                     {dict.fees.freeCard.description}
                   </p>
                 </div>
@@ -544,24 +544,24 @@ export default function HomeClient() {
               <div className="rounded-3xl bg-dusty-rose-light/25 dark:bg-[#201C19] border-2 border-terracotta/70 dark:border-stone-400/80 p-7 shadow-card flex flex-col justify-between relative">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-terracotta dark:text-[#E8957D] font-semibold">
+                    <span className="text-xs text-terracotta dark:text-[#E8957D] font-semibold">
                       {dict.fees.guestCard.badge}
                     </span>
-                    <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 font-semibold">
+                    <span className="badge bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                       {dict.fees.guestCard.recommended}
                     </span>
                   </div>
-                  <h3 className="font-serif text-xl text-charcoal-900 dark:text-[#FAF8F5] mb-2.5">
+                  <h3 className="t-h3 mb-2.5">
                     {dict.fees.guestCard.title}
                   </h3>
-                  <p className="text-sm text-charcoal-700 dark:text-stone-300 leading-relaxed font-sans mb-5">
+                  <p className="t-body mb-5">
                     {dict.fees.guestCard.description}
                   </p>
                 </div>
 
                 <div className="space-y-2.5 pt-4 border-t border-warm-border/70 dark:border-[#332D28] text-xs font-sans">
                   <div className="rounded-xl bg-white dark:bg-[#171412] border border-warm-border dark:border-[#2D2824] p-3">
-                    <span className="font-mono text-[10px] uppercase text-charcoal-500 dark:text-stone-400 block mb-0.5">
+                    <span className="t-caption font-semibold block mb-0.5">
                       {dict.fees.guestCard.pixLabel}
                     </span>
                     <span className="text-charcoal-800 dark:text-stone-200 block">
@@ -570,7 +570,7 @@ export default function HomeClient() {
                     </span>
                   </div>
                   <div className="rounded-xl bg-white dark:bg-[#171412] border border-warm-border dark:border-[#2D2824] p-3">
-                    <span className="font-mono text-[10px] uppercase text-charcoal-500 dark:text-stone-400 block mb-0.5">
+                    <span className="t-caption font-semibold block mb-0.5">
                       {dict.fees.guestCard.cardLabel}
                     </span>
                     <span className="text-charcoal-800 dark:text-stone-200 block">
@@ -581,22 +581,22 @@ export default function HomeClient() {
                 </div>
               </div>
 
-              <div className="rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border dark:border-[#2D2824] p-7 shadow-subtle flex flex-col justify-between">
+              <div className="card p-7 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-charcoal-600 dark:text-stone-400 mb-3">
+                  <span className="inline-block t-caption font-semibold mb-3">
                     {dict.fees.parentsCard.badge}
                   </span>
-                  <h3 className="font-serif text-xl text-charcoal-900 dark:text-[#FAF8F5] mb-2.5">
+                  <h3 className="t-h3 mb-2.5">
                     {dict.fees.parentsCard.title}
                   </h3>
-                  <p className="text-sm text-charcoal-600 dark:text-stone-300 leading-relaxed font-sans mb-5">
+                  <p className="t-body mb-5">
                     {dict.fees.parentsCard.description}
                   </p>
                 </div>
 
                 <div className="space-y-2.5 pt-4 border-t border-warm-border/60 dark:border-[#2D2824] text-xs font-sans">
                   <div className="rounded-xl bg-cream-50 dark:bg-[#171412] border border-warm-border dark:border-[#2D2824] p-3">
-                    <span className="font-mono text-[10px] uppercase text-charcoal-500 dark:text-stone-400 block mb-0.5">
+                    <span className="t-caption font-semibold block mb-0.5">
                       {dict.fees.parentsCard.pixLabel}
                     </span>
                     <span className="text-charcoal-800 dark:text-stone-200 block">
@@ -604,7 +604,7 @@ export default function HomeClient() {
                     </span>
                   </div>
                   <div className="rounded-xl bg-cream-50 dark:bg-[#171412] border border-warm-border dark:border-[#2D2824] p-3">
-                    <span className="font-mono text-[10px] uppercase text-charcoal-500 dark:text-stone-400 block mb-0.5">
+                    <span className="t-caption font-semibold block mb-0.5">
                       {dict.fees.parentsCard.cardLabel}
                     </span>
                     <span className="text-charcoal-800 dark:text-stone-200 block">
@@ -615,7 +615,7 @@ export default function HomeClient() {
               </div>
             </div>
 
-            <p className="mt-6 text-center text-xs text-charcoal-600 dark:text-stone-400 font-sans">
+            <p className="mt-6 text-center t-caption">
               {dict.fees.footnote}
             </p>
           </div>
@@ -625,10 +625,10 @@ export default function HomeClient() {
         <section className="py-20 sm:py-24 px-4 sm:px-6 bg-cream-50 border-b border-warm-border/60">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <span className="font-hand text-xl sm:text-2xl text-terracotta dark:text-[#E3A088] font-semibold block mb-1.5">
+              <span className="t-hand block mb-1.5">
                 {dict.faq.eyebrow}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal tracking-tight">
+              <h2 className="t-h2">
                 {dict.faq.title}
               </h2>
             </div>
@@ -641,12 +641,12 @@ export default function HomeClient() {
         <section className="py-20 px-4 sm:px-6 bg-white dark:bg-[#12100E]">
           <div className="max-w-4xl mx-auto rounded-3xl bg-[#3D2E35] baby-dots text-white p-8 sm:p-14 text-center shadow-lift relative overflow-hidden dark:!bg-[#241B1F] dark:border dark:border-[#3A2D33]">
             <div className="relative z-10 max-w-xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 dark:bg-white/15 text-stone-200 dark:!text-[#E8E2D8] text-xs font-mono mb-6">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 dark:bg-white/15 text-stone-200 dark:!text-[#E8E2D8] text-xs mb-6">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#F3D37A]" aria-hidden="true" />
                 {dict.ctaFinal.badge}
               </span>
 
-              <h2 className="font-serif text-3xl sm:text-5xl text-white dark:!text-[#FAF8F5] font-normal tracking-tight mb-4">
+              <h2 className="t-h2 sm:text-5xl text-white dark:!text-[#FAF8F5] mb-4">
                 {dict.ctaFinal.title}
               </h2>
 

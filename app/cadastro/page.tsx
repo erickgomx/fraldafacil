@@ -189,30 +189,30 @@ export default function RegisterPage() {
             <Link href="/" className="inline-flex mb-3 group hover:opacity-95 transition">
               <BrandLogo size="md" />
             </Link>
-            <p className="text-xs text-charcoal-500 font-sans mt-1">
+            <p className="t-body mt-1">
               {dict.pageSubtitle}
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 shadow-subtle border border-warm-border">
+          <div className="card p-8">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-warm-border/60">
-              <h1 className="font-serif text-xl font-normal text-charcoal-900">
+              <h1 className="t-h1">
                 {dict.cardTitle}
               </h1>
-              <span className="text-[11px] font-mono text-charcoal-500">
+              <span className="t-hand text-lg sm:text-xl leading-none">
                 {dict.freeBadge}
               </span>
             </div>
 
             {error && (
-              <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-xs font-sans">
+              <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-sm">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1.5">
+                <label className="field-label">
                   {dict.eventTypeLabel}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -238,7 +238,7 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                <label className="field-label">
                   {dict.parentsLabel}
                 </label>
                 <div className="relative">
@@ -249,7 +249,7 @@ export default function RegisterPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={dict.parentsPlaceholder}
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                    className="field-input pl-9"
                   />
                 </div>
               </div>
@@ -271,10 +271,10 @@ export default function RegisterPage() {
                     className="mt-0.5 h-4 w-4 rounded border-warm-border text-charcoal-900 focus:ring-charcoal-900 cursor-pointer accent-charcoal-900"
                   />
                   <div className="flex-1">
-                    <span className="text-xs font-semibold text-charcoal-900 block">
+                    <span className="text-sm font-semibold text-charcoal-900 block">
                       {dict.noNameCheckboxTitle}
                     </span>
-                    <span className="text-[11px] text-charcoal-500 block mt-0.5 font-sans leading-relaxed">
+                    <span className="t-caption block mt-0.5 leading-relaxed">
                       {dict.noNameCheckboxHintBefore}{' '}
                       <em>
                         {dict.noNameCheckboxExamplePrefix} {name || dict.noNameCheckboxDefaultParents}
@@ -289,7 +289,7 @@ export default function RegisterPage() {
                 <div className="space-y-3 pt-1">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-dusty-blue font-semibold mb-1">
+                      <label className="field-label text-dusty-blue font-semibold">
                         {dict.boyNameLabel}
                       </label>
                       <input
@@ -297,12 +297,12 @@ export default function RegisterPage() {
                         value={boyName}
                         onChange={(e) => setBoyName(e.target.value)}
                         placeholder={dict.boyNamePlaceholder}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-dusty-blue/30 bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-dusty-blue"
+                        className="field-input border-dusty-blue/30 focus:border-dusty-blue focus:ring-dusty-blue/20"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-dusty-rose font-semibold mb-1">
+                      <label className="field-label text-dusty-rose font-semibold">
                         {dict.girlNameLabel}
                       </label>
                       <input
@@ -310,14 +310,14 @@ export default function RegisterPage() {
                         value={girlName}
                         onChange={(e) => setGirlName(e.target.value)}
                         placeholder={dict.girlNamePlaceholder}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-dusty-rose/30 bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-dusty-rose"
+                        className="field-input border-dusty-rose/30 focus:border-dusty-rose focus:ring-dusty-rose/20"
                       />
                     </div>
                   </div>
 
                   {eventType === 'FRALDA' && (
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                      <label className="field-label">
                         {dict.singleBabyNameLabel}
                       </label>
                       <input
@@ -325,7 +325,7 @@ export default function RegisterPage() {
                         value={babyName}
                         onChange={(e) => setBabyName(e.target.value)}
                         placeholder={dict.singleBabyNamePlaceholder}
-                        className="w-full px-3.5 py-2 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                        className="field-input"
                       />
                     </div>
                   )}
@@ -333,15 +333,15 @@ export default function RegisterPage() {
               )}
 
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-[11px] font-mono uppercase text-charcoal-500">
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="field-label mb-0">
                     {dict.slugLabel}
                   </label>
                   {slugManuallyEdited && (
                     <button
                       type="button"
                       onClick={handleResetSlugToAuto}
-                      className="inline-flex items-center gap-1 text-[11px] text-amber-700 hover:text-amber-900 font-sans underline"
+                      className="inline-flex items-center gap-1 text-xs text-amber-700 hover:text-amber-900 underline"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>{dict.suggestSlugButton}</span>
@@ -356,40 +356,40 @@ export default function RegisterPage() {
                     value={slug}
                     onChange={(e) => handleSlugInputChange(e.target.value)}
                     placeholder={dict.slugPlaceholder}
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 font-mono text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                    className="field-input pl-9"
                   />
                 </div>
-                <p className="text-[11px] text-charcoal-500 mt-1.5 font-mono">
+                <p className="t-caption mt-1.5">
                   {dict.slugPreviewPrefix}{' '}
                   <span className="text-charcoal-900 font-medium">
                     fralda.online/{slug || dict.slugPreviewPlaceholder}
                   </span>
                 </p>
                 {inlineSlugError && (
-                  <p className="text-[11px] text-dusty-rose mt-1 font-sans">
+                  <p className="text-xs text-dusty-rose mt-1">
                     {inlineSlugError}
                   </p>
                 )}
               </div>
 
               <div className="min-w-0">
-                <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                <label className="field-label">
                   {dict.eventDateLabel}
                 </label>
-                <div className="relative w-full min-w-0 overflow-hidden rounded-lg">
+                <div className="relative w-full min-w-0 overflow-hidden rounded-xl">
                   <Calendar className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-400 pointer-events-none z-10" />
                   <input
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="block w-full min-w-0 max-w-full box-border appearance-none pl-9 pr-3.5 py-2.5 min-h-[42px] rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs text-left focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                    className="field-input block min-w-0 max-w-full box-border appearance-none pl-9 text-left"
                   />
                 </div>
               </div>
 
               <div className="space-y-3 pt-1">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                  <label className="field-label">
                     {dict.emailLabel}
                   </label>
                   <div className="relative">
@@ -400,14 +400,14 @@ export default function RegisterPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={dict.emailPlaceholder}
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                      className="field-input pl-9"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                    <label className="field-label">
                       {dict.passwordLabel}
                     </label>
                     <div className="relative">
@@ -420,13 +420,13 @@ export default function RegisterPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder={dict.passwordPlaceholder}
-                        className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                        className="field-input pl-9"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                    <label className="field-label">
                       {dict.confirmPasswordLabel}
                     </label>
                     <div className="relative">
@@ -439,11 +439,11 @@ export default function RegisterPage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder={dict.confirmPasswordPlaceholder}
-                        className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                        className="field-input pl-9"
                       />
                     </div>
                     {confirmPassword.length > 0 && password !== confirmPassword && (
-                      <p className="text-[11px] text-dusty-rose mt-1 font-sans">
+                      <p className="text-xs text-dusty-rose mt-1">
                         {dict.passwordMismatchInline}
                       </p>
                     )}
@@ -455,19 +455,19 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="btn btn-md btn-primary w-full"
                 >
                   {loading ? (
                     <span>{dict.submitting}</span>
                   ) : (
                     <>
                       <span>{dict.submit}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-4 h-4" />
                     </>
                   )}
                 </button>
 
-                <p className="text-[11px] text-charcoal-500 font-sans text-center mt-3 leading-relaxed">
+                <p className="t-caption text-center mt-3 leading-relaxed">
                   {dict.legalPrefix}{' '}
                   <Link href="/termos" target="_blank" className="underline hover:text-charcoal-900 transition-colors">
                     {dict.terms}
@@ -482,7 +482,7 @@ export default function RegisterPage() {
             </form>
 
             <div className="mt-6 pt-5 border-t border-warm-border/60 text-center">
-              <p className="text-xs text-charcoal-500 font-sans">
+              <p className="t-body">
                 {dict.alreadyHaveAccount}{' '}
                 <Link href="/login" className="font-medium text-charcoal-900 underline underline-offset-2">
                   {dict.signInLink}

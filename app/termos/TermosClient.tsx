@@ -27,9 +27,9 @@ export default function TermosClient() {
               href="/"
               aria-label={root.backHome}
               title={root.backHome}
-              className="inline-flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto text-xs text-charcoal-600 hover:text-charcoal-900 transition-colors font-medium gap-1.5"
+              className="btn btn-sm btn-ghost w-9 px-0 sm:w-auto sm:px-4"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">{root.backHome}</span>
             </Link>
             <LanguageSwitcher size="sm" />
@@ -40,28 +40,28 @@ export default function TermosClient() {
 
       <main className="max-w-4xl mx-auto px-6 py-12 sm:py-16">
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-100 border border-warm-border text-charcoal-600 text-xs mb-4">
+          <div className="badge bg-cream-100 border border-warm-border text-charcoal-600 gap-1.5 px-3 py-1 mb-4">
             <FileText className="w-3.5 h-3.5 text-charcoal-700" />
             <span>{dict.badge}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal tracking-tight mb-4">
+          <h1 className="t-h1 mb-4">
             {dict.title}
           </h1>
 
-          <p className="text-sm text-charcoal-500 font-sans leading-relaxed max-w-2xl">
+          <p className="t-body max-w-2xl">
             {dict.intro}
           </p>
 
-          <p className="text-xs text-charcoal-400 font-mono mt-3">
+          <p className="t-caption mt-3">
             {root.lastUpdatedLabel} {root.lastUpdatedValue}
           </p>
         </div>
 
-        <div className="space-y-10 bg-white rounded-2xl p-8 sm:p-12 border border-warm-border shadow-subtle text-charcoal-700 text-xs sm:text-sm leading-relaxed">
+        <div className="card space-y-10 p-8 sm:p-12 text-charcoal-700 text-sm leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">01.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">01.</span>
               <span>{dict.s1Title}</span>
             </h2>
             <p>
@@ -76,8 +76,8 @@ export default function TermosClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">02.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">02.</span>
               <span>{dict.s2Title}</span>
             </h2>
             <p>
@@ -92,17 +92,17 @@ export default function TermosClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">03.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">03.</span>
               <span>{dict.s3Title}</span>
             </h2>
             <p>{dict.s3Intro}</p>
 
             <div className="p-4 rounded-xl bg-cream-50 border border-warm-border/80 space-y-2 mt-2">
-              <p className="font-medium text-charcoal-900 text-xs font-mono uppercase">
+              <p className="t-caption font-semibold text-charcoal-900">
                 {dict.s3BoxTitle}
               </p>
-              <ul className="list-disc list-inside space-y-1 text-charcoal-600 text-xs">
+              <ul className="list-disc list-inside space-y-1 text-charcoal-600 text-sm">
                 {dict.s3BoxItems.map((item) => (
                   <li key={item.label}>
                     <strong>{item.label}</strong> {item.text}
@@ -125,8 +125,8 @@ export default function TermosClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">04.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">04.</span>
               <span>{dict.s4Title}</span>
             </h2>
             <p>{dict.s4Intro}</p>
@@ -134,7 +134,7 @@ export default function TermosClient() {
               {dict.s4Forbidden.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-2 p-2.5 rounded-lg bg-dusty-rose-light border border-dusty-rose/20 text-xs text-dusty-rose"
+                  className="flex items-start gap-2 p-2.5 rounded-lg bg-dusty-rose-light border border-dusty-rose/20 text-sm text-dusty-rose"
                 >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                   <span>{item}</span>
@@ -145,26 +145,26 @@ export default function TermosClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">05.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">05.</span>
               <span>{dict.s5Title}</span>
             </h2>
             <p>
               {dict.s5Body}{' '}
-              <strong className="text-charcoal-900 font-mono text-xs">suporte@fralda.online</strong>.
+              <strong className="text-charcoal-900">suporte@fralda.online</strong>.
             </p>
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">06.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">06.</span>
               <span>{dict.s6Title}</span>
             </h2>
             <p>{dict.s6Body}</p>
           </section>
         </div>
 
-        <div className="mt-12 text-center text-xs text-charcoal-500 font-sans">
+        <div className="mt-12 text-center t-caption">
           <p>
             {dict.footerPrompt}{' '}
             <a href="mailto:suporte@fralda.online" className="text-charcoal-900 font-medium underline">

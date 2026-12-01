@@ -35,29 +35,29 @@ export default function HeroPreviewCard() {
         className="washi-tape absolute -top-1 left-1/2 -translate-x-1/2 -rotate-2 w-24 h-6 rounded-sm z-10 pointer-events-none"
       />
 
-      <div className="relative mx-auto max-w-md rounded-3xl bg-white border border-warm-border shadow-lift p-5 sm:p-6">
+      <div className="relative mx-auto max-w-md card p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-warm-border/60">
           <span className="font-hand text-lg text-dusty-rose font-semibold leading-none shrink-0">
             {dict.handNote}
           </span>
-          <div className="px-3 py-1 rounded-full bg-cream-100 border border-warm-border/70 text-[11px] font-mono text-charcoal-600 truncate">
+          <div className="px-3 py-1 rounded-full bg-cream-100 border border-warm-border/70 text-xs text-charcoal-600 truncate">
             fralda.online/mari-e-rafa
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-sage font-semibold shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-xs text-sage font-semibold shrink-0">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
             {dict.liveBadge}
           </span>
         </div>
 
         <div className="flex items-center gap-3.5 mb-5">
-          <div className="w-12 h-12 rounded-full bg-dusty-rose-light/80 border border-dusty-rose/25 flex items-center justify-center shrink-0 font-serif text-lg text-dusty-rose">
+          <div className="w-12 h-12 rounded-full bg-dusty-rose-light/80 border border-dusty-rose/25 flex items-center justify-center shrink-0 text-base font-semibold text-dusty-rose">
             M&amp;R
           </div>
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-charcoal-600 block">
+            <span className="t-caption font-semibold block">
               {dict.eventTypeLabel}
             </span>
-            <p className="font-serif text-lg text-charcoal-900 leading-snug">
+            <p className="t-h3">
               Mariana &amp; Rafael
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function HeroPreviewCard() {
               <Sparkles className="w-3.5 h-3.5 text-terracotta" aria-hidden="true" />
               {dict.pollTitle}
             </span>
-            <span className="font-mono text-[11px] text-charcoal-600 tabular-nums">
+            <span className="t-caption tabular-nums">
               {t(dict.votesCount, { count: totalVotes })}
             </span>
           </div>
@@ -96,7 +96,7 @@ export default function HeroPreviewCard() {
               }`}
             >
               <span>{dict.teamBoy}</span>
-              <span className="font-mono tabular-nums">{boyPercent}%</span>
+              <span className="tabular-nums">{boyPercent}%</span>
             </button>
             <button
               type="button"
@@ -108,7 +108,7 @@ export default function HeroPreviewCard() {
               }`}
             >
               <span>{dict.teamGirl}</span>
-              <span className="font-mono tabular-nums">{girlPercent}%</span>
+              <span className="tabular-nums">{girlPercent}%</span>
             </button>
           </div>
         </div>
@@ -122,16 +122,16 @@ export default function HeroPreviewCard() {
               <p className="text-xs font-semibold text-charcoal-900">
                 {dict.giftTitle}
               </p>
-              <p className="text-[11px] text-charcoal-600">
+              <p className="t-caption">
                 {dict.giftSubtitle}
               </p>
             </div>
           </div>
           <div className="text-right shrink-0">
-            <span className="block text-xs font-mono font-semibold text-charcoal-900 tabular-nums">
+            <span className="block text-xs font-semibold text-charcoal-900 tabular-nums">
               {dict.giftPrice}
             </span>
-            <span className="inline-block text-[10px] font-medium text-terracotta">
+            <span className="inline-block text-xs font-medium text-terracotta">
               {dict.giftAction}
             </span>
           </div>
@@ -146,12 +146,12 @@ export default function HeroPreviewCard() {
               <p className="text-xs font-semibold text-charcoal-900 truncate dark:!text-[#FAF8F5]">
                 {dict.toastSender}
               </p>
-              <p className="text-[11px] text-charcoal-600 truncate dark:!text-[#D6CEC3]">
+              <p className="text-xs text-charcoal-600 truncate dark:!text-[#D6CEC3]">
                 &ldquo;{dict.toastMessage}&rdquo;
               </p>
             </div>
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-400/30 text-emerald-700 dark:text-emerald-200 font-mono text-xs font-semibold tabular-nums">
+          <span className="shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-400/30 text-emerald-700 dark:text-emerald-200 text-xs font-semibold tabular-nums">
             {dict.toastAmount}
           </span>
         </div>

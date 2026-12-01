@@ -227,10 +227,10 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
     <div className="space-y-6">
       <div className="pb-4 border-b border-warm-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-medium text-charcoal-900">
+          <h1 className="t-h1">
             {dict.pageTitle}
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-500 font-sans mt-1">
+          <p className="t-body mt-1">
             {dict.pageSubtitle}
           </p>
         </div>
@@ -240,7 +240,7 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
             type="button"
             onClick={handleDownloadPdf}
             disabled={exportingPdf}
-            className="inline-flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium bg-charcoal-900 text-white hover:bg-charcoal-800 transition shadow-subtle disabled:opacity-60 self-start sm:self-auto shrink-0"
+            className="btn btn-md btn-primary self-start sm:self-auto shrink-0"
           >
             {exportingPdf ? (
               <>
@@ -258,17 +258,17 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
       </div>
 
       {feedbackError && (
-        <div className="p-3.5 rounded-xl bg-dusty-rose-light border border-dusty-rose/30 text-xs text-dusty-rose">
+        <div className="p-3.5 rounded-xl bg-dusty-rose-light border border-dusty-rose/30 text-sm text-dusty-rose">
           {feedbackError}
         </div>
       )}
 
       {messages.length === 0 ? (
-        <div className="bg-white rounded-2xl p-10 text-center border border-warm-border shadow-subtle max-w-md mx-auto">
-          <h3 className="font-serif text-base text-charcoal-900 font-medium">
+        <div className="card p-10 text-center max-w-md mx-auto">
+          <h3 className="t-h3">
             {dict.emptyTitle}
           </h3>
-          <p className="text-xs sm:text-sm text-charcoal-500 mt-1.5 leading-relaxed">
+          <p className="t-body mt-1.5">
             {dict.emptySubtitle}
           </p>
         </div>
@@ -287,15 +287,15 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
             return (
               <article
                 key={m.id}
-                className="bg-white rounded-2xl p-5 border border-warm-border shadow-subtle flex flex-col justify-between"
+                className="card p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div>
-                      <h3 className="font-serif text-base font-medium text-charcoal-900">
+                      <h3 className="t-h3">
                         {m.name}
                       </h3>
-                      <span className="text-xs text-charcoal-400">
+                      <span className="t-caption">
                         {formatDate(m.createdAt, {
                           day: '2-digit',
                           month: 'short',
@@ -308,7 +308,7 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
                     <div className="flex items-center gap-1.5 shrink-0">
                       {m.pollGuess && (
                         <span
-                          className={`text-[11px] px-2.5 py-0.5 rounded-full border ${
+                          className={`badge border ${
                             m.pollGuess === 'BOY'
                               ? 'bg-dusty-blue-light border-dusty-blue/30 text-dusty-blue'
                               : 'bg-dusty-rose-light border-dusty-rose/30 text-dusty-rose'
@@ -323,7 +323,7 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
                         onClick={() => handleDeleteMessage(m.id)}
                         disabled={deletingId === m.id}
                         title={dict.removeTitle}
-                        className="w-8 h-8 rounded-lg text-charcoal-400 hover:text-dusty-rose hover:bg-dusty-rose-light/60 flex items-center justify-center transition disabled:opacity-50"
+                        className="w-9 h-9 rounded-lg text-charcoal-400 hover:text-dusty-rose hover:bg-dusty-rose-light/60 flex items-center justify-center transition disabled:opacity-50"
                       >
                         {deletingId === m.id ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -360,9 +360,9 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
                         href={thankYouUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:text-emerald-900 underline underline-offset-2"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:text-emerald-900 underline underline-offset-2"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-4 h-4" />
                         <span>{dict.thankWhatsApp}</span>
                       </a>
                     </div>

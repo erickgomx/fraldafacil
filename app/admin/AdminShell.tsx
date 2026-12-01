@@ -42,7 +42,7 @@ export default function AdminShell({
             <Link href="/admin" className="group shrink-0">
               <BrandLogo size="sm" showTagline={false} />
             </Link>
-            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-cream-100 text-charcoal-600 border border-warm-border">
+            <span className="badge hidden sm:inline-flex bg-cream-100 text-charcoal-600 border border-warm-border">
               {dict.badge}
             </span>
           </div>
@@ -50,7 +50,7 @@ export default function AdminShell({
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span
               title={adminEmail}
-              className="hidden md:inline text-xs text-charcoal-500 truncate max-w-[160px] mr-1"
+              className="t-caption hidden md:inline truncate max-w-[160px] mr-1"
             >
               {adminName}
             </span>
@@ -70,10 +70,10 @@ export default function AdminShell({
                     key={item.key}
                     href={item.href}
                     onClick={() => setActiveSection(item.key)}
-                    className={`border-b-2 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors ${
+                    className={`border-b-2 py-2.5 text-sm whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'border-charcoal-900 text-charcoal-900 font-semibold'
-                        : 'border-transparent text-charcoal-500 hover:text-charcoal-800'
+                        ? 'border-terracotta text-charcoal-900 font-semibold'
+                        : 'border-transparent text-charcoal-500 hover:text-charcoal-900'
                     }`}
                   >
                     {item.label}

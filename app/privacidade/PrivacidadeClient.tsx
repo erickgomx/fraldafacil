@@ -27,9 +27,9 @@ export default function PrivacidadeClient() {
               href="/"
               aria-label={root.backHome}
               title={root.backHome}
-              className="inline-flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto text-xs text-charcoal-600 hover:text-charcoal-900 transition-colors font-medium gap-1.5"
+              className="btn btn-sm btn-ghost w-9 px-0 sm:w-auto sm:px-4"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">{root.backHome}</span>
             </Link>
             <LanguageSwitcher size="sm" />
@@ -40,28 +40,28 @@ export default function PrivacidadeClient() {
 
       <main className="max-w-4xl mx-auto px-6 py-12 sm:py-16">
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-100 border border-warm-border text-charcoal-600 text-xs mb-4">
+          <div className="badge bg-cream-100 border border-warm-border text-charcoal-600 gap-1.5 px-3 py-1 mb-4">
             <Shield className="w-3.5 h-3.5 text-charcoal-700" />
             <span>{dict.badge}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl text-charcoal-900 font-normal tracking-tight mb-4">
+          <h1 className="t-h1 mb-4">
             {dict.title}
           </h1>
 
-          <p className="text-sm text-charcoal-500 font-sans leading-relaxed max-w-2xl">
+          <p className="t-body max-w-2xl">
             {dict.intro}
           </p>
 
-          <p className="text-xs text-charcoal-400 font-mono mt-3">
+          <p className="t-caption mt-3">
             {root.lastUpdatedLabel} {root.lastUpdatedValue}
           </p>
         </div>
 
-        <div className="space-y-10 bg-white rounded-2xl p-8 sm:p-12 border border-warm-border shadow-subtle text-charcoal-700 text-xs sm:text-sm leading-relaxed">
+        <div className="card space-y-10 p-8 sm:p-12 text-charcoal-700 text-sm leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">01.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">01.</span>
               <span>{dict.s1Title}</span>
             </h2>
             <p>
@@ -73,24 +73,24 @@ export default function PrivacidadeClient() {
             </p>
             <p>
               {dict.s1P2}{' '}
-              <strong className="text-charcoal-900 font-mono text-xs">suporte@fralda.online</strong>.
+              <strong className="text-charcoal-900">suporte@fralda.online</strong>.
             </p>
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">02.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">02.</span>
               <span>{dict.s2Title}</span>
             </h2>
             <p>{dict.s2Intro}</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
               <div className="p-4 rounded-xl bg-cream-50 border border-warm-border/80">
-                <h3 className="font-medium text-charcoal-900 text-xs font-mono uppercase mb-2 flex items-center gap-1.5">
+                <h3 className="t-caption font-semibold text-charcoal-900 mb-2 flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 text-charcoal-600" />
                   <span>{dict.s2ParentsTitle}</span>
                 </h3>
-                <ul className="list-disc list-inside space-y-1 text-charcoal-600 text-xs">
+                <ul className="list-disc list-inside space-y-1 text-charcoal-600 text-sm">
                   {dict.s2ParentsItems.map((item) => (
                     <li key={item.label}>
                       <strong>{item.label}</strong> {item.text}
@@ -100,11 +100,11 @@ export default function PrivacidadeClient() {
               </div>
 
               <div className="p-4 rounded-xl bg-cream-50 border border-warm-border/80">
-                <h3 className="font-medium text-charcoal-900 text-xs font-mono uppercase mb-2 flex items-center gap-1.5">
+                <h3 className="t-caption font-semibold text-charcoal-900 mb-2 flex items-center gap-1.5">
                   <Eye className="w-3.5 h-3.5 text-charcoal-600" />
                   <span>{dict.s2GuestsTitle}</span>
                 </h3>
-                <ul className="list-disc list-inside space-y-1 text-charcoal-600 text-xs">
+                <ul className="list-disc list-inside space-y-1 text-charcoal-600 text-sm">
                   {dict.s2GuestsItems.map((item) => (
                     <li key={item.label}>
                       <strong>{item.label}</strong> {item.text}
@@ -116,8 +116,8 @@ export default function PrivacidadeClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">03.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">03.</span>
               <span>{dict.s3Title}</span>
             </h2>
             <p>
@@ -128,8 +128,8 @@ export default function PrivacidadeClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">04.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">04.</span>
               <span>{dict.s4Title}</span>
             </h2>
             <p>{dict.s4Intro}</p>
@@ -143,8 +143,8 @@ export default function PrivacidadeClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">05.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">05.</span>
               <span>{dict.s5Title}</span>
             </h2>
             <p>
@@ -153,7 +153,7 @@ export default function PrivacidadeClient() {
             </p>
             <div className="space-y-2 mt-2">
               {dict.s5Operators.map((op) => (
-                <div key={op.label} className="p-3 bg-cream-50/60 rounded-lg border border-warm-border/60 text-xs">
+                <div key={op.label} className="p-3 bg-cream-50/60 rounded-lg border border-warm-border/60 text-sm">
                   <strong>{op.label}</strong> {op.text}
                 </div>
               ))}
@@ -161,8 +161,8 @@ export default function PrivacidadeClient() {
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">06.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">06.</span>
               <span>{dict.s6Title}</span>
             </h2>
             <p>{dict.s6Intro}</p>
@@ -170,7 +170,7 @@ export default function PrivacidadeClient() {
               {dict.s6Rights.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2 p-2.5 rounded-lg bg-cream-50/40 border border-warm-border/40 text-xs"
+                  className="flex items-start gap-2 p-2.5 rounded-lg bg-cream-50/40 border border-warm-border/40 text-sm"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{item}</span>
@@ -179,38 +179,38 @@ export default function PrivacidadeClient() {
             </div>
             <p className="mt-3">
               {dict.s6OutroBefore}{' '}
-              <strong className="text-charcoal-900 font-mono text-xs">suporte@fralda.online</strong>{' '}
+              <strong className="text-charcoal-900">suporte@fralda.online</strong>{' '}
               {dict.s6OutroAfter}
             </p>
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">07.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">07.</span>
               <span>{dict.s7Title}</span>
             </h2>
             <p>{dict.s7P1}</p>
             <p>
               {dict.s7P2Before}
-              <code className="bg-cream-100 px-1.5 py-0.5 rounded text-xs font-mono">auth_token</code>{' '}
+              <code className="bg-cream-100 px-1.5 py-0.5 rounded text-xs">auth_token</code>{' '}
               {dict.s7P2Mid1}{' '}
-              <code className="bg-cream-100 px-1.5 py-0.5 rounded text-xs font-mono">HttpOnly</code>{' '}
+              <code className="bg-cream-100 px-1.5 py-0.5 rounded text-xs">HttpOnly</code>{' '}
               {dict.s7P2And}{' '}
-              <code className="bg-cream-100 px-1.5 py-0.5 rounded text-xs font-mono">Secure</code>
+              <code className="bg-cream-100 px-1.5 py-0.5 rounded text-xs">Secure</code>
               {dict.s7P2After}
             </p>
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal-900 flex items-center gap-2">
-              <span className="text-charcoal-400 font-mono text-sm">08.</span>
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">08.</span>
               <span>{dict.s8Title}</span>
             </h2>
             <p>{dict.s8Body}</p>
           </section>
         </div>
 
-        <div className="mt-12 text-center text-xs text-charcoal-500 font-sans">
+        <div className="mt-12 text-center t-caption">
           <p>{dict.footerTitle}</p>
           <p className="mt-1">
             {dict.footerContactPrefix}{' '}

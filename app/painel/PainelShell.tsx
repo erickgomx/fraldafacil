@@ -59,10 +59,10 @@ export default function PainelShell(props: PainelShellProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`border-b-2 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors ${
+                    className={`border-b-2 py-2.5 text-sm whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'border-charcoal-900 text-charcoal-900 font-semibold'
-                        : 'border-transparent text-charcoal-500 hover:text-charcoal-800'
+                        ? 'border-terracotta text-charcoal-900 font-semibold'
+                        : 'border-transparent text-charcoal-500 hover:text-charcoal-900'
                     }`}
                   >
                     {item.label}

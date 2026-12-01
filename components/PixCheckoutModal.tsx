@@ -500,10 +500,10 @@ export default function PixCheckoutModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-900/40 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-elevated border border-warm-border relative">
+      <div className="card max-w-lg w-full overflow-hidden shadow-elevated relative">
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 z-10 w-8 h-8 rounded-lg bg-cream-100 hover:bg-cream-200 text-charcoal-600 flex items-center justify-center transition"
+          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-lg bg-cream-100 hover:bg-cream-200 text-charcoal-600 flex items-center justify-center transition"
           aria-label={dict.closeAria}
         >
           <X className="w-4 h-4" />
@@ -514,13 +514,13 @@ export default function PixCheckoutModal({
             <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-700 mx-auto flex items-center justify-center mb-4 border border-amber-200">
               <Clock className="w-6 h-6" />
             </div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-amber-700 block mb-1">
+            <span className="t-caption font-semibold text-amber-700 block mb-1">
               {dict.blocked.eyebrow}
             </span>
-            <h3 className="font-serif text-2xl text-charcoal-900 font-normal mb-2">
+            <h3 className="t-h3 mb-2">
               {dict.blocked.title}
             </h3>
-            <p className="text-xs sm:text-sm text-charcoal-600 max-w-sm mx-auto mb-6 leading-relaxed font-sans">
+            <p className="t-body max-w-sm mx-auto mb-6">
               {dict.blocked.bodyBefore}
               <strong className="font-medium text-charcoal-800">{parentsNames}</strong>
               {dict.blocked.bodyAfter}
@@ -528,7 +528,7 @@ export default function PixCheckoutModal({
             <button
               type="button"
               onClick={handleClose}
-              className="py-2.5 px-6 rounded-lg font-medium text-xs bg-charcoal-900 text-white hover:bg-charcoal-800 transition shadow-subtle"
+              className="btn btn-md btn-primary"
             >
               {dict.blocked.backButton}
             </button>
@@ -538,26 +538,26 @@ export default function PixCheckoutModal({
             {step === 'FORM' && (
               <div className="p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
                 <div className="text-center mb-6">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-charcoal-400 block mb-1">
+                  <span className="t-caption font-semibold block mb-1">
                     {dict.form.eyebrow}
                   </span>
-                  <h3 className="font-serif text-2xl text-charcoal-900 font-normal">
+                  <h3 className="t-h3">
                     {selectedGift ? localizeGiftTitle(selectedGift.title, locale) : dict.form.customGiftTitle}
                   </h3>
-                  <p className="text-xs text-charcoal-500 mt-1 font-sans">
+                  <p className="t-body mt-1">
                     {dict.form.forShowerOf}{' '}
                     <strong className="font-medium text-charcoal-800">{parentsNames}</strong>
                   </p>
                 </div>
 
                 {locale !== 'pt' && (
-                  <div className="mb-4 px-3 py-2 rounded-lg bg-cream-50 border border-warm-border text-[11px] text-charcoal-600 font-sans text-center">
+                  <div className="mb-4 px-3 py-2 rounded-lg bg-cream-50 border border-warm-border text-xs text-charcoal-600 text-center">
                     {dict.form.brlCurrencyNotice}
                   </div>
                 )}
 
                 <div className="mb-6">
-                  <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-2">
+                  <label className="field-label mb-2">
                     {dict.form.paymentMethodLabel}
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -580,10 +580,10 @@ export default function PixCheckoutModal({
                         <QrCode className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="block text-xs font-semibold leading-tight">
+                        <span className="block text-sm font-semibold leading-tight">
                           {dict.form.pixTitle}
                         </span>
-                        <span className="text-[10px] text-charcoal-400 leading-tight block">
+                        <span className="text-xs text-charcoal-400 leading-tight block">
                           {dict.form.pixSubtitle}
                         </span>
                       </div>
@@ -608,10 +608,10 @@ export default function PixCheckoutModal({
                         <CreditCard className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="block text-xs font-semibold leading-tight">
+                        <span className="block text-sm font-semibold leading-tight">
                           {dict.form.cardTitle}
                         </span>
-                        <span className="text-[10px] text-charcoal-400 leading-tight block">
+                        <span className="text-xs text-charcoal-400 leading-tight block">
                           {dict.form.cardSubtitle}
                         </span>
                       </div>
@@ -620,7 +620,7 @@ export default function PixCheckoutModal({
                 </div>
 
                 {error && (
-                  <div className="mb-4 p-3 rounded-lg bg-dusty-rose-light text-dusty-rose text-xs font-sans border border-dusty-rose/30 flex items-center gap-2">
+                  <div className="mb-4 p-3 rounded-xl bg-dusty-rose-light text-dusty-rose text-sm border border-dusty-rose/30 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -628,16 +628,16 @@ export default function PixCheckoutModal({
 
                 <form onSubmit={handleProceedToPayment} className="space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                    <label className="field-label">
                       {dict.form.giftAmountLabel}
                     </label>
                     {selectedGift ? (
-                      <div className="p-3 bg-cream-50 rounded-lg border border-warm-border font-mono text-base font-semibold text-charcoal-900 tabular-nums">
+                      <div className="p-3 bg-cream-50 rounded-xl border border-warm-border text-base font-semibold text-charcoal-900 tabular-nums">
                         {formatCurrency(selectedGift.price)}
                       </div>
                     ) : (
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-charcoal-400">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-charcoal-400">
                           R$
                         </span>
                         <input
@@ -648,27 +648,27 @@ export default function PixCheckoutModal({
                           value={customAmount}
                           onChange={(e) => setCustomAmount(e.target.value)}
                           placeholder={dict.form.giftAmountPlaceholder}
-                          className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-warm-border bg-cream-50/50 text-charcoal-900 font-mono text-sm font-semibold focus:bg-white focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                          className="field-input pl-10 font-semibold tabular-nums"
                         />
                       </div>
                     )}
                   </div>
 
-                  <div className="bg-cream-50/70 p-3.5 rounded-xl border border-warm-border text-xs space-y-1.5 font-sans">
+                  <div className="bg-cream-50/70 p-3.5 rounded-xl border border-warm-border text-sm space-y-1.5">
                     <div className="flex justify-between text-charcoal-600">
                       <span>{dict.form.summaryGiftValue}</span>
-                      <span className="font-mono font-medium text-charcoal-900">
+                      <span className="font-medium text-charcoal-900 tabular-nums">
                         {formatCurrency(feeCalculation.baseAmount)}
                       </span>
                     </div>
 
                     {feeCalculation.feePayer === 'GUEST' ? (
-                      <div className="flex justify-between text-charcoal-500 text-[11px]">
+                      <div className="flex justify-between text-charcoal-500 text-xs">
                         <span>{t(dict.form.summaryFeeLine, { rate: formattedEffectiveRate })}</span>
-                        <span className="font-mono">+ {formatCurrency(feeCalculation.totalFee)}</span>
+                        <span className="tabular-nums">+ {formatCurrency(feeCalculation.totalFee)}</span>
                       </div>
                     ) : (
-                      <div className="text-[11px] text-emerald-700 italic">
+                      <div className="text-xs text-emerald-700 italic">
                         {dict.form.summaryParentsCover}
                       </div>
                     )}
@@ -677,21 +677,21 @@ export default function PixCheckoutModal({
                       <span className="font-medium text-charcoal-900">
                         {dict.form.summaryTotalToPay}
                       </span>
-                      <span className="font-mono text-base font-semibold text-charcoal-900">
+                      <span className="text-base font-semibold text-charcoal-900 tabular-nums">
                         {formatCurrency(feeCalculation.chargeAmount)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-warm-border bg-cream-50/40 space-y-4">
+                  <div className="p-4 rounded-2xl border border-warm-border bg-cream-50/40 space-y-4">
                     {isRaffleActive && (
                       <div className="p-3 rounded-xl bg-cream-100/80 border border-terracotta/30 flex items-start gap-2.5">
                         <Ticket className="w-4 h-4 text-terracotta shrink-0 mt-0.5" />
                         <div className="text-left">
-                          <span className="block text-[11px] font-semibold text-charcoal-900">
+                          <span className="block text-xs font-semibold text-charcoal-900">
                             {dict.form.raffleBannerTitle}
                           </span>
-                          <span className="block text-[11px] text-charcoal-600 font-sans leading-relaxed">
+                          <span className="block text-xs text-charcoal-600 leading-relaxed">
                             {rafflePrize
                               ? t(dict.form.raffleBannerWithPrize, { prize: rafflePrize })
                               : dict.form.raffleBannerWithoutPrize}
@@ -701,7 +701,7 @@ export default function PixCheckoutModal({
                     )}
 
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                      <label className="field-label">
                         {isRaffleActive ? dict.form.nameLabelRequired : dict.form.nameLabelOptional}
                       </label>
                       <input
@@ -714,13 +714,13 @@ export default function PixCheckoutModal({
                             ? dict.form.namePlaceholderRequired
                             : dict.form.namePlaceholderOptional
                         }
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                        className="field-input"
                       />
                     </div>
 
                     {showPollOption && (
                       <div>
-                        <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1.5">
+                        <label className="field-label">
                           {dict.form.pollGuessLabel}
                         </label>
                         <div className="grid grid-cols-3 gap-2">
@@ -762,7 +762,7 @@ export default function PixCheckoutModal({
                     )}
 
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                      <label className="field-label">
                         {dict.form.messageLabel}
                       </label>
                       <textarea
@@ -770,7 +770,7 @@ export default function PixCheckoutModal({
                         value={payerMessage}
                         onChange={(e) => setPayerMessage(e.target.value)}
                         placeholder={dict.form.messagePlaceholder}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-charcoal-900 resize-none"
+                        className="field-input h-auto py-3 min-h-[96px] resize-none"
                       />
                     </div>
 
@@ -778,7 +778,7 @@ export default function PixCheckoutModal({
                       <div className="space-y-3 pt-2 border-t border-warm-border/60">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                            <label className="field-label">
                               {dict.form.emailLabel}
                             </label>
                             <input
@@ -786,12 +786,12 @@ export default function PixCheckoutModal({
                               value={payerEmail}
                               onChange={(e) => setPayerEmail(e.target.value)}
                               placeholder={dict.form.emailPlaceholderRaffle}
-                              className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                              className="field-input"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                            <label className="field-label">
                               {dict.form.whatsappLabel}
                             </label>
                             <input
@@ -800,17 +800,17 @@ export default function PixCheckoutModal({
                               value={payerPhone}
                               onChange={(e) => setPayerPhone(formatPhone(e.target.value))}
                               placeholder="(11) 99999-9999"
-                              className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                              className="field-input"
                             />
                           </div>
                         </div>
 
-                        <p className="text-[11px] text-charcoal-500 font-sans">
+                        <p className="t-caption">
                           {dict.form.raffleContactHint}
                         </p>
 
                         <div>
-                          <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                          <label className="field-label">
                             {dict.form.cpfOptionalLabel}
                           </label>
                           <input
@@ -819,7 +819,7 @@ export default function PixCheckoutModal({
                             value={payerCpf}
                             onChange={(e) => setPayerCpf(formatCpf(e.target.value))}
                             placeholder="000.000.000-00"
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                            className="field-input tabular-nums"
                           />
                         </div>
                       </div>
@@ -828,16 +828,16 @@ export default function PixCheckoutModal({
                         <button
                           type="button"
                           onClick={() => setShowContactFields((prev) => !prev)}
-                          className="w-full flex items-center justify-between text-left text-[11px] text-charcoal-600 hover:text-charcoal-900 py-1 transition"
+                          className="w-full flex items-center justify-between text-left text-xs text-charcoal-600 hover:text-charcoal-900 py-1 transition"
                         >
-                          <span className="font-sans">
+                          <span>
                             {dict.form.optionalContactToggle}{' '}
                             <span className="text-charcoal-400">{dict.form.optionalContactHint}</span>
                           </span>
                           {showContactFields ? (
-                            <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+                            <ChevronUp className="w-4 h-4 shrink-0" />
                           ) : (
-                            <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+                            <ChevronDown className="w-4 h-4 shrink-0" />
                           )}
                         </button>
 
@@ -845,7 +845,7 @@ export default function PixCheckoutModal({
                           <div className="mt-3 space-y-3">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                               <div>
-                                <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                                <label className="field-label">
                                   {dict.form.yourEmailLabel}
                                 </label>
                                 <input
@@ -853,12 +853,12 @@ export default function PixCheckoutModal({
                                   value={payerEmail}
                                   onChange={(e) => setPayerEmail(e.target.value)}
                                   placeholder={dict.form.yourEmailPlaceholder}
-                                  className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                                  className="field-input"
                                 />
                               </div>
 
                               <div>
-                                <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                                <label className="field-label">
                                   {dict.form.yourCpfLabel}
                                 </label>
                                 <input
@@ -867,13 +867,13 @@ export default function PixCheckoutModal({
                                   value={payerCpf}
                                   onChange={(e) => setPayerCpf(formatCpf(e.target.value))}
                                   placeholder="000.000.000-00"
-                                  className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                                  className="field-input tabular-nums"
                                 />
                               </div>
                             </div>
 
                             <div>
-                              <label className="block text-[11px] font-mono uppercase text-charcoal-500 mb-1">
+                              <label className="field-label">
                                 {dict.form.whatsappLabel}
                               </label>
                               <input
@@ -882,7 +882,7 @@ export default function PixCheckoutModal({
                                 value={payerPhone}
                                 onChange={(e) => setPayerPhone(formatPhone(e.target.value))}
                                 placeholder="(11) 99999-9999"
-                                className="w-full px-3.5 py-2.5 rounded-lg border border-warm-border bg-white text-charcoal-900 text-xs focus:outline-none focus:ring-1 focus:ring-charcoal-900"
+                                className="field-input"
                               />
                             </div>
                           </div>
@@ -894,11 +894,11 @@ export default function PixCheckoutModal({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2 disabled:opacity-60"
+                    className="btn btn-md btn-primary w-full"
                   >
                     {loading ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                         <span>{dict.form.processingButton}</span>
                       </>
                     ) : paymentMethod === 'PIX' ? (
@@ -908,7 +908,7 @@ export default function PixCheckoutModal({
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] font-sans text-charcoal-400 pt-1">
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-charcoal-400 pt-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-stone-500" />
                     <span>{dict.form.securityFooter}</span>
                   </div>
@@ -918,13 +918,13 @@ export default function PixCheckoutModal({
 
             {step === 'PIX' && (
               <div className="p-6 sm:p-8 text-center max-h-[90vh] overflow-y-auto">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-charcoal-400 block mb-1">
+                <span className="t-caption font-semibold block mb-1">
                   {dict.pixStep.eyebrow}
                 </span>
-                <h3 className="font-serif text-2xl text-charcoal-900 font-normal mb-1">
+                <h3 className="t-h3 mb-1">
                   {dict.pixStep.title}
                 </h3>
-                <p className="text-xs text-charcoal-500 mb-6 font-sans">
+                <p className="t-body mb-6">
                   {dict.pixStep.subtitle}
                 </p>
 
@@ -938,30 +938,30 @@ export default function PixCheckoutModal({
                 <div className="mb-6">
                   <button
                     onClick={handleCopyPix}
-                    className="w-full py-3 px-4 rounded-lg font-medium text-xs bg-charcoal-900 text-white hover:bg-charcoal-800 transition flex items-center justify-center gap-2 shadow-subtle"
+                    className="btn btn-md btn-primary w-full"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-4 h-4" />
                         <span>{dict.pixStep.copiedButton}</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-stone-400" />
+                        <Copy className="w-4 h-4" />
                         <span>{dict.pixStep.copyButton}</span>
                       </>
                     )}
                   </button>
                 </div>
 
-                <div className="flex items-center justify-center gap-2 text-xs font-mono text-charcoal-600 bg-cream-100/70 py-2.5 px-4 rounded-lg border border-warm-border mb-3">
+                <div className="flex items-center justify-center gap-2 text-xs text-charcoal-600 bg-cream-100/70 py-2.5 px-4 rounded-lg border border-warm-border mb-3">
                   <span className="w-2 h-2 rounded-full bg-stone-500 animate-pulse" />
                   <span>{dict.pixStep.waitingText}</span>
                 </div>
 
                 {error && (
-                  <div className="mb-3 p-2.5 rounded-lg bg-cream-100 text-charcoal-700 text-xs font-sans border border-warm-border flex items-center justify-center gap-2">
-                    <AlertCircle className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                  <div className="mb-3 p-2.5 rounded-lg bg-cream-100 text-charcoal-700 text-sm border border-warm-border flex items-center justify-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-stone-500 shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -970,11 +970,11 @@ export default function PixCheckoutModal({
                   type="button"
                   onClick={handleManualCheck}
                   disabled={checkingPayment}
-                  className="w-full py-2.5 px-3 rounded-lg text-xs font-medium text-charcoal-700 bg-cream-50 hover:bg-cream-100 border border-warm-border transition flex items-center justify-center gap-2 mb-4"
+                  className="btn btn-md btn-secondary w-full mb-4"
                 >
                   {checkingPayment ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       <span>{dict.pixStep.checkingButton}</span>
                     </>
                   ) : (
@@ -986,7 +986,7 @@ export default function PixCheckoutModal({
                   <button
                     type="button"
                     onClick={() => setStep('FORM')}
-                    className="text-xs text-charcoal-500 hover:text-charcoal-800 underline underline-offset-2"
+                    className="btn btn-sm btn-ghost"
                   >
                     {dict.pixStep.changeDataButton}
                   </button>
@@ -997,22 +997,22 @@ export default function PixCheckoutModal({
             {step === 'CARD_BRICK' && (
               <div className="p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
                 <div className="text-center mb-6">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-charcoal-400 block mb-1">
+                  <span className="t-caption font-semibold block mb-1">
                     {dict.cardStep.eyebrow}
                   </span>
-                  <h3 className="font-serif text-2xl text-charcoal-900 font-normal">
+                  <h3 className="t-h3">
                     {dict.cardStep.title}
                   </h3>
-                  <p className="text-xs text-charcoal-500 mt-1 font-sans">
+                  <p className="t-body mt-1">
                     {dict.cardStep.totalPrefix}{' '}
-                    <strong className="font-semibold text-charcoal-900">
+                    <strong className="font-semibold text-charcoal-900 tabular-nums">
                       {formatCurrency(feeCalculation.chargeAmount)}
                     </strong>
                   </p>
                 </div>
 
                 {error && (
-                  <div className="mb-4 p-3 rounded-lg bg-dusty-rose-light text-dusty-rose text-xs font-sans border border-dusty-rose/30 flex items-center gap-2">
+                  <div className="mb-4 p-3 rounded-xl bg-dusty-rose-light text-dusty-rose text-sm border border-dusty-rose/30 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -1021,14 +1021,14 @@ export default function PixCheckoutModal({
                 {hasPublicKey && readyPublicKey === effectivePublicKey ? (
                   <div className="relative min-h-[300px]">
                     {cardProcessing && (
-                      <div className="absolute inset-0 bg-white/80 backdrop-blur-[1px] flex flex-col items-center justify-center z-10 text-xs text-charcoal-700">
+                      <div className="absolute inset-0 bg-white/80 backdrop-blur-[1px] flex flex-col items-center justify-center z-10 text-sm text-charcoal-700">
                         <Loader2 className="w-6 h-6 animate-spin text-charcoal-800 mb-2" />
                         <span className="font-medium">{dict.cardStep.processingOperator}</span>
                       </div>
                     )}
 
                     {!cardBrickReady && (
-                      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center py-12 text-xs text-charcoal-500">
+                      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center py-12 text-sm text-charcoal-500">
                         <Loader2 className="w-6 h-6 animate-spin text-charcoal-400 mb-2" />
                         <span>{dict.cardStep.loadingBrick}</span>
                       </div>
@@ -1046,15 +1046,15 @@ export default function PixCheckoutModal({
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-cream-100/60 p-5 rounded-xl border border-warm-border text-center space-y-4">
+                  <div className="bg-cream-100/60 p-5 rounded-2xl border border-warm-border text-center space-y-4">
                     <div className="w-10 h-10 rounded-full bg-cream-200 text-charcoal-700 mx-auto flex items-center justify-center">
                       <CreditCard className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-serif text-base text-charcoal-900 font-medium">
+                      <h4 className="t-h3">
                         {dict.cardStep.unavailableTitle}
                       </h4>
-                      <p className="text-xs text-charcoal-500 mt-1 max-w-sm mx-auto font-sans leading-relaxed">
+                      <p className="t-body mt-1 max-w-sm mx-auto">
                         {dict.cardStep.unavailableDescription}
                       </p>
                     </div>
@@ -1062,7 +1062,7 @@ export default function PixCheckoutModal({
                     <button
                       type="button"
                       onClick={() => setStep('FORM')}
-                      className="w-full py-3 px-4 rounded-lg font-medium text-xs text-white bg-charcoal-900 hover:bg-charcoal-800 transition shadow-subtle flex items-center justify-center gap-2"
+                      className="btn btn-md btn-primary w-full"
                     >
                       {dict.cardStep.backToPixCta}
                     </button>
@@ -1073,11 +1073,11 @@ export default function PixCheckoutModal({
                   <button
                     type="button"
                     onClick={() => setStep('FORM')}
-                    className="text-charcoal-500 hover:text-charcoal-800 underline underline-offset-2"
+                    className="btn btn-sm btn-ghost"
                   >
                     {dict.cardStep.backChoosePix}
                   </button>
-                  <div className="flex items-center gap-1 text-[11px] font-sans text-charcoal-400">
+                  <div className="flex items-center gap-1 text-xs text-charcoal-400">
                     <ShieldCheck className="w-3.5 h-3.5 text-stone-500" />
                     <span>{dict.cardStep.encryptedBadge}</span>
                   </div>
@@ -1092,33 +1092,33 @@ export default function PixCheckoutModal({
                 </div>
 
                 {isDemo && (
-                  <span className="inline-block mb-3 text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream-100 border border-warm-border text-charcoal-600">
+                  <span className="badge mb-3 bg-cream-100 border border-warm-border text-charcoal-600">
                     {dict.successStep.demoBadge}
                   </span>
                 )}
 
-                <h3 className="font-serif text-2xl text-charcoal-900 font-normal mb-2">
+                <h3 className="t-h3 mb-2">
                   {dict.successStep.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-charcoal-600 max-w-sm mx-auto mb-6 leading-relaxed font-sans">
+                <p className="t-body max-w-sm mx-auto mb-6">
                   {payerMessage.trim()
                     ? dict.successStep.bodyWithMessage
                     : dict.successStep.bodyWithoutMessage}
                 </p>
 
                 {raffleTicketNumber !== null && (
-                  <div className="mb-6 mx-auto max-w-xs rounded-xl bg-cream-50 border-2 border-terracotta/40 p-4 shadow-subtle">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-terracotta block mb-1">
+                  <div className="mb-6 mx-auto max-w-xs rounded-2xl bg-cream-50 border-2 border-terracotta/40 p-4 shadow-subtle">
+                    <span className="t-caption font-semibold text-terracotta block mb-1">
                       {dict.successStep.raffleBadge}
                     </span>
-                    <strong className="font-serif text-3xl font-semibold text-charcoal-900 tabular-nums block my-1">
+                    <strong className="t-metric block my-1">
                       Nº #{String(raffleTicketNumber).padStart(3, '0')}
                     </strong>
-                    <p className="text-[11px] text-charcoal-600 mt-1 font-sans">
+                    <p className="t-caption mt-1">
                       {dict.successStep.raffleParticipating}
                     </p>
-                    <div className="mt-3 pt-2.5 border-t border-warm-border/70 text-[11px] font-medium text-terracotta font-sans">
+                    <div className="mt-3 pt-2.5 border-t border-warm-border/70 text-xs font-medium text-terracotta">
                       {isValidEmail(payerEmail)
                         ? t(dict.successStep.raffleCopySent, { email: payerEmail.trim() })
                         : dict.successStep.raffleScreenshotHint}
@@ -1128,7 +1128,7 @@ export default function PixCheckoutModal({
 
                 <button
                   onClick={handleClose}
-                  className="py-2.5 px-6 rounded-lg font-medium text-xs bg-charcoal-900 text-white hover:bg-charcoal-800 transition shadow-subtle"
+                  className="btn btn-md btn-primary"
                 >
                   {dict.successStep.backButton}
                 </button>

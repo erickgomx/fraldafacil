@@ -35,18 +35,18 @@ export default function DiaperCalculator() {
   return (
     <div className="max-w-5xl mx-auto">
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="font-hand text-xl sm:text-2xl text-terracotta dark:text-[#E3A088] font-semibold block mb-1.5">
+        <span className="t-hand block mb-1.5">
           {dict.eyebrow}
         </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 dark:text-[#FAF8F5] font-normal tracking-tight mb-3.5">
+        <h2 className="t-h2 mb-3.5">
           {dict.title}
         </h2>
-        <p className="text-sm sm:text-base text-charcoal-600 dark:text-stone-300 font-sans leading-relaxed">
+        <p className="t-lead">
           {dict.subtitle}
         </p>
       </div>
 
-      <div className="rounded-3xl bg-white dark:bg-[#1C1917] border border-warm-border dark:border-[#2D2824] shadow-elevated overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Controles */}
         <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-7">
           <div className="space-y-6">
@@ -54,11 +54,11 @@ export default function DiaperCalculator() {
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <label
                   htmlFor="calc-guests"
-                  className="text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-stone-300"
+                  className="field-label mb-0"
                 >
                   {dict.guestsLabel}
                 </label>
-                <span className="px-3 py-1 rounded-full bg-cream-100 dark:bg-stone-800 border border-warm-border text-xs font-mono font-semibold text-charcoal-900 dark:text-stone-100 tabular-nums">
+                <span className="px-3 py-1 rounded-full bg-cream-100 dark:bg-stone-800 border border-warm-border text-xs font-semibold text-charcoal-900 dark:text-stone-100 tabular-nums">
                   {t(dict.guestsUnit, { count: guests })}
                 </span>
               </div>
@@ -72,7 +72,7 @@ export default function DiaperCalculator() {
                 onChange={(e) => setGuests(Number(e.target.value))}
                 className="w-full nursery-range"
               />
-              <div className="flex justify-between text-[11px] font-mono text-charcoal-500 dark:text-stone-400 mt-1.5">
+              <div className="flex justify-between t-caption tabular-nums mt-1.5">
                 <span>10</span>
                 <span>60</span>
                 <span>120</span>
@@ -83,11 +83,11 @@ export default function DiaperCalculator() {
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <label
                   htmlFor="calc-average"
-                  className="text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-stone-300"
+                  className="field-label mb-0"
                 >
                   {dict.averageLabel}
                 </label>
-                <span className="px-3 py-1 rounded-full bg-cream-100 dark:bg-stone-800 border border-warm-border text-xs font-mono font-semibold text-terracotta dark:text-[#E3A088] tabular-nums">
+                <span className="px-3 py-1 rounded-full bg-cream-100 dark:bg-stone-800 border border-warm-border text-xs font-semibold text-terracotta dark:text-[#E3A088] tabular-nums">
                   {formattedAverage}
                 </span>
               </div>
@@ -102,7 +102,7 @@ export default function DiaperCalculator() {
                 className="w-full nursery-range"
               />
               <div className="flex flex-wrap items-center gap-2 mt-4">
-                <span className="text-[11px] font-medium text-charcoal-500 dark:text-stone-400 mr-1">
+                <span className="t-caption font-medium mr-1">
                   {dict.presetsLabel}
                 </span>
                 {PRESET_AMOUNTS.map((preset) => {
@@ -112,7 +112,7 @@ export default function DiaperCalculator() {
                       key={preset}
                       type="button"
                       onClick={() => setAverageGift(preset)}
-                      className={`cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition border ${
+                      className={`cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-semibold tabular-nums transition border ${
                         isActive
                           ? 'bg-terracotta text-white border-terracotta shadow-subtle'
                           : 'bg-cream-50 dark:bg-[#24201D] text-charcoal-700 dark:text-stone-300 border-warm-border hover:bg-cream-100'
@@ -129,7 +129,7 @@ export default function DiaperCalculator() {
           <div className="pt-2">
             <Link
               href="/cadastro"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold bg-terracotta text-white hover:bg-[#934932] transition shadow-elevated inline-flex items-center justify-center gap-2 group"
+              className="w-full sm:w-auto btn btn-md btn-primary group"
             >
               <span>{dict.cta}</span>
               <ArrowRight
@@ -143,16 +143,16 @@ export default function DiaperCalculator() {
         {/* Resultado & Equivalências */}
         <div className="lg:col-span-6 p-7 sm:p-9 bg-cream-50/90 dark:bg-[#161412] border-t lg:border-t-0 lg:border-l border-warm-border dark:border-[#2D2824] flex flex-col justify-between gap-6">
           <div>
-            <span className="font-hand text-xl text-dusty-rose font-semibold block mb-1">
+            <span className="t-hand text-dusty-rose block mb-1">
               {dict.estimatedLabel}
             </span>
-            <p className="font-serif text-4xl sm:text-5xl text-charcoal-900 dark:text-[#FAF8F5] font-semibold tracking-tight tabular-nums">
+            <p className="t-metric text-4xl sm:text-5xl">
               {formattedTotal}
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-charcoal-600 dark:text-stone-400 mb-3">
+            <p className="t-body font-medium mb-3">
               {dict.equivalentIntro}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

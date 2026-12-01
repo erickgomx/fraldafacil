@@ -5,14 +5,14 @@
  * Estrutura base de todas as páginas da plataforma Fralda Online:
  * - Carregamento otimizado de tipografia do Google Fonts:
  *   - Fraunces (`--font-serif`): Serifa moderna, arredondada, encorpada e acolhedora.
- *   - DM Sans (`--font-sans`): Interface minimalista, limpa, firme e altamente legível.
+ *   - Plus Jakarta Sans (`--font-sans`): Interface minimalista, limpa, firme e altamente legível.
  * - Metadados de SEO padrão, OpenGraph para cards no WhatsApp e Twitter, favicons.
  * - Script inline anti-flicker de tema (garante que o Dark Mode ou Light Mode seja
  *   aplicado antes da primeira renderização da página, evitando tela piscando).
  */
 
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, DM_Sans, Caveat } from 'next/font/google';
+import { Fraunces, Plus_Jakarta_Sans, Caveat } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 
@@ -32,7 +32,7 @@ const serif = Fraunces({
 });
 
 // Fonte Sans-Serif moderna, limpa e equilibrada para textos de interface e botões
-const sans = DM_Sans({
+const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
