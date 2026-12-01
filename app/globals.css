@@ -109,14 +109,14 @@ p {
    ========================================================= */
 .marker-highlight {
   display: inline;
-  padding: 0 0.2em;
+  padding: 0 0.25em;
   margin: 0 -0.1em;
-  border-radius: 0.25em;
+  border-radius: 0.3em;
   background: linear-gradient(
     180deg,
-    transparent 52%,
-    rgba(243, 211, 122, 0.55) 52%,
-    rgba(243, 211, 122, 0.55) 92%,
+    transparent 48%,
+    rgba(245, 217, 126, 0.62) 48%,
+    rgba(245, 217, 126, 0.62) 92%,
     transparent 92%
   );
   box-decoration-break: clone;
@@ -126,10 +126,10 @@ p {
 html.dark .marker-highlight {
   background: linear-gradient(
     180deg,
-    transparent 52%,
-    rgba(227, 160, 136, 0.28) 52%,
-    rgba(227, 160, 136, 0.28) 92%,
-    transparent 92%
+    transparent 78%,
+    rgba(227, 160, 136, 0.32) 78%,
+    rgba(227, 160, 136, 0.32) 96%,
+    transparent 96%
   );
 }
 
@@ -159,6 +159,38 @@ html.dark .washi-tape {
   background-size: 22px 22px;
 }
 
+.bg-nursery-blush {
+  background-color: #FAF0F1;
+}
+
+html.dark .bg-nursery-blush {
+  background-color: #1A1517;
+}
+
+.bg-nursery-plum {
+  background-color: #3F2836;
+}
+
+html.dark .bg-nursery-plum {
+  background-color: #261820;
+}
+
+.bg-nursery-gradient {
+  background: linear-gradient(180deg, #FBF2F3 0%, #FDF6E7 100%);
+}
+
+html.dark .bg-nursery-gradient {
+  background: linear-gradient(180deg, #1A1417 0%, #161311 100%);
+}
+
+.polaroid-shadow {
+  box-shadow: 0 20px 50px -15px rgba(63, 40, 54, 0.16), 0 4px 14px -4px rgba(63, 40, 54, 0.08);
+}
+
+html.dark .polaroid-shadow {
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55), 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+}
+
 .nursery-range {
   -webkit-appearance: none;
   appearance: none;
@@ -170,7 +202,8 @@ html.dark .washi-tape {
 }
 
 html.dark .nursery-range {
-  background: #2D2824;
+  background: #4E453E;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .nursery-range::-webkit-slider-thumb {
@@ -745,8 +778,11 @@ html.dark .text-indigo-700 {
 }
 
 /* 5. Dusty Blue & Dusty Rose (Bolão, Temas & Revelação) */
+html.dark .text-terracotta {
+  color: #E3A088 !important;
+}
+
 html.dark .bg-dusty-blue-light,
-html.dark .bg-dusty-blue-light\/35,
 html.dark .bg-dusty-blue-light\/50,
 html.dark .bg-dusty-blue-light\/70 {
   background-color: rgba(74, 107, 130, 0.22) !important;
@@ -759,13 +795,10 @@ html.dark .border-dusty-blue\/40 {
 
 html.dark .text-dusty-blue,
 html.dark .text-dusty-blue\/90 {
-  color: #7DD3FC !important;
+  color: #93BDD6 !important;
 }
 
 html.dark .bg-dusty-rose-light,
-html.dark .bg-dusty-rose-light\/25,
-html.dark .bg-dusty-rose-light\/30,
-html.dark .bg-dusty-rose-light\/35,
 html.dark .bg-dusty-rose-light\/50,
 html.dark .bg-dusty-rose-light\/70,
 html.dark .bg-dusty-rose-light\/80 {
@@ -795,7 +828,7 @@ html.dark .border-dusty-rose\/40 {
 
 html.dark .text-dusty-rose,
 html.dark .text-dusty-rose\/90 {
-  color: #F472B6 !important;
+  color: #E5A3AD !important;
 }
 
 /* 6. Ícones Tecnológicos (Teal / Blue) */

@@ -46,7 +46,7 @@ export default function DiaperCalculator() {
         </p>
       </div>
 
-      <div className="card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="rounded-3xl bg-white dark:bg-[#1E1A18] polaroid-shadow overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Controles */}
         <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-7">
           <div className="space-y-6">
@@ -141,9 +141,9 @@ export default function DiaperCalculator() {
         </div>
 
         {/* Resultado & Equivalências */}
-        <div className="lg:col-span-6 p-7 sm:p-9 bg-cream-50/90 dark:bg-[#161412] border-t lg:border-t-0 lg:border-l border-warm-border dark:border-[#2D2824] flex flex-col justify-between gap-6">
+        <div className="lg:col-span-6 p-7 sm:p-9 bg-nursery-blush border-t lg:border-t-0 lg:border-l border-warm-border/50 dark:border-[#2D2824] flex flex-col justify-between gap-6">
           <div>
-            <span className="t-hand text-dusty-rose block mb-1">
+            <span className="t-hand block mb-1">
               {dict.estimatedLabel}
             </span>
             <p className="t-metric text-4xl sm:text-5xl">

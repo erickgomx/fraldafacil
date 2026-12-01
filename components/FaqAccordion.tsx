@@ -18,7 +18,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         return (
           <div
             key={idx}
-            className="card overflow-hidden transition"
+            className="rounded-2xl bg-white/90 dark:bg-[#1E1A18] shadow-subtle border border-warm-border/50 dark:border-[#2D2824] overflow-hidden transition"
           >
             <button
               type="button"
