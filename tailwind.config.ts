@@ -22,6 +22,7 @@ const config: Config = {
         serif: ["var(--font-serif)", "Fraunces", "Georgia", "serif"],
         sans: ["var(--font-sans)", "DM Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
         mono: ["var(--font-sans)", "DM Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        hand: ["var(--font-hand)", "Caveat", "cursive"],
       },
       colors: {
         cream: {
@@ -43,6 +44,14 @@ const config: Config = {
           "blue-light": "#E9F0F4",
           rose: "#B86B77",
           "rose-light": "#F8ECED",
+        },
+        butter: {
+          light: "#FDF4D7",
+          DEFAULT: "#F3D37A",
+        },
+        sage: {
+          light: "#EAF3EC",
+          DEFAULT: "#5D8A6B",
         },
         terracotta: "#A8563C",
         warm: {

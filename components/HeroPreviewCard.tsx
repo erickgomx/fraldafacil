@@ -28,24 +28,29 @@ export default function HeroPreviewCard() {
   };
 
   return (
-    <div className="lg:col-span-5 relative">
-      <div className="relative mx-auto max-w-md rounded-2xl bg-white border border-warm-border shadow-lift p-5 sm:p-6">
-        <div className="flex items-center justify-between pb-4 mb-5 border-b border-warm-border/60">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-stone-300" />
-            <span className="w-2.5 h-2.5 rounded-full bg-stone-300" />
-            <span className="w-2.5 h-2.5 rounded-full bg-stone-300" />
-          </div>
-          <div className="px-3 py-1 rounded-full bg-cream-100 border border-warm-border/70 text-[11px] font-mono text-charcoal-600">
+    <div className="lg:col-span-5 relative pt-2">
+      {/* Fita adesiva afetiva (washi tape) no topo do cartão */}
+      <div
+        aria-hidden="true"
+        className="washi-tape absolute -top-1 left-1/2 -translate-x-1/2 -rotate-2 w-24 h-6 rounded-sm z-10 pointer-events-none"
+      />
+
+      <div className="relative mx-auto max-w-md rounded-3xl bg-white border border-warm-border shadow-lift p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-warm-border/60">
+          <span className="font-hand text-lg text-dusty-rose font-semibold leading-none shrink-0">
+            {dict.handNote}
+          </span>
+          <div className="px-3 py-1 rounded-full bg-cream-100 border border-warm-border/70 text-[11px] font-mono text-charcoal-600 truncate">
             fralda.online/mari-e-rafa
           </div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-terracotta font-semibold">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-sage font-semibold shrink-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
             {dict.liveBadge}
           </span>
         </div>
 
         <div className="flex items-center gap-3.5 mb-5">
-          <div className="w-12 h-12 rounded-xl bg-cream-100 border border-warm-border flex items-center justify-center shrink-0 font-serif text-lg text-charcoal-800">
+          <div className="w-12 h-12 rounded-full bg-dusty-rose-light/80 border border-dusty-rose/25 flex items-center justify-center shrink-0 font-serif text-lg text-dusty-rose">
             M&amp;R
           </div>
           <div>
@@ -132,21 +137,21 @@ export default function HeroPreviewCard() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-charcoal-900 text-white p-3.5 flex items-center justify-between gap-3 shadow-card border border-transparent dark:border-[#332D28] dark:!bg-[#1A1715]">
+        <div className="rounded-2xl bg-sage-light/80 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-500/30 p-3.5 flex items-center justify-between gap-3 shadow-subtle">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-white/10 dark:bg-white/15 flex items-center justify-center shrink-0">
-              <Heart className="w-4 h-4 text-[#E3A088]" aria-hidden="true" />
+            <div className="w-8 h-8 rounded-full bg-white dark:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-500/40 flex items-center justify-center shrink-0">
+              <Heart className="w-4 h-4 text-sage dark:text-emerald-300" aria-hidden="true" />
             </div>
             <div className="truncate">
-              <p className="text-xs font-medium text-white truncate dark:!text-[#FAF8F5]">
+              <p className="text-xs font-semibold text-charcoal-900 truncate dark:!text-[#FAF8F5]">
                 {dict.toastSender}
               </p>
-              <p className="text-[11px] text-stone-300 truncate dark:!text-[#D6CEC3]">
+              <p className="text-[11px] text-charcoal-600 truncate dark:!text-[#D6CEC3]">
                 &ldquo;{dict.toastMessage}&rdquo;
               </p>
             </div>
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-mono text-xs font-semibold tabular-nums">
+          <span className="shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-400/30 text-emerald-700 dark:text-emerald-200 font-mono text-xs font-semibold tabular-nums">
             {dict.toastAmount}
           </span>
         </div>

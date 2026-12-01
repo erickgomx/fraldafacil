@@ -23,6 +23,7 @@ const pt = {
   },
   heroPreview: {
     liveBadge: 'Ao vivo',
+    handNote: 'nosso bebê ♡',
     eventTypeLabel: 'Chá de Bebê & Revelação',
     pollTitle: 'Bolão do Bebê (experimente votar)',
     votesCount: '{count} palpites',
@@ -59,6 +60,25 @@ const pt = {
         'Bolão interativo, sorteio com Número da Sorte e mural de recados',
       ],
     },
+  },
+  calculator: {
+    eyebrow: 'Faça as contas (você vai amar)',
+    title: 'Quanto o seu chá de fraldas pode arrecadar?',
+    subtitle:
+      'Simule quantos convidados você pretende chamar e veja na prática quanto ajuda no enxoval do bebê.',
+    guestsLabel: 'Convidados',
+    guestsUnit: '{count} convidados',
+    averageLabel: 'Presente médio',
+    presetsLabel: 'Atalhos:',
+    estimatedLabel: 'Estimativa no seu Pix',
+    equivalentIntro: 'Isso equivale a aproximadamente:',
+    equivalents: {
+      diaperPacks: '{count} pacotes de fraldas',
+      diaperMonths: '~{count} meses de fraldas',
+      wipesPacks: '{count} pacotes de lenços',
+      layetteNote: 'ou ajuda de sobra no enxoval',
+    },
+    cta: 'Quero criar minha lista grátis',
   },
   steps: {
     eyebrow: 'Passo a Passo',
@@ -314,6 +334,7 @@ const en: LandingDict = {
   },
   heroPreview: {
     liveBadge: 'Live',
+    handNote: 'our baby ♡',
     eventTypeLabel: 'Baby Shower & Gender Reveal',
     pollTitle: 'Baby Poll (try voting)',
     votesCount: '{count} guesses',
@@ -350,6 +371,25 @@ const en: LandingDict = {
         'Interactive guessing poll, Lucky Number raffle, and family guestbook',
       ],
     },
+  },
+  calculator: {
+    eyebrow: 'Do the math (you’ll love it)',
+    title: 'How much can your baby shower raise?',
+    subtitle:
+      'Adjust how many guests you plan to invite and see how much support it brings for your baby’s essentials.',
+    guestsLabel: 'Guests',
+    guestsUnit: '{count} guests',
+    averageLabel: 'Average gift',
+    presetsLabel: 'Quick picks:',
+    estimatedLabel: 'Estimated in your Pix',
+    equivalentIntro: 'That is roughly equivalent to:',
+    equivalents: {
+      diaperPacks: '{count} diaper packs',
+      diaperMonths: '~{count} months of diapers',
+      wipesPacks: '{count} baby wipe packs',
+      layetteNote: 'or plenty of help for the nursery',
+    },
+    cta: 'Create my free registry',
   },
   steps: {
     eyebrow: 'Step by Step',
@@ -604,6 +644,7 @@ const es: LandingDict = {
   },
   heroPreview: {
     liveBadge: 'En vivo',
+    handNote: 'nuestro bebé ♡',
     eventTypeLabel: 'Baby Shower y Revelación',
     pollTitle: 'Porra del Bebé (prueba votar)',
     votesCount: '{count} votos',
@@ -640,6 +681,25 @@ const es: LandingDict = {
         'Porra interactiva, sorteo con Número de la Suerte y muro de mensajes',
       ],
     },
+  },
+  calculator: {
+    eyebrow: 'Haz las cuentas (te encantará)',
+    title: '¿Cuánto puede recaudar tu baby shower?',
+    subtitle:
+      'Simula cuántos invitados piensas invitar y mira cuánto ayuda en el ajuar de tu bebé.',
+    guestsLabel: 'Invitados',
+    guestsUnit: '{count} invitados',
+    averageLabel: 'Regalo promedio',
+    presetsLabel: 'Atajos:',
+    estimatedLabel: 'Estimado en tu Pix',
+    equivalentIntro: 'Esto equivale aproximadamente a:',
+    equivalents: {
+      diaperPacks: '{count} paquetes de pañales',
+      diaperMonths: '~{count} meses de pañales',
+      wipesPacks: '{count} paquetes de toallitas',
+      layetteNote: 'o ayuda de sobra para el ajuar',
+    },
+    cta: 'Crear mi lista gratis',
   },
   steps: {
     eyebrow: 'Paso a Paso',

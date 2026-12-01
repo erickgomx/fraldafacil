@@ -104,6 +104,113 @@ p {
   background-size: 3px 3px;
 }
 
+/* =========================================================
+   ACABAMENTOS AFETIVOS & ENXOVAL (Landing "Cara de Bebê")
+   ========================================================= */
+.marker-highlight {
+  display: inline;
+  padding: 0 0.2em;
+  margin: 0 -0.1em;
+  border-radius: 0.25em;
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    rgba(243, 211, 122, 0.55) 52%,
+    rgba(243, 211, 122, 0.55) 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html.dark .marker-highlight {
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    rgba(227, 160, 136, 0.28) 52%,
+    rgba(227, 160, 136, 0.28) 92%,
+    transparent 92%
+  );
+}
+
+.washi-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(184, 107, 119, 0.22),
+    rgba(184, 107, 119, 0.22) 6px,
+    rgba(248, 236, 237, 0.85) 6px,
+    rgba(248, 236, 237, 0.85) 12px
+  );
+  box-shadow: 0 2px 6px rgba(184, 107, 119, 0.12);
+}
+
+html.dark .washi-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 114, 182, 0.25),
+    rgba(244, 114, 182, 0.25) 6px,
+    rgba(45, 34, 38, 0.85) 6px,
+    rgba(45, 34, 38, 0.85) 12px
+  );
+}
+
+.baby-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.nursery-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: #EFE8DC;
+  outline: none;
+  cursor: pointer;
+}
+
+html.dark .nursery-range {
+  background: #2D2824;
+}
+
+.nursery-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #A8563C;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(168, 86, 60, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.nursery-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.nursery-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #A8563C;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(168, 86, 60, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+html.dark .nursery-range::-webkit-slider-thumb {
+  background: #E3A088;
+  border-color: #1C1917;
+}
+
+html.dark .nursery-range::-moz-range-thumb {
+  background: #E3A088;
+  border-color: #1C1917;
+}
+
 /* Respeita usuários que preferem menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -639,9 +746,10 @@ html.dark .text-indigo-700 {
 
 /* 5. Dusty Blue & Dusty Rose (Bolão, Temas & Revelação) */
 html.dark .bg-dusty-blue-light,
+html.dark .bg-dusty-blue-light\/35,
 html.dark .bg-dusty-blue-light\/50,
 html.dark .bg-dusty-blue-light\/70 {
-  background-color: rgba(74, 107, 130, 0.3) !important;
+  background-color: rgba(74, 107, 130, 0.22) !important;
 }
 
 html.dark .border-dusty-blue\/30,
@@ -655,9 +763,28 @@ html.dark .text-dusty-blue\/90 {
 }
 
 html.dark .bg-dusty-rose-light,
+html.dark .bg-dusty-rose-light\/25,
+html.dark .bg-dusty-rose-light\/30,
+html.dark .bg-dusty-rose-light\/35,
 html.dark .bg-dusty-rose-light\/50,
-html.dark .bg-dusty-rose-light\/70 {
-  background-color: rgba(184, 107, 119, 0.3) !important;
+html.dark .bg-dusty-rose-light\/70,
+html.dark .bg-dusty-rose-light\/80 {
+  background-color: rgba(184, 107, 119, 0.2) !important;
+}
+
+html.dark .bg-butter-light,
+html.dark .bg-butter-light\/70,
+html.dark .bg-butter-light\/75 {
+  background-color: rgba(180, 130, 35, 0.2) !important;
+}
+
+html.dark .bg-sage-light,
+html.dark .bg-sage-light\/80 {
+  background-color: rgba(93, 138, 107, 0.24) !important;
+}
+
+html.dark .text-sage {
+  color: #86EFAC !important;
 }
 
 html.dark .border-dusty-rose\/20,

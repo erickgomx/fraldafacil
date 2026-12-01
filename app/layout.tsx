@@ -12,7 +12,7 @@
  */
 
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, DM_Sans } from 'next/font/google';
+import { Fraunces, DM_Sans, Caveat } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 
@@ -37,6 +37,14 @@ const sans = DM_Sans({
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+// Fonte manuscrita acolhedora para detalhes afetivos e sobrétítulos
+const hand = Caveat({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-hand',
   display: 'swap',
 });
 
@@ -96,7 +104,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
       <body className="font-sans bg-cream-50 text-charcoal-900 antialiased selection:bg-stone-200">
         {/* Script síncrono para prevenir Flash of Incorrect Theme (FOIT) */}
         <script
