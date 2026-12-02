@@ -4,26 +4,34 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Baby,
-  Calendar,
+  Info,
   Minus,
   Package,
   Plus,
-  Sparkles,
+  RotateCcw,
   Users,
 } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
 
-const GUEST_MIN = 10;
-const GUEST_MAX = 120;
-const GUEST_STEP = 5;
-const GUEST_PRESETS = [20, 40, 70, 100] as const;
+const SIZES = ['RN', 'P', 'M', 'G', 'XG'] as const;
+const SIZE_BAR_COLORS = [
+  'bg-charcoal-400',
+  'bg-dusty-blue',
+  'bg-terracotta',
+  'bg-sage',
+  'bg-dusty-rose',
+] as const;
 
-const AMOUNT_MIN = 40;
-const AMOUNT_MAX = 300;
-const AMOUNT_STEP = 10;
-const AMOUNT_PRESETS = [60, 90, 150, 250] as const;
+const HORIZON_PRESETS: readonly [number, number, number, number, number][] = [
+  [3, 6, 3, 0, 0],
+  [3, 6, 10, 5, 0],
+  [3, 6, 12, 11, 4],
+  [3, 6, 12, 15, 12],
+];
+
+const TIERS = [55, 75, 95] as const;
+const MAX_PACKS_PER_SIZE = 30;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
@@ -33,14 +41,20 @@ export default function DiaperCalculator() {
   const { locale, intlLocale, t } = useI18n();
   const c = landingDict[locale].calculator;
 
-  const [guests, setGuests] = useState(40);
-  const [averageGift, setAverageGift] = useState(90);
+  const [horizonIdx, setHorizonIdx] = useState(1);
+  const [tierIdx, setTierIdx] = useState(1);
+  const [packs, setPacks] = useState<number[]>(() => [...HORIZON_PRESETS[1]]);
 
-  const estimatedTotal = guests * averageGift;
-  const diaperPacks = Math.max(1, Math.round(estimatedTotal / 75));
-  const diapersTotal = diaperPacks * 50;
-  const diaperMonths = Math.max(1, Math.round(estimatedTotal / 240));
-  const firstYearPct = Math.min(100, Math.round((estimatedTotal / 2880) * 100));
+  const packPrice = TIERS[tierIdx];
+  const totalPacks = packs.reduce((sum, count) => sum + count, 0);
+  const totalGoal = totalPacks * packPrice;
+  const totalDiapers = totalPacks * 50;
+  const guestMin = Math.max(5, Math.round(totalGoal / 110));
+  const guestMax = Math.max(guestMin + 4, Math.round(totalGoal / 80));
+
+  const isModified = packs.some(
+    (count, idx) => count !== HORIZON_PRESETS[horizonIdx][idx]
+  );
 
   const formatBrl = (value: number) =>
     new Intl.NumberFormat(intlLocale, {
@@ -49,263 +63,266 @@ export default function DiaperCalculator() {
       maximumFractionDigits: 0,
     }).format(value);
 
-  const formattedDiapersTotal = new Intl.NumberFormat(intlLocale).format(diapersTotal);
+  const formattedDiapers = new Intl.NumberFormat(intlLocale).format(totalDiapers);
 
-  const guestTrackPct = ((guests - GUEST_MIN) / (GUEST_MAX - GUEST_MIN)) * 100;
-  const amountTrackPct = ((averageGift - AMOUNT_MIN) / (AMOUNT_MAX - AMOUNT_MIN)) * 100;
+  const handleSelectHorizon = (idx: number) => {
+    setHorizonIdx(idx);
+    setPacks([...HORIZON_PRESETS[idx]]);
+  };
+
+  const handleReset = () => {
+    setPacks([...HORIZON_PRESETS[horizonIdx]]);
+  };
+
+  const handleStepSize = (sizeIdx: number, delta: number) => {
+    setPacks((prev) =>
+      prev.map((count, idx) =>
+        idx === sizeIdx ? clamp(count + delta, 0, MAX_PACKS_PER_SIZE) : count
+      )
+    );
+  };
 
   return (
     <div className="max-w-5xl mx-auto">
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-        <span className="t-hand text-terracotta inline-block mb-2">{c.eyebrow}</span>
-        <h2 className="t-h2 text-charcoal-900 mb-3">{c.title}</h2>
-        <p className="t-lead text-charcoal-600">{c.subtitle}</p>
+        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta block mb-2.5">
+          {c.eyebrow}
+        </span>
+        <h2 className="t-h2 mb-3">{c.title}</h2>
+        <p className="t-lead">{c.subtitle}</p>
       </div>
 
-      <div className="bg-white dark:bg-[#1E1A18] rounded-[28px] border border-warm-border dark:border-[#2D2824] shadow-soft-md p-4 sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-stretch">
-          {/* Controles passo a passo */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-            {/* Passo 1: Convidados */}
-            <div className="rounded-2xl bg-cream-50 dark:bg-[#25211E] border border-warm-border dark:border-[#342E29] p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <label
-                  htmlFor="calc-guests"
-                  className="field-label flex items-center gap-2 text-charcoal-800"
-                >
-                  <Users className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-                  <span>{c.guestsLabel}</span>
-                </label>
-
-                <div className="inline-flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setGuests((g) => clamp(g - GUEST_STEP, GUEST_MIN, GUEST_MAX))}
-                    disabled={guests <= GUEST_MIN}
-                    aria-label={c.decreaseGuests}
-                    className="w-9 h-9 rounded-full border border-warm-border dark:border-[#3E3732] bg-white dark:bg-[#1E1A18] text-charcoal-800 flex items-center justify-center transition-colors hover:border-terracotta hover:text-terracotta disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-                  >
-                    <Minus className="w-4 h-4" />
-                  </button>
-                  <span className="min-w-[116px] text-center font-serif font-extrabold text-xl sm:text-2xl text-charcoal-900 tabular-nums px-1.5">
-                    {t(c.guestsUnit, { count: guests })}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setGuests((g) => clamp(g + GUEST_STEP, GUEST_MIN, GUEST_MAX))}
-                    disabled={guests >= GUEST_MAX}
-                    aria-label={c.increaseGuests}
-                    className="w-9 h-9 rounded-full border border-warm-border dark:border-[#3E3732] bg-white dark:bg-[#1E1A18] text-charcoal-800 flex items-center justify-center transition-colors hover:border-terracotta hover:text-terracotta disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
+      <div className="bg-white dark:bg-[#1E1A18] rounded-3xl border border-warm-border dark:border-[#2D2824] shadow-card p-5 sm:p-8 lg:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+          {/* Coluna esquerda: escolha de período, faixa de preço e ajuste por tamanho */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <span className="field-label">{c.horizonLabel}</span>
+                <div className="grid grid-cols-2 gap-2">
+                  {c.horizonOptions.map((label, idx) => {
+                    const active = horizonIdx === idx;
+                    return (
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => handleSelectHorizon(idx)}
+                        aria-pressed={active}
+                        className={`px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                          active
+                            ? 'bg-terracotta text-white border-terracotta shadow-subtle'
+                            : 'bg-cream-50 dark:bg-[#25211E] text-charcoal-700 dark:text-stone-300 border-warm-border dark:border-[#342E29] hover:border-terracotta/50'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <input
-                id="calc-guests"
-                type="range"
-                min={GUEST_MIN}
-                max={GUEST_MAX}
-                step={GUEST_STEP}
-                value={guests}
-                onChange={(e) => setGuests(Number(e.target.value))}
-                style={{
-                  background: `linear-gradient(to right, var(--range-fill) ${guestTrackPct}%, var(--range-track) ${guestTrackPct}%)`,
-                }}
-                className="nursery-range w-full"
-              />
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
-                {GUEST_PRESETS.map((preset, index) => {
-                  const active = guests === preset;
-                  const presetLabel = c.guestPresetLabels[index] ?? '';
-                  return (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setGuests(preset)}
-                      aria-pressed={active}
-                      className={`px-2.5 py-2 rounded-xl border text-center transition-all cursor-pointer ${
-                        active
-                          ? 'bg-terracotta text-white border-terracotta shadow-soft-xs'
-                          : 'bg-white dark:bg-[#1E1A18] text-charcoal-700 border-warm-border dark:border-[#3E3732] hover:border-terracotta/50 hover:text-charcoal-900'
-                      }`}
-                    >
-                      <span className="block text-sm font-bold tabular-nums leading-tight">
-                        {preset}
-                      </span>
-                      <span
-                        className={`block text-[11px] font-medium leading-tight mt-0.5 ${
-                          active ? 'text-white/90' : 'text-charcoal-500'
+              <div>
+                <span className="field-label">{c.tierLabel}</span>
+                <div className="grid grid-cols-1 gap-2">
+                  {c.tierOptions.map((label, idx) => {
+                    const active = tierIdx === idx;
+                    return (
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => setTierIdx(idx)}
+                        aria-pressed={active}
+                        className={`px-3 py-2 rounded-xl border text-xs font-semibold text-left transition cursor-pointer ${
+                          active
+                            ? 'bg-charcoal-900 text-white border-charcoal-900 shadow-subtle'
+                            : 'bg-cream-50 dark:bg-[#25211E] text-charcoal-700 dark:text-stone-300 border-warm-border dark:border-[#342E29] hover:border-charcoal-400'
                         }`}
                       >
-                        {presetLabel}
-                      </span>
-                    </button>
-                  );
-                })}
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            {/* Passo 2: Presente médio */}
-            <div className="rounded-2xl bg-cream-50 dark:bg-[#25211E] border border-warm-border dark:border-[#342E29] p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <label
-                  htmlFor="calc-average"
-                  className="field-label flex items-center gap-2 text-charcoal-800"
-                >
-                  <Sparkles className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-                  <span>{c.averageLabel}</span>
-                </label>
-
-                <div className="inline-flex items-center gap-1.5">
+            {/* Grade de quantidades por tamanho */}
+            <div className="rounded-2xl border border-warm-border dark:border-[#342E29] bg-cream-50/70 dark:bg-[#25211E] p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-warm-border/70 dark:border-[#342E29]">
+                <span className="text-sm font-semibold text-charcoal-900">
+                  {c.sizesHeader}
+                </span>
+                {isModified && (
                   <button
                     type="button"
-                    onClick={() =>
-                      setAverageGift((v) => clamp(v - AMOUNT_STEP, AMOUNT_MIN, AMOUNT_MAX))
-                    }
-                    disabled={averageGift <= AMOUNT_MIN}
-                    aria-label={c.decreaseAverage}
-                    className="w-9 h-9 rounded-full border border-warm-border dark:border-[#3E3732] bg-white dark:bg-[#1E1A18] text-charcoal-800 flex items-center justify-center transition-colors hover:border-terracotta hover:text-terracotta disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline cursor-pointer"
                   >
-                    <Minus className="w-4 h-4" />
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{c.resetButton}</span>
                   </button>
-                  <span className="min-w-[104px] text-center font-serif font-extrabold text-xl sm:text-2xl text-charcoal-900 tabular-nums px-1.5">
-                    {formatBrl(averageGift)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setAverageGift((v) => clamp(v + AMOUNT_STEP, AMOUNT_MIN, AMOUNT_MAX))
-                    }
-                    disabled={averageGift >= AMOUNT_MAX}
-                    aria-label={c.increaseAverage}
-                    className="w-9 h-9 rounded-full border border-warm-border dark:border-[#3E3732] bg-white dark:bg-[#1E1A18] text-charcoal-800 flex items-center justify-center transition-colors hover:border-terracotta hover:text-terracotta disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
+                )}
               </div>
 
-              <input
-                id="calc-average"
-                type="range"
-                min={AMOUNT_MIN}
-                max={AMOUNT_MAX}
-                step={AMOUNT_STEP}
-                value={averageGift}
-                onChange={(e) => setAverageGift(Number(e.target.value))}
-                style={{
-                  background: `linear-gradient(to right, var(--range-fill) ${amountTrackPct}%, var(--range-track) ${amountTrackPct}%)`,
-                }}
-                className="nursery-range w-full"
-              />
+              <div className="divide-y divide-warm-border/60 dark:divide-[#342E29]">
+                {SIZES.map((size, idx) => {
+                  const count = packs[idx];
+                  const weightLabel = c.sizeWeights[idx] ?? '';
+                  const subtotal = count * packPrice;
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
-                {AMOUNT_PRESETS.map((preset, index) => {
-                  const active = averageGift === preset;
-                  const presetLabel = c.amountPresetLabels[index] ?? '';
                   return (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setAverageGift(preset)}
-                      aria-pressed={active}
-                      className={`px-2.5 py-2 rounded-xl border text-center transition-all cursor-pointer ${
-                        active
-                          ? 'bg-terracotta text-white border-terracotta shadow-soft-xs'
-                          : 'bg-white dark:bg-[#1E1A18] text-charcoal-700 border-warm-border dark:border-[#3E3732] hover:border-terracotta/50 hover:text-charcoal-900'
-                      }`}
+                    <div
+                      key={size}
+                      className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
                     >
-                      <span className="block text-sm font-bold tabular-nums leading-tight">
-                        {formatBrl(preset)}
-                      </span>
-                      <span
-                        className={`block text-[11px] font-medium leading-tight mt-0.5 ${
-                          active ? 'text-white/90' : 'text-charcoal-500'
-                        }`}
-                      >
-                        {presetLabel}
-                      </span>
-                    </button>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-10 h-9 rounded-xl bg-white dark:bg-[#1E1A18] border border-warm-border dark:border-[#3E3732] flex items-center justify-center font-serif font-semibold text-sm text-charcoal-900 shrink-0">
+                          {size}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`w-2 h-2 rounded-full ${SIZE_BAR_COLORS[idx]} shrink-0`}
+                              aria-hidden="true"
+                            />
+                            <span className="text-xs sm:text-sm font-medium text-charcoal-800 truncate">
+                              {weightLabel}
+                            </span>
+                          </div>
+                          <span className="block text-[11px] text-charcoal-500 tabular-nums mt-0.5">
+                            {formatBrl(subtotal)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="inline-flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleStepSize(idx, -1)}
+                          disabled={count <= 0}
+                          aria-label={t(c.decreaseSize, { size })}
+                          className="w-8 h-8 rounded-full border border-warm-border dark:border-[#3E3732] bg-white dark:bg-[#1E1A18] text-charcoal-800 flex items-center justify-center transition hover:border-terracotta hover:text-terracotta disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="min-w-[64px] text-center text-xs sm:text-sm font-semibold text-charcoal-900 tabular-nums">
+                          {t(c.packsUnit, { count })}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleStepSize(idx, 1)}
+                          disabled={count >= MAX_PACKS_PER_SIZE}
+                          aria-label={t(c.increaseSize, { size })}
+                          className="w-8 h-8 rounded-full border border-warm-border dark:border-[#3E3732] bg-white dark:bg-[#1E1A18] text-charcoal-800 flex items-center justify-center transition hover:border-terracotta hover:text-terracotta disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
             </div>
           </div>
 
-          {/* Resultado transparente e tangível */}
-          <div className="lg:col-span-6 bg-nursery-blush border border-warm-border dark:border-[#2D2824] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-5">
+          {/* Coluna direita: resumo da meta e distribuição visual */}
+          <div className="lg:col-span-5 bg-cream-50 dark:bg-[#25211E] border border-warm-border dark:border-[#342E29] rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-6">
             <div>
-              <span className="t-caption text-terracotta font-semibold uppercase tracking-wider">
-                {c.estimatedLabel}
+              <span className="text-xs font-semibold uppercase tracking-wider text-charcoal-500 block">
+                {c.summaryTitle}
               </span>
 
-              <div className="mt-1.5 font-serif text-4xl sm:text-5xl font-extrabold text-charcoal-900 tabular-nums tracking-tight">
-                {formatBrl(estimatedTotal)}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 mt-3">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/90 dark:bg-[#1E1A18] border border-warm-border dark:border-[#342E29] text-xs font-semibold text-charcoal-800 tabular-nums">
-                  {t(c.formulaSummary, {
-                    guests,
-                    amount: formatBrl(averageGift),
-                  })}
+              <div className="mt-4">
+                <span className="text-xs font-medium text-terracotta block">
+                  {c.totalGoalLabel}
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-50 dark:bg-[#1E2E26] border border-sage-200 dark:border-[#2D473A] text-xs font-semibold text-sage-800 dark:text-[#A4D8B9]">
-                  {c.pixNote}
-                </span>
-              </div>
-
-              {/* Impacto em fraldas */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
-                <div className="rounded-xl bg-white/90 dark:bg-[#1E1A18] border border-warm-border dark:border-[#342E29] p-3.5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-charcoal-600 mb-1">
-                    <Package className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-                    <span>{c.packsLabel}</span>
-                  </div>
-                  <div className="font-serif font-extrabold text-xl text-charcoal-900 tabular-nums">
-                    {t(c.packsValue, { count: diaperPacks })}
-                  </div>
-                  <div className="text-xs text-charcoal-500 mt-0.5 tabular-nums">
-                    {t(c.diapersTotal, { count: formattedDiapersTotal })}
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-white/90 dark:bg-[#1E1A18] border border-warm-border dark:border-[#342E29] p-3.5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-charcoal-600 mb-1">
-                    <Calendar className="w-4 h-4 text-sage-700 shrink-0" aria-hidden="true" />
-                    <span>{c.monthsLabel}</span>
-                  </div>
-                  <div className="font-serif font-extrabold text-xl text-charcoal-900 tabular-nums">
-                    {t(c.monthsValue, { count: diaperMonths })}
-                  </div>
-                  <div className="text-xs text-charcoal-500 mt-0.5">{c.monthsSub}</div>
+                <div className="mt-1 font-serif text-4xl sm:text-[2.75rem] font-extrabold text-charcoal-900 tabular-nums tracking-tight leading-none">
+                  {formatBrl(totalGoal)}
                 </div>
               </div>
 
-              {/* Barra de cobertura do 1º ano */}
-              <div className="mt-4 rounded-xl bg-white/80 dark:bg-[#1E1A18]/90 border border-warm-border dark:border-[#342E29] p-3.5">
-                <div className="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
-                  <span className="text-charcoal-700">{c.firstYearLabel}</span>
-                  <span className="text-terracotta tabular-nums">
-                    {firstYearPct >= 100
-                      ? c.firstYearFull
-                      : t(c.firstYearPct, { pct: firstYearPct })}
+              {/* Barra segmentada de distribuição por tamanho */}
+              <div className="mt-5">
+                <div className="flex items-center justify-between text-xs font-medium text-charcoal-600 mb-2">
+                  <span>{c.distributionLabel}</span>
+                  <span className="tabular-nums">
+                    {t(c.totalPacksValue, { count: totalPacks })}
                   </span>
                 </div>
-                <div className="h-2.5 w-full rounded-full bg-cream-200 dark:bg-[#3A322C] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-terracotta transition-all duration-300"
-                    style={{ width: `${firstYearPct}%` }}
-                  />
-                </div>
-                <p className="mt-2.5 flex items-start gap-2 text-xs text-charcoal-600 leading-relaxed">
-                  <Baby className="w-4 h-4 text-dusty-600 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{c.flexibilityNote}</span>
-                </p>
+
+                {totalPacks > 0 ? (
+                  <>
+                    <div className="h-3 w-full rounded-full overflow-hidden flex bg-cream-200 dark:bg-[#3A322C] gap-px">
+                      {SIZES.map((size, idx) => {
+                        const count = packs[idx];
+                        if (count <= 0) return null;
+                        const pct = (count / totalPacks) * 100;
+                        return (
+                          <div
+                            key={size}
+                            style={{ width: `${pct}%` }}
+                            className={`${SIZE_BAR_COLORS[idx]} transition-all duration-300`}
+                            title={`${size}: ${count}`}
+                          />
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {SIZES.map((size, idx) => {
+                        const count = packs[idx];
+                        if (count <= 0) return null;
+                        return (
+                          <span
+                            key={size}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-[#1E1A18] border border-warm-border/80 dark:border-[#38312E] text-[11px] font-semibold text-charcoal-700 tabular-nums"
+                          >
+                            <span
+                              className={`w-2 h-2 rounded-full ${SIZE_BAR_COLORS[idx]}`}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {size}: {count}
+                            </span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-xs text-charcoal-500 py-2">{c.emptyState}</p>
+                )}
               </div>
+
+              {/* Indicadores práticos */}
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                <div className="rounded-xl bg-white dark:bg-[#1E1A18] border border-warm-border/80 dark:border-[#38312E] px-3.5 py-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-charcoal-600">
+                    <Package className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
+                    <span>{c.totalDiapersLabel}</span>
+                  </span>
+                  <span className="text-sm font-bold text-charcoal-900 tabular-nums">
+                    {t(c.totalDiapersValue, { count: formattedDiapers })}
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-white dark:bg-[#1E1A18] border border-warm-border/80 dark:border-[#38312E] px-3.5 py-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-charcoal-600">
+                    <Users className="w-4 h-4 text-dusty-blue shrink-0" aria-hidden="true" />
+                    <span>{c.guestEstimateLabel}</span>
+                  </span>
+                  <span className="text-sm font-bold text-charcoal-900 tabular-nums">
+                    {totalPacks > 0
+                      ? t(c.guestEstimateValue, { min: guestMin, max: guestMax })
+                      : '—'}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-4 flex items-start gap-2 text-xs text-charcoal-600 leading-relaxed">
+                <Info className="w-4 h-4 text-charcoal-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{c.pixTip}</span>
+              </p>
             </div>
 
             <Link
@@ -313,7 +330,7 @@ export default function DiaperCalculator() {
               className="btn btn-lg btn-primary w-full justify-center"
             >
               <span>{c.cta}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

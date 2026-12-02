@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Lock, Mail, ArrowRight, User, Link2, Calendar, Sparkles } from 'lucide-react';
+import { Lock, Mail, ArrowRight, User, Link2, Calendar, RotateCcw } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
 import BrandLoader from '@/components/BrandLoader';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -343,7 +343,7 @@ export default function RegisterPage() {
                       onClick={handleResetSlugToAuto}
                       className="inline-flex items-center gap-1 text-xs text-amber-700 hover:text-amber-900 underline"
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <RotateCcw className="w-3 h-3" />
                       <span>{dict.suggestSlugButton}</span>
                     </button>
                   )}

@@ -12,7 +12,7 @@
  */
 
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Plus_Jakarta_Sans, Caveat } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 
@@ -22,30 +22,34 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Fonte Serifada Contemporânea, arredondada e encorpada (sem traços finos ou esticados)
-const serif = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+// Fonte Serifada Contemporânea, arredondada e encorpada (auto-hospedada para builds 100% determinísticos)
+const serif = localFont({
+  src: [
+    { path: './fonts/fraunces-latin.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/fraunces-italic-latin.woff2', weight: '100 900', style: 'italic' },
+  ],
   variable: '--font-serif',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
 // Fonte Sans-Serif moderna, limpa e equilibrada para textos de interface e botões
-const sans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const sans = localFont({
+  src: [
+    { path: './fonts/plus-jakarta-sans-latin.woff2', weight: '200 800', style: 'normal' },
+    { path: './fonts/plus-jakarta-sans-italic-latin.woff2', weight: '200 800', style: 'italic' },
+  ],
   variable: '--font-sans',
   display: 'swap',
+  fallback: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
 });
 
-// Fonte manuscrita acolhedora para detalhes afetivos e sobrétítulos
-const hand = Caveat({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+// Fonte manuscrita acolhedora para assinaturas e detalhes afetivos
+const hand = localFont({
+  src: [{ path: './fonts/caveat-latin.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-hand',
   display: 'swap',
+  fallback: ['cursive'],
 });
 
 const rawAppUrl = (process.env.NEXT_PUBLIC_APP_URL || '').trim().replace(/\/$/, '');

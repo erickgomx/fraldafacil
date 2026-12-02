@@ -2,7 +2,7 @@
 
 import { forwardRef, useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, type Variants } from 'framer-motion';
-import { ArrowUpRight, Heart, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Heart } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 import { localizeGiftContent } from '@/lib/default-gifts';
@@ -324,7 +324,6 @@ const FeaturedCustomCard = forwardRef<
 
         <div className="relative flex-1 flex flex-col items-center justify-center text-center px-6 pt-8 pb-6">
           <span className="badge gap-1.5 text-cream-200/80 py-1 border border-white/10 bg-white/[0.04] mb-6">
-            <Sparkles className="w-3 h-3 text-terracotta" />
             {labels.badge}
           </span>
 
