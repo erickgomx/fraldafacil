@@ -49,9 +49,9 @@ export default function DiaperCalculator({ hideHeader = false }: { hideHeader?: 
         </div>
       )}
 
-      <div className="rounded-3xl bg-white dark:bg-[#1E1A18] border border-warm-border dark:border-[#2D2824] shadow-card p-5 sm:p-9 space-y-7">
+      <div className="rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-card p-5 sm:p-9 space-y-7">
         {/* Seletor único em 1 toque */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-cream-100 dark:bg-[#25211E] border border-warm-border/70 dark:border-[#342E29]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-cream-100 dark:bg-[#28242D] border border-warm-border/70 dark:border-[#3A3342]">
           {c.horizonOptions.map((label, idx) => {
             const active = horizonIdx === idx;
             return (
@@ -95,12 +95,12 @@ export default function DiaperCalculator({ hideHeader = false }: { hideHeader?: 
             return (
               <div
                 key={size}
-                className={`rounded-2xl border border-warm-border/80 dark:border-[#342E29] bg-cream-50 dark:bg-[#25211E] p-3 flex flex-col items-center text-center transition-opacity ${
+                className={`rounded-2xl border border-warm-border/80 dark:border-[#3A3342] bg-cream-50 dark:bg-[#28242D] p-3 flex flex-col items-center text-center transition-opacity ${
                   count === 0 ? 'opacity-45' : ''
                 }`}
               >
                 <div className="h-12 w-full flex items-end justify-center mb-2">
-                  <div className="w-7 h-full rounded-lg bg-cream-200/80 dark:bg-[#342E29] overflow-hidden flex items-end">
+                  <div className="w-7 h-full rounded-lg bg-cream-200/80 dark:bg-[#3A3342] overflow-hidden flex items-end">
                     <div
                       className="w-full rounded-t-md bg-terracotta/85 transition-all duration-300"
                       style={{ height: `${heightPct}%` }}
@@ -123,7 +123,7 @@ export default function DiaperCalculator({ hideHeader = false }: { hideHeader?: 
         </div>
 
         {/* Rodapé calmo e ação direta */}
-        <div className="pt-2 border-t border-warm-border/60 dark:border-[#342E29] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="pt-2 border-t border-warm-border/60 dark:border-[#3A3342] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-xs text-charcoal-600 leading-relaxed max-w-md">
             {c.basisNote}
           </p>

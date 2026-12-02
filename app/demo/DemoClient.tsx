@@ -85,13 +85,13 @@ export default function DemoClient() {
       confetti({
         particleCount: 80,
         spread: 60,
-        colors: ['#4A6B82', '#7D9EAF', '#FAF8F5'],
+        colors: ['#2B9EE8', '#38BDF8', '#FACC15', '#FFFDF9'],
       });
     } else if (gender === 'GIRL') {
       confetti({
         particleCount: 80,
         spread: 60,
-        colors: ['#B86B77', '#D6949E', '#FAF8F5'],
+        colors: ['#EC4899', '#F472B6', '#FACC15', '#FFFDF9'],
       });
     }
   };
@@ -101,13 +101,13 @@ export default function DemoClient() {
     confetti({
       particleCount: 90,
       spread: 70,
-      colors: ['#C2765B', '#4A6B82', '#B86B77', '#FAF8F5'],
+      colors: ['#FF6B5B', '#38BDF8', '#F472B6', '#FACC15', '#10B981'],
     });
   };
 
   return (
     <div className="min-h-screen bg-cream-50 text-charcoal-900 pb-24 overflow-x-hidden">
-      <div className="sticky top-0 z-50 bg-[#F5F1E9] border-b border-warm-border py-2 px-4 sm:px-6">
+      <div className="sticky top-0 z-50 bg-cream-100 border-b border-warm-border py-2 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-stone-700 shrink-0" />
@@ -200,7 +200,7 @@ export default function DemoClient() {
         eventDate={demoDate}
         storyMessage={dict.storyMessage}
         coverImageUrl="https://images.unsplash.com/photo-1544126592-807ade215a0b?w=800&auto=format&fit=crop&q=80"
-        themeColor="#4A6B82"
+        themeColor="#2B9EE8"
         revealedGender={revealedGender}
         eventType="REVELACAO"
       />

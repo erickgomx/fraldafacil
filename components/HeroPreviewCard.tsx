@@ -29,8 +29,8 @@ export default function HeroPreviewCard() {
 
   return (
     <div className="lg:col-span-5">
-      <div className="mx-auto max-w-md rounded-3xl bg-white dark:bg-[#1E1A18] border border-warm-border dark:border-[#2D2824] shadow-elevated overflow-hidden">
-        <div className="bg-cream-100/80 dark:bg-[#25211E] border-b border-warm-border/70 dark:border-[#342E29] px-4 py-3 flex items-center justify-between gap-2">
+      <div className="mx-auto max-w-md rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-elevated overflow-hidden">
+        <div className="bg-cream-100/80 dark:bg-[#28242D] border-b border-warm-border/70 dark:border-[#3F3847] px-4 py-3 flex items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal-600 dark:text-stone-300 truncate">
             <Lock className="w-3.5 h-3.5 text-charcoal-400 shrink-0" aria-hidden="true" />
             <span className="truncate">fralda.online/mari-e-rafa</span>
@@ -43,7 +43,7 @@ export default function HeroPreviewCard() {
 
         <div className="p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-cream-100 dark:bg-[#2A2422] border border-warm-border dark:border-[#38312E] flex items-center justify-center shrink-0 font-serif font-semibold text-base text-charcoal-900">
+            <div className="w-11 h-11 rounded-2xl bg-cream-100 dark:bg-[#2E2934] border border-warm-border dark:border-[#3F3847] flex items-center justify-center shrink-0 font-serif font-semibold text-base text-charcoal-900">
               M&amp;R
             </div>
             <div className="min-w-0">
@@ -56,7 +56,7 @@ export default function HeroPreviewCard() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-cream-50 dark:bg-[#25211E] border border-warm-border dark:border-[#342E29] p-4">
+          <div className="rounded-2xl bg-cream-50 dark:bg-[#28242D] border border-warm-border dark:border-[#3F3847] p-4">
             <div className="flex items-center justify-between gap-2 text-xs mb-3">
               <span className="font-semibold text-charcoal-900">{dict.pollTitle}</span>
               <span className="text-charcoal-500 font-medium tabular-nums shrink-0">
@@ -64,7 +64,7 @@ export default function HeroPreviewCard() {
               </span>
             </div>
 
-            <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-cream-200 dark:bg-[#38312E] mb-3">
+            <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-cream-200 dark:bg-[#3A3342] mb-3">
               <div
                 style={{ width: `${boyPercent}%` }}
                 className="bg-dusty-blue transition-all duration-300"
@@ -83,7 +83,7 @@ export default function HeroPreviewCard() {
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border transition flex items-center justify-between cursor-pointer ${
                   previewVote === 'BOY'
                     ? 'bg-dusty-blue text-white border-dusty-blue shadow-subtle'
-                    : 'bg-white dark:bg-[#1E1A18] text-charcoal-700 dark:text-stone-300 border-warm-border dark:border-[#3E3732] hover:border-dusty-blue/50'
+                    : 'bg-white dark:bg-[#201D24] text-charcoal-700 dark:text-stone-300 border-warm-border dark:border-[#3F3847] hover:border-dusty-blue/50'
                 }`}
               >
                 <span>{dict.teamBoy}</span>
@@ -96,7 +96,7 @@ export default function HeroPreviewCard() {
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border transition flex items-center justify-between cursor-pointer ${
                   previewVote === 'GIRL'
                     ? 'bg-dusty-rose text-white border-dusty-rose shadow-subtle'
-                    : 'bg-white dark:bg-[#1E1A18] text-charcoal-700 dark:text-stone-300 border-warm-border dark:border-[#3E3732] hover:border-dusty-rose/50'
+                    : 'bg-white dark:bg-[#201D24] text-charcoal-700 dark:text-stone-300 border-warm-border dark:border-[#3F3847] hover:border-dusty-rose/50'
                 }`}
               >
                 <span>{dict.teamGirl}</span>
@@ -105,9 +105,9 @@ export default function HeroPreviewCard() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-warm-border dark:border-[#342E29] bg-white dark:bg-[#1E1A18] px-3.5 py-3 flex items-center justify-between gap-3">
+          <div className="rounded-2xl border border-warm-border dark:border-[#3F3847] bg-white dark:bg-[#201D24] px-3.5 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="w-9 h-9 rounded-xl bg-cream-100 dark:bg-[#2A2422] border border-warm-border/70 dark:border-[#38312E] flex items-center justify-center shrink-0 text-terracotta">
+              <span className="w-9 h-9 rounded-xl bg-cream-100 dark:bg-[#2E2934] border border-warm-border/70 dark:border-[#3F3847] flex items-center justify-center shrink-0 text-terracotta">
                 <Gift className="w-4 h-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -127,7 +127,7 @@ export default function HeroPreviewCard() {
           </div>
         </div>
 
-        <div className="bg-charcoal-900 dark:bg-[#141210] border-t border-warm-border/20 text-white px-5 py-3 flex items-center justify-between gap-3">
+        <div className="bg-charcoal-900 dark:bg-[#18151B] border-t border-warm-border/20 text-white px-5 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
               <Check className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />

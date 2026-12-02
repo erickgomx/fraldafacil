@@ -170,7 +170,7 @@ export default function DashboardClient({
       confetti({
         particleCount: 110,
         spread: 85,
-        colors: ['#C2765B', '#4A6B82', '#B86B77', '#FAF8F5'],
+        colors: ['#FF6B5B', '#38BDF8', '#F472B6', '#FACC15', '#10B981'],
       });
     } catch (err: unknown) {
       setRaffleError(err instanceof Error ? err.message : dict.raffle.drawUnknownError);
@@ -201,13 +201,13 @@ export default function DashboardClient({
           confetti({
             particleCount: 100,
             spread: 80,
-            colors: ['#4A6B82', '#7D9EAF', '#FAF8F5'],
+            colors: ['#2B9EE8', '#38BDF8', '#FACC15', '#FFFDF9'],
           });
         } else if (nextGender === 'GIRL') {
           confetti({
             particleCount: 100,
             spread: 80,
-            colors: ['#B86B77', '#D6949E', '#FAF8F5'],
+            colors: ['#EC4899', '#F472B6', '#FACC15', '#FFFDF9'],
           });
         }
       }

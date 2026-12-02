@@ -123,13 +123,13 @@ function renderEmailLayout({
     }
   </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #FAF7F2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1C1917;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #FAF7F2; padding: 40px 16px;">
+<body style="margin: 0; padding: 0; background-color: #FFFDF9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #231F20;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #FFFDF9; padding: 40px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" style="max-width: 520px; background-color: #FFFFFF; border: 1px solid #E7E2DA; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);">
+        <table role="presentation" width="100%" style="max-width: 520px; background-color: #FFFFFF; border: 1px solid #F0E5D8; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 16px rgba(35, 31, 32, 0.04);">
           <tr>
-            <td align="center" style="padding: 36px 32px 20px 32px; background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 100%);">
+            <td align="center" style="padding: 36px 32px 20px 32px; background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);">
               <table role="presentation" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center">
@@ -153,10 +153,10 @@ function renderEmailLayout({
                       />
                       <!--<![endif]-->
                     </a>
-                    <h1 style="margin: 14px 0 2px 0; font-size: 22px; font-weight: 600; color: #1C1917; letter-spacing: -0.02em;">
+                    <h1 style="margin: 14px 0 2px 0; font-size: 22px; font-weight: 600; color: #231F20; letter-spacing: -0.02em;">
                       Fralda Online
                     </h1>
-                    <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #78716C; font-weight: 600;">
+                    <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #7E7578; font-weight: 600;">
                       Chá de Bebê &amp; Revelação
                     </span>
                   </td>
@@ -172,12 +172,12 @@ function renderEmailLayout({
           </tr>
 
           <tr>
-            <td style="padding: 20px 32px; background-color: #F7F3EC; border-top: 1px solid #E7E2DA; text-align: center;">
-              <p style="margin: 0 0 4px 0; font-size: 11px; color: #78716C;">
+            <td style="padding: 20px 32px; background-color: #FFF8F0; border-top: 1px solid #F0E5D8; text-align: center;">
+              <p style="margin: 0 0 4px 0; font-size: 11px; color: #7E7578;">
                 Fralda Online &mdash; Feito com carinho para os pais.
               </p>
-              <p style="margin: 0; font-size: 10px; color: #A8A29E;">
-                <a href="https://fralda.online" style="color: #78716C; text-decoration: underline;">fralda.online</a> &bull; São Paulo, Brasil
+              <p style="margin: 0; font-size: 10px; color: #A89FA2;">
+                <a href="https://fralda.online" style="color: #7E7578; text-decoration: underline;">fralda.online</a> &bull; São Paulo, Brasil
               </p>
             </td>
           </tr>
@@ -333,35 +333,35 @@ export async function sendPasswordResetEmail({
   const html = renderEmailLayout({
     title: 'Redefinição de Senha',
     bodyHtml: `
-      <h2 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 500; color: #1C1917;">
+      <h2 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 500; color: #231F20;">
         Recuperação de Senha
       </h2>
-      <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: #44403C;">
+      <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: #4A4345;">
         Olá, <strong>${safeFirstName}</strong>!
       </p>
-      <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #57534E;">
+      <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #5E5659;">
         Recebemos uma solicitação para redefinir a senha da sua conta no <strong>Fralda Online</strong>. Para criar sua nova senha com segurança, clique no botão abaixo:
       </p>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 28px 0;">
         <tr>
           <td align="center">
-            <a href="${safeResetLink}" target="_blank" style="display: inline-block; padding: 14px 32px; background-color: #1C1917; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+            <a href="${safeResetLink}" target="_blank" style="display: inline-block; padding: 14px 32px; background-color: #FF6B5B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
               Redefinir Minha Senha &rarr;
             </a>
           </td>
         </tr>
       </table>
 
-      <p style="margin: 24px 0 0 0; font-size: 12px; line-height: 1.5; color: #78716C;">
+      <p style="margin: 24px 0 0 0; font-size: 12px; line-height: 1.5; color: #7E7578;">
         Se o botão não funcionar, você também pode copiar e colar o link abaixo no seu navegador:
       </p>
-      <p style="margin: 6px 0 20px 0; font-size: 11px; word-break: break-all; color: #A8A29E; background: #FAF7F2; padding: 10px; border-radius: 8px; border: 1px solid #EFE8DC;">
-        <a href="${safeResetLink}" style="color: #44403C; text-decoration: underline;">${safeResetLink}</a>
+      <p style="margin: 6px 0 20px 0; font-size: 11px; word-break: break-all; color: #A89FA2; background: #FFFDF9; padding: 10px; border-radius: 8px; border: 1px solid #FFEEDD;">
+        <a href="${safeResetLink}" style="color: #4A4345; text-decoration: underline;">${safeResetLink}</a>
       </p>
 
-      <div style="background-color: #FAF7F2; border-left: 3px solid #C5A059; padding: 12px 14px; border-radius: 4px; margin-top: 24px;">
-        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #57534E;">
+      <div style="background-color: #FFFDF9; border-left: 3px solid #FACC15; padding: 12px 14px; border-radius: 4px; margin-top: 24px;">
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5E5659;">
           🔒 <strong>Segurança:</strong> Este link é exclusivo, de uso único e expira em <strong>1 hora</strong>. Se você não solicitou a troca de senha, pode ignorar este e-mail tranquilamente &mdash; sua senha atual permanece protegida.
         </p>
       </div>
@@ -393,26 +393,26 @@ export async function sendWelcomeEventEmail({
   const html = renderEmailLayout({
     title: 'Sua página de chá está pronta',
     bodyHtml: `
-      <h2 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 500; color: #1C1917;">
+      <h2 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 500; color: #231F20;">
         Seja bem-vindo(a) ao Fralda Online!
       </h2>
-      <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: #44403C;">
+      <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: #4A4345;">
         Olá, <strong>${safeParents}</strong>!${safeBaby ? ` A página do chá de <strong>${safeBaby}</strong> já está no ar.` : ' A página do seu chá já está no ar.'}
       </p>
 
-      <div style="background-color: #FAF7F2; border: 1px solid #E7E2DA; border-radius: 12px; padding: 14px 16px; margin: 18px 0;">
-        <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #78716C; margin-bottom: 4px;">
+      <div style="background-color: #FFFDF9; border: 1px solid #F0E5D8; border-radius: 12px; padding: 14px 16px; margin: 18px 0;">
+        <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #7E7578; margin-bottom: 4px;">
           Link da sua página pública
         </span>
-        <a href="${safePublicUrl}" target="_blank" style="font-size: 13px; font-weight: 600; color: #1C1917; word-break: break-all; text-decoration: underline;">
+        <a href="${safePublicUrl}" target="_blank" style="font-size: 13px; font-weight: 600; color: #231F20; word-break: break-all; text-decoration: underline;">
           ${safePublicUrl}
         </a>
       </div>
 
-      <p style="margin: 18px 0 8px 0; font-size: 13px; font-weight: 600; color: #1C1917;">
+      <p style="margin: 18px 0 8px 0; font-size: 13px; font-weight: 600; color: #231F20;">
         Checklist rápido em 3 passos para começar a receber:
       </p>
-      <ol style="margin: 0 0 22px 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #57534E;">
+      <ol style="margin: 0 0 22px 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #5E5659;">
         <li><strong>Conecte seu Mercado Pago</strong> em Configurações para receber os presentes direto na sua conta.</li>
         <li><strong>Personalize os presentes</strong> ou ative o <em>Sorteio entre Presenteadores</em> se desejar.</li>
         <li><strong>Compartilhe no WhatsApp</strong> com amigos e familiares.</li>
@@ -421,7 +421,7 @@ export async function sendWelcomeEventEmail({
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 24px 0 10px 0;">
         <tr>
           <td align="center">
-            <a href="${safeConfigUrl}" target="_blank" style="display: inline-block; padding: 14px 28px; background-color: #1C1917; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px;">
+            <a href="${safeConfigUrl}" target="_blank" style="display: inline-block; padding: 14px 28px; background-color: #FF6B5B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px;">
               Conectar Mercado Pago &amp; Configurar &rarr;
             </a>
           </td>
@@ -468,29 +468,29 @@ export async function sendParentGiftReceivedEmail({
   const html = renderEmailLayout({
     title: 'Novo Presente Recebido',
     bodyHtml: `
-      <h2 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 500; color: #1C1917;">
+      <h2 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 500; color: #231F20;">
         🎉 Você recebeu um novo presente!
       </h2>
-      <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.6; color: #44403C;">
+      <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.6; color: #4A4345;">
         Olá, <strong>${safeParents}</strong>! <strong>${safeGuest}</strong> acabou de enviar um mimo para o seu bebê.
       </p>
 
-      <div style="background-color: #FAF7F2; border: 1px solid #E7E2DA; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
-        <p style="margin: 0 0 8px 0; font-size: 13px; color: #44403C;">
+      <div style="background-color: #FFFDF9; border: 1px solid #F0E5D8; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
+        <p style="margin: 0 0 8px 0; font-size: 13px; color: #4A4345;">
           <strong>Presente:</strong> ${safeGift}
         </p>
-        <p style="margin: 0 0 8px 0; font-size: 13px; color: #44403C;">
-          <strong>Valor líquido para vocês:</strong> <span style="color: #15803D; font-weight: 700;">${escapeHtml(formatBRL(netAmount))}</span>
-          <span style="color: #78716C; font-size: 12px;"> (pago no ${escapeHtml(methodLabel)}: ${escapeHtml(formatBRL(amountPaid))})</span>
+        <p style="margin: 0 0 8px 0; font-size: 13px; color: #4A4345;">
+          <strong>Valor líquido para vocês:</strong> <span style="color: #059669; font-weight: 700;">${escapeHtml(formatBRL(netAmount))}</span>
+          <span style="color: #7E7578; font-size: 12px;"> (pago no ${escapeHtml(methodLabel)}: ${escapeHtml(formatBRL(amountPaid))})</span>
         </p>
         ${
           guessLabel
-            ? `<p style="margin: 0 0 8px 0; font-size: 13px; color: #44403C;"><strong>Palpite no Bolão:</strong> ${escapeHtml(guessLabel)}</p>`
+            ? `<p style="margin: 0 0 8px 0; font-size: 13px; color: #4A4345;"><strong>Palpite no Bolão:</strong> ${escapeHtml(guessLabel)}</p>`
             : ''
         }
         ${
           ticketLabel
-            ? `<p style="margin: 0; font-size: 13px; color: #44403C;"><strong>Número da Sorte gerado:</strong> <span style="font-family: monospace; font-weight: 700;">${escapeHtml(ticketLabel)}</span></p>`
+            ? `<p style="margin: 0; font-size: 13px; color: #4A4345;"><strong>Número da Sorte gerado:</strong> <span style="font-family: monospace; font-weight: 700;">${escapeHtml(ticketLabel)}</span></p>`
             : ''
         }
       </div>
@@ -498,11 +498,11 @@ export async function sendParentGiftReceivedEmail({
       ${
         safeMessage
           ? `
-        <div style="background-color: #FFFFFF; border-left: 3px solid #C2765B; border-top: 1px solid #E7E2DA; border-right: 1px solid #E7E2DA; border-bottom: 1px solid #E7E2DA; padding: 14px 16px; border-radius: 8px; margin-bottom: 20px;">
-          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #78716C; margin-bottom: 6px;">
+        <div style="background-color: #FFFFFF; border-left: 3px solid #FF6B5B; border-top: 1px solid #F0E5D8; border-right: 1px solid #F0E5D8; border-bottom: 1px solid #F0E5D8; padding: 14px 16px; border-radius: 8px; margin-bottom: 20px;">
+          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #7E7578; margin-bottom: 6px;">
             Recado deixado no mural
           </span>
-          <p style="margin: 0; font-size: 13px; font-style: italic; line-height: 1.6; color: #44403C;">
+          <p style="margin: 0; font-size: 13px; font-style: italic; line-height: 1.6; color: #4A4345;">
             &ldquo;${safeMessage}&rdquo;
           </p>
         </div>
@@ -513,7 +513,7 @@ export async function sendParentGiftReceivedEmail({
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 24px 0 8px 0;">
         <tr>
           <td align="center">
-            <a href="${escapeHtml(dashboardUrl)}" target="_blank" style="display: inline-block; padding: 13px 28px; background-color: #1C1917; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px;">
+            <a href="${escapeHtml(dashboardUrl)}" target="_blank" style="display: inline-block; padding: 13px 28px; background-color: #FF6B5B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px;">
               Abrir Meu Painel &rarr;
             </a>
           </td>
@@ -566,18 +566,18 @@ export async function sendGuestGiftConfirmationEmail({
   const html = renderEmailLayout({
     title: 'Presente Confirmado',
     bodyHtml: `
-      <h2 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 500; color: #1C1917;">
+      <h2 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 500; color: #231F20;">
         Obrigado pelo seu carinho, ${safeGuest}!
       </h2>
-      <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.6; color: #44403C;">
+      <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.6; color: #4A4345;">
         Seu presente para o chá de <strong>${safeParents}</strong> foi confirmado com sucesso.
       </p>
 
-      <div style="background-color: #FAF7F2; border: 1px solid #E7E2DA; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
-        <p style="margin: 0 0 8px 0; font-size: 13px; color: #44403C;">
+      <div style="background-color: #FFFDF9; border: 1px solid #F0E5D8; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
+        <p style="margin: 0 0 8px 0; font-size: 13px; color: #4A4345;">
           <strong>Presente escolhido:</strong> ${safeGift}
         </p>
-        <p style="margin: 0; font-size: 13px; color: #44403C;">
+        <p style="margin: 0; font-size: 13px; color: #4A4345;">
           <strong>Valor pago (${escapeHtml(methodLabel)}):</strong> ${escapeHtml(formatBRL(amountPaid))}
         </p>
       </div>
@@ -585,14 +585,14 @@ export async function sendGuestGiftConfirmationEmail({
       ${
         paddedTicket
           ? `
-        <div style="background-color: #FFFBF7; border: 2px solid #C2765B; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 20px;">
-          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: #C2765B; font-weight: 700; margin-bottom: 6px;">
+        <div style="background-color: #FFF5F3; border: 2px solid #FF6B5B; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 20px;">
+          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: #FF6B5B; font-weight: 700; margin-bottom: 6px;">
             Seu Número da Sorte Oficial
           </span>
-          <strong style="display: block; font-size: 28px; font-family: monospace; color: #1C1917; margin: 4px 0;">
+          <strong style="display: block; font-size: 28px; font-family: monospace; color: #231F20; margin: 4px 0;">
             Nº #${escapeHtml(paddedTicket)}
           </strong>
-          <p style="margin: 6px 0 0 0; font-size: 12px; color: #57534E;">
+          <p style="margin: 6px 0 0 0; font-size: 12px; color: #5E5659;">
             ${
               rafflePrize && rafflePrize.trim()
                 ? `Você já está concorrendo a: <strong>${escapeHtml(rafflePrize.trim())}</strong>.`
@@ -607,11 +607,11 @@ export async function sendGuestGiftConfirmationEmail({
       ${
         safeMessage
           ? `
-        <div style="background-color: #FAF7F2; border-left: 3px solid #1C1917; padding: 12px 14px; border-radius: 6px; margin-bottom: 20px;">
-          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #78716C; margin-bottom: 4px;">
+        <div style="background-color: #FFFDF9; border-left: 3px solid #231F20; padding: 12px 14px; border-radius: 6px; margin-bottom: 20px;">
+          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #7E7578; margin-bottom: 4px;">
             Seu recado publicado no mural
           </span>
-          <p style="margin: 0; font-size: 12px; font-style: italic; line-height: 1.5; color: #44403C;">
+          <p style="margin: 0; font-size: 12px; font-style: italic; line-height: 1.5; color: #4A4345;">
             &ldquo;${safeMessage}&rdquo;
           </p>
         </div>
@@ -622,7 +622,7 @@ export async function sendGuestGiftConfirmationEmail({
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 24px 0 8px 0;">
         <tr>
           <td align="center">
-            <a href="${escapeHtml(eventUrl)}" target="_blank" style="display: inline-block; padding: 13px 28px; background-color: #1C1917; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px;">
+            <a href="${escapeHtml(eventUrl)}" target="_blank" style="display: inline-block; padding: 13px 28px; background-color: #FF6B5B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px;">
               Voltar à Página do Chá &rarr;
             </a>
           </td>

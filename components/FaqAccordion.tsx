@@ -22,7 +22,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
         return (
           <div
             key={item.q}
-            className="rounded-2xl bg-white/90 dark:bg-[#1E1A18] shadow-subtle border border-warm-border/50 dark:border-[#2D2824] overflow-hidden transition"
+            className="rounded-2xl bg-white/90 dark:bg-[#201D24] shadow-subtle border border-warm-border/50 dark:border-[#322C38] overflow-hidden transition"
           >
             <button
               id={buttonId}
@@ -35,7 +35,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               <span className="t-h3">
                 {item.q}
               </span>
-              <span className="w-8 h-8 rounded-full bg-cream-100 dark:bg-stone-800 text-terracotta dark:text-[#E3A088] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-full bg-cream-100 dark:bg-[#28242D] text-terracotta dark:text-[#FF8A7A] flex items-center justify-center shrink-0">
                 <ChevronDown
                   aria-hidden="true"
                   className={`w-4 h-4 transition-transform duration-200 ${

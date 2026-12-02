@@ -427,7 +427,7 @@ export default function HomeClient() {
         {/* 7. CTA FINAL COM TOQUE MANUSCRITO */}
         <section className="py-14 sm:py-20 px-4 sm:px-6 bg-cream-50">
           <div className="max-w-4xl mx-auto rounded-3xl bg-charcoal-900 border border-warm-border/20 text-white p-8 sm:p-12 text-center shadow-card">
-            <span className="font-hand text-2xl sm:text-3xl text-[#E3A088] font-semibold block mb-2">
+            <span className="font-hand text-2xl sm:text-3xl text-[#FF8A7A] font-semibold block mb-2">
               {dict.ctaFinal.handNote}
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl leading-[1.12] tracking-[-0.02em] text-white max-w-xl mx-auto mb-3">
