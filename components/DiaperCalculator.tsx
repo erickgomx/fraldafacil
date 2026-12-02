@@ -8,13 +8,13 @@ import { landingDict } from '@/lib/i18n/dictionaries/landing';
 
 const SIZES = ['RN', 'P', 'M', 'G', 'XG'] as const;
 const PACK_PRICE = 75;
-const MAX_PACKS_IN_BAR = 15;
+const MAX_PACKS_IN_BAR = 18;
 
 const HORIZON_PRESETS: readonly [number, number, number, number, number][] = [
-  [3, 6, 3, 0, 0],
-  [3, 6, 10, 5, 0],
-  [3, 6, 12, 11, 4],
-  [3, 6, 12, 15, 12],
+  [4, 9, 2, 0, 0],
+  [4, 9, 13, 1, 0],
+  [4, 9, 14, 11, 0],
+  [4, 9, 14, 18, 5],
 ];
 
 export default function DiaperCalculator() {

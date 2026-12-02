@@ -97,7 +97,7 @@ const pt = {
     horizonOptions: ['3 meses', '6 meses', '9 meses', '1 ano'],
     goalLabel: 'Meta sugerida no Pix',
     handCaption: '~{packs} pacotes · cerca de {diapers} fraldas',
-    sizeWeights: ['até 4 kg', '4–6 kg', '6–9 kg', '9–12 kg', '12–15 kg'],
+    sizeWeights: ['até 4 kg', '3–6 kg', '5–9,5 kg', '9–12,5 kg', '12–15 kg'],
     packsUnit: '{count} pct',
     basisNote:
       'Baseado em média de R$ 75 por pacote. Como você recebe no Pix, compra cada tamanho só quando o bebê precisar.',
@@ -309,7 +309,7 @@ const en: LandingDict = {
     horizonOptions: ['3 months', '6 months', '9 months', '1 year'],
     goalLabel: 'Suggested Pix goal',
     handCaption: '~{packs} packs · roughly {diapers} diapers',
-    sizeWeights: ['up to 4 kg', '4–6 kg', '6–9 kg', '9–12 kg', '12–15 kg'],
+    sizeWeights: ['up to 4 kg', '3–6 kg', '5–9.5 kg', '9–12.5 kg', '12–15 kg'],
     packsUnit: '{count} pks',
     basisNote:
       'Based on an R$ 75 pack average. Because payouts go via Pix, you buy each size only when baby grows into it.',
@@ -520,7 +520,7 @@ const es: LandingDict = {
     horizonOptions: ['3 meses', '6 meses', '9 meses', '1 año'],
     goalLabel: 'Meta sugerida en Pix',
     handCaption: '~{packs} paquetes · cerca de {diapers} pañales',
-    sizeWeights: ['hasta 4 kg', '4–6 kg', '6–9 kg', '9–12 kg', '12–15 kg'],
+    sizeWeights: ['hasta 4 kg', '3–6 kg', '5–9,5 kg', '9–12,5 kg', '12–15 kg'],
     packsUnit: '{count} paq',
     basisNote:
       'Basado en un promedio de R$ 75 por paquete. Como recibes por Pix, compras cada talla solo cuando haga falta.',
