@@ -196,13 +196,17 @@ html.dark .polaroid-shadow {
   appearance: none;
   height: 10px;
   border-radius: 9999px;
-  background: #EFE8DC;
+  --range-fill: #A8563C;
+  --range-track: #EFE8DC;
+  background: var(--range-track);
   outline: none;
   cursor: pointer;
 }
 
 html.dark .nursery-range {
-  background: #4E453E;
+  --range-fill: #E3A088;
+  --range-track: #4E453E;
+  background: var(--range-track);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
