@@ -23,7 +23,20 @@ describe('validation helpers', () => {
     assert.equal(validateSlug('ab').valid, false);
     assert.equal(validateSlug('a'.repeat(81)).valid, false);
 
-    for (const reserved of ['admin', 'api', 'painel', 'demo', 'sitemap.xml', '_next', '_custom']) {
+    for (const reserved of [
+      'admin',
+      'api',
+      'painel',
+      'demo',
+      'cha-de-fraldas-online',
+      'cha-revelacao-online',
+      'cha-rifa-online',
+      'calculadora-de-fraldas',
+      'blog',
+      'sitemap.xml',
+      '_next',
+      '_custom',
+    ]) {
       assert.equal(isReservedSlug(reserved), true, `Slug ${reserved} deveria ser reservado`);
       assert.equal(validateSlug(reserved).valid, false);
     }

@@ -17,7 +17,7 @@ const HORIZON_PRESETS: readonly [number, number, number, number, number][] = [
   [4, 9, 14, 18, 5],
 ];
 
-export default function DiaperCalculator() {
+export default function DiaperCalculator({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const { locale, intlLocale, t } = useI18n();
   const c = landingDict[locale].calculator;
 
@@ -39,13 +39,15 @@ export default function DiaperCalculator() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta block mb-2">
-          {c.eyebrow}
-        </span>
-        <h2 className="t-h2 mb-2.5">{c.title}</h2>
-        <p className="t-lead">{c.subtitle}</p>
-      </div>
+      {!hideHeader && (
+        <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta block mb-2">
+            {c.eyebrow}
+          </span>
+          <h2 className="t-h2 mb-2.5">{c.title}</h2>
+          <p className="t-lead">{c.subtitle}</p>
+        </div>
+      )}
 
       <div className="rounded-3xl bg-white dark:bg-[#1E1A18] border border-warm-border dark:border-[#2D2824] shadow-card p-5 sm:p-9 space-y-7">
         {/* Seletor único em 1 toque */}

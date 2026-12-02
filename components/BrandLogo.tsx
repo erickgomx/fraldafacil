@@ -65,7 +65,6 @@ export default function BrandLogo({
           height={sizeMap.iconWidth * 2}
           className="w-full h-full object-contain hidden dark:block no-outline !outline-none !border-none"
           style={{ outline: 'none', border: 'none', boxShadow: 'none' }}
-          priority
         />
       </div>
 

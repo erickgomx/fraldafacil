@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Download, Loader2, MessageCircle, Trash2 } from 'lucide-react';
+import { Download, Heart, Loader2, MessageCircle, Trash2 } from 'lucide-react';
 import { buildThankYouWhatsAppUrl } from '@/lib/share';
 import { localizeGiftTitle } from '@/lib/default-gifts';
 import { useI18n } from '@/components/LanguageProvider';
@@ -292,10 +292,11 @@ export default function RecadosClient({ event, initialMessages }: RecadosClientP
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div>
-                      <h3 className="t-h3">
-                        {m.name}
+                      <h3 className="inline-flex items-center gap-1.5 font-hand text-2xl leading-tight text-dusty-rose font-semibold">
+                        <Heart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{m.name}</span>
                       </h3>
-                      <span className="t-caption">
+                      <span className="t-caption block mt-0.5">
                         {formatDate(m.createdAt, {
                           day: '2-digit',
                           month: 'short',

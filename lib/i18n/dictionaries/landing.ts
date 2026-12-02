@@ -10,7 +10,7 @@ const pt = {
   },
   hero: {
     handNote: 'para curtir a espera sem estresse',
-    titlePrefix: 'Ganhe fraldas pelo link.',
+    titlePrefix: 'Site de chá de fraldas online.',
     titleHighlight: 'Receba no Pix.',
     subtitle:
       'Em 2 minutos você cria a página do seu chá e compartilha no WhatsApp. Os convidados escolhem os presentes e você recebe o valor no Mercado Pago.',
@@ -37,7 +37,7 @@ const pt = {
   },
   steps: {
     eyebrow: 'Como funciona',
-    title: 'Simples assim, em 3 passos.',
+    title: 'Como funciona o chá de fraldas online em 3 passos',
     cards: [
       {
         step: '01',
@@ -61,7 +61,7 @@ const pt = {
   },
   pillars: {
     eyebrow: 'O que vem na página',
-    title: 'Tudo pronto para encantar quem envia.',
+    title: 'Lista de fraldas virtual, bolão de revelação e chá rifa',
     card1: {
       title: 'Vitrine de fraldas pronta',
       description: 'Tamanhos RN, P, M, G e kits com valores fáceis de ajustar.',
@@ -92,7 +92,7 @@ const pt = {
   },
   calculator: {
     eyebrow: 'Planejador simples',
-    title: 'Quantas fraldas o bebê usa?',
+    title: 'Calculadora de fraldas: quantos pacotes pedir?',
     subtitle: 'Toque no tempo que deseja cobrir e veja a quantidade por tamanho.',
     horizonOptions: ['3 meses', '6 meses', '9 meses', '1 ano'],
     goalLabel: 'Meta sugerida no Pix',
@@ -105,7 +105,7 @@ const pt = {
   },
   fees: {
     eyebrow: 'Taxas transparentes',
-    title: 'Grátis para criar. Você só paga quando recebe.',
+    title: 'Grátis para criar sua lista no Pix. Pague só quando receber.',
     subtitle:
       'Sem mensalidade. Aplicamos 4,99% + tarifa do Mercado Pago (0,99% Pix ou 3,99% cartão).',
     freePrice: 'R$ 0',
@@ -122,7 +122,7 @@ const pt = {
   },
   faq: {
     eyebrow: 'Dúvidas comuns',
-    title: 'Perguntas rápidas',
+    title: 'Perguntas frequentes sobre chá de fraldas e revelação online',
     items: [
       {
         q: 'Os convidados enviam fraldas físicas ou o valor?',

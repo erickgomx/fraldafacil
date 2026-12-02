@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -17,10 +18,11 @@ import ThemeToggle from '@/components/ThemeToggle';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import MercadoPagoLogo from '@/components/MercadoPagoLogo';
 import HeroPreviewCard from '@/components/HeroPreviewCard';
-import DiaperCalculator from '@/components/DiaperCalculator';
-import FaqAccordion from '@/components/FaqAccordion';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
+
+const DiaperCalculator = dynamic(() => import('@/components/DiaperCalculator'));
+const FaqAccordion = dynamic(() => import('@/components/FaqAccordion'));
 
 export default function HomeClient() {
   const { locale } = useI18n();
@@ -248,6 +250,14 @@ export default function HomeClient() {
                     </div>
                   ))}
                 </div>
+
+                <Link
+                  href="/cha-de-fraldas-online"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-terracotta hover:text-terracotta-dark transition group"
+                >
+                  <span>Saiba mais sobre chá de fraldas online</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </Link>
               </div>
 
               {/* Bolão Menino ou Menina */}
@@ -267,6 +277,14 @@ export default function HomeClient() {
                     <div className="w-[42%] bg-dusty-rose" />
                   </div>
                 </div>
+
+                <Link
+                  href="/cha-revelacao-online"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-terracotta hover:text-terracotta-dark transition group"
+                >
+                  <span>Conheça o chá revelação online</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </Link>
               </div>
 
               {/* Sorteio opcional */}
@@ -287,6 +305,14 @@ export default function HomeClient() {
                     {dict.pillars.cardRaffle.ticketSample}
                   </span>
                 </div>
+
+                <Link
+                  href="/cha-rifa-online"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-terracotta hover:text-terracotta-dark transition group"
+                >
+                  <span>Veja como fazer chá rifa online</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </Link>
               </div>
 
               {/* Mural de recados com assinatura manuscrita */}
@@ -316,6 +342,15 @@ export default function HomeClient() {
           className="py-16 sm:py-24 px-4 sm:px-6 bg-cream-100 border-y border-warm-border/70 scroll-mt-20"
         >
           <DiaperCalculator />
+          <div className="mt-6 text-center">
+            <Link
+              href="/calculadora-de-fraldas"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition group"
+            >
+              <span>Abrir guia completo da calculadora de fraldas</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
         {/* 5. TAXAS TRANSPARENTES */}
@@ -427,53 +462,91 @@ export default function HomeClient() {
 
       {/* RODAPÉ MINIMALISTA */}
       <footer className="py-10 px-6 bg-cream-100 border-t border-warm-border text-xs text-charcoal-600 font-sans">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-2 text-center md:text-left">
-            <span className="font-serif font-semibold text-sm tracking-[-0.02em] text-charcoal-900 whitespace-nowrap">
-              Fralda <span className="text-terracotta">Online</span>
-            </span>
-            <span className="text-charcoal-400 hidden sm:inline" aria-hidden="true">
-              ·
-            </span>
-            <span>{dict.footer.tagline}</span>
-            <span className="text-charcoal-400 hidden sm:inline" aria-hidden="true">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <span>{dict.footer.paymentsVia}</span>
-              <MercadoPagoLogo size="xs" />
-            </span>
-          </div>
+        <div className="max-w-6xl mx-auto space-y-5">
+          <nav
+            aria-label="Recursos e guias"
+            className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 pb-4 border-b border-warm-border/60"
+          >
+            <Link
+              href="/cha-de-fraldas-online"
+              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
+            >
+              Chá de Fraldas Online
+            </Link>
+            <Link
+              href="/cha-revelacao-online"
+              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
+            >
+              Chá Revelação Online
+            </Link>
+            <Link
+              href="/cha-rifa-online"
+              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
+            >
+              Chá Rifa Online
+            </Link>
+            <Link
+              href="/calculadora-de-fraldas"
+              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
+            >
+              Calculadora de Fraldas
+            </Link>
+            <Link
+              href="/demo"
+              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
+            >
+              Demonstração
+            </Link>
+          </nav>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 shrink-0">
-            <a
-              href="mailto:suporte@fralda.online"
-              className="hover:text-charcoal-900 transition-colors whitespace-nowrap"
-            >
-              {dict.footer.support}
-            </a>
-            <span className="text-charcoal-400" aria-hidden="true">
-              ·
-            </span>
-            <Link
-              href="/termos"
-              className="hover:text-charcoal-900 transition-colors whitespace-nowrap"
-            >
-              {dict.footer.terms}
-            </Link>
-            <span className="text-charcoal-400" aria-hidden="true">
-              ·
-            </span>
-            <Link
-              href="/privacidade"
-              className="hover:text-charcoal-900 transition-colors whitespace-nowrap"
-            >
-              {dict.footer.privacy}
-            </Link>
-            <span className="text-charcoal-400" aria-hidden="true">
-              ·
-            </span>
-            <span className="whitespace-nowrap">© {new Date().getFullYear()}</span>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-2 text-center md:text-left">
+              <span className="font-serif font-semibold text-sm tracking-[-0.02em] text-charcoal-900 whitespace-nowrap">
+                Fralda <span className="text-terracotta">Online</span>
+              </span>
+              <span className="text-charcoal-400 hidden sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <span>{dict.footer.tagline}</span>
+              <span className="text-charcoal-400 hidden sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                <span>{dict.footer.paymentsVia}</span>
+                <MercadoPagoLogo size="xs" />
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 shrink-0">
+              <a
+                href="mailto:suporte@fralda.online"
+                className="hover:text-charcoal-900 transition-colors whitespace-nowrap"
+              >
+                {dict.footer.support}
+              </a>
+              <span className="text-charcoal-400" aria-hidden="true">
+                ·
+              </span>
+              <Link
+                href="/termos"
+                className="hover:text-charcoal-900 transition-colors whitespace-nowrap"
+              >
+                {dict.footer.terms}
+              </Link>
+              <span className="text-charcoal-400" aria-hidden="true">
+                ·
+              </span>
+              <Link
+                href="/privacidade"
+                className="hover:text-charcoal-900 transition-colors whitespace-nowrap"
+              >
+                {dict.footer.privacy}
+              </Link>
+              <span className="text-charcoal-400" aria-hidden="true">
+                ·
+              </span>
+              <span className="whitespace-nowrap">© {new Date().getFullYear()}</span>
+            </div>
           </div>
         </div>
       </footer>

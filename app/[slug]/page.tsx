@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!event) {
     return {
-      title: 'Chá de Bebê - Fralda Online',
+      title: { absolute: 'Chá de Bebê - Fralda Online' },
       robots: { index: false, follow: false },
     };
   }
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'Acesse nossa página para ver a lista de presentes de fraldas via Pix e deixar seu recado de carinho!';
 
   return {
-    title,
+    title: { absolute: title },
     description,
     robots: { index: false, follow: false },
     openGraph: {

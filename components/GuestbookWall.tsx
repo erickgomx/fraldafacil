@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { Heart } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 
@@ -83,10 +84,11 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
-                    <h4 className="t-h3">
-                      {item.name}
+                    <h4 className="inline-flex items-center gap-1.5 font-hand text-2xl leading-tight text-dusty-rose font-semibold">
+                      <Heart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{item.name}</span>
                     </h4>
-                    <span className="t-caption">
+                    <span className="t-caption block mt-0.5">
                       {formatDate(item.createdAt, {
                         day: '2-digit',
                         month: 'short',

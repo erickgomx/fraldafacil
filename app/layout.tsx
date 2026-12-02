@@ -15,6 +15,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
+import { getCanonicalSiteUrl } from '@/lib/seo';
 
 // Configuração de Viewport acessível (permite zoom de pinça em dispositivos móveis)
 export const viewport: Viewport = {
@@ -49,30 +50,21 @@ const hand = localFont({
   src: [{ path: './fonts/caveat-latin.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-hand',
   display: 'swap',
+  preload: false,
   fallback: ['cursive'],
 });
 
-const rawAppUrl = (process.env.NEXT_PUBLIC_APP_URL || '').trim().replace(/\/$/, '');
-const canonicalSiteUrl =
-  rawAppUrl &&
-  !rawAppUrl.includes('localhost') &&
-  !rawAppUrl.includes('vercel.app') &&
-  rawAppUrl !== 'https://fralda.online'
-    ? rawAppUrl
-    : 'https://www.fralda.online';
+const canonicalSiteUrl = getCanonicalSiteUrl();
 
 // Metadados canônicos de SEO, OpenGraph e Favicon
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalSiteUrl),
-  alternates: {
-    canonical: '/',
-  },
   title: {
-    default: 'Fralda Online — Chá de Bebê, Fralda & Revelação com Pix',
+    default: 'Chá de Fraldas Online e Revelação com Pix | Fralda Online',
     template: '%s | Fralda Online',
   },
   description:
-    'Crie grátis a página do seu Chá de Bebê ou Revelação em 2 minutos. Lista de fraldas, bolão interativo, sorteio premiado e recebimento direto no Pix.',
+    'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix, bolão e chá rifa. Comece agora!',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },
@@ -86,9 +78,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'Fralda Online — Chá de Bebê, Fralda & Revelação com Pix',
+    title: 'Chá de Fraldas Online e Revelação com Pix | Fralda Online',
     description:
-      'Crie grátis a página do seu Chá de Bebê ou Revelação em 2 minutos. Lista de fraldas, bolão interativo, sorteio premiado e recebimento direto no Pix.',
+      'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix, bolão e chá rifa. Comece agora!',
     url: canonicalSiteUrl,
     siteName: 'Fralda Online',
     locale: 'pt_BR',
@@ -96,9 +88,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fralda Online — Chá de Bebê, Fralda & Revelação com Pix',
+    title: 'Chá de Fraldas Online e Revelação com Pix | Fralda Online',
     description:
-      'Crie grátis a página do seu Chá de Bebê ou Revelação em 2 minutos. Lista de fraldas, bolão interativo, sorteio premiado e recebimento direto no Pix.',
+      'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix, bolão e chá rifa. Comece agora!',
   },
 };
 

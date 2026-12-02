@@ -1,16 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { getCanonicalSiteUrl } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const defaultBase = 'https://www.fralda.online';
-  const envBase = (process.env.NEXT_PUBLIC_APP_URL || '').trim().replace(/\/$/, '');
-  const baseUrl =
-    envBase &&
-    !envBase.includes('localhost') &&
-    !envBase.includes('vercel.app') &&
-    envBase !== 'https://fralda.online'
-      ? envBase
-      : defaultBase;
-
+  const baseUrl = getCanonicalSiteUrl();
   const now = new Date();
 
   return [
@@ -21,16 +13,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/demo`,
+      url: `${baseUrl}/cha-de-fraldas-online`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/cha-revelacao-online`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/cha-rifa-online`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/calculadora-de-fraldas`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/cadastro`,
+      url: `${baseUrl}/demo`,
       lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/termos`,
