@@ -2,7 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import { Check, Pencil, Plus, Trash2, X } from 'lucide-react';
-import { DEFAULT_GIFT_IMAGE_URL, getGiftGalleryOptions } from '@/lib/gift-gallery';
+import {
+  DEFAULT_GIFT_IMAGE_URL,
+  getGiftGalleryOptions,
+  resolveGiftImageUrl,
+} from '@/lib/gift-gallery';
 import { localizeGiftContent } from '@/lib/default-gifts';
 import { useI18n } from '@/components/LanguageProvider';
 import { painelDict } from '@/lib/i18n/dictionaries/painel';
@@ -121,7 +125,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
     setDescription(localizedGift.description || '');
     setPrice(String(item.price));
     setCategory(validCat);
-    setImageUrl(item.imageUrl || DEFAULT_GIFT_IMAGE_URL);
+    setImageUrl(resolveGiftImageUrl(item.imageUrl));
     setHasPickedImage(true);
     setFormError(null);
     setIsModalOpen(true);
@@ -260,7 +264,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                 <div className="relative h-32 w-full rounded-xl overflow-hidden bg-cream-100 mb-3 border border-warm-border/50">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.imageUrl || DEFAULT_GIFT_IMAGE_URL}
+                    src={resolveGiftImageUrl(item.imageUrl)}
                     alt={localizedGift.title}
                     loading="lazy"
                     onError={(e) => {
@@ -422,7 +426,7 @@ export default function PresentesClient({ eventId, initialGifts }: PresentesClie
                   <span className="t-caption">{selectedGalleryOption.label}</span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   {galleryOptions.map((option) => {
                     const isSelected = imageUrl === option.imageUrl;
                     return (

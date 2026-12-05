@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   SUPPORTED_LOCALES,
   normalizeLocale,
@@ -17,6 +19,12 @@ import {
   localizeGiftContent,
   localizeGiftTitle,
 } from '../lib/default-gifts';
+import {
+  ALLOWED_GIFT_IMAGE_URLS,
+  DEFAULT_GIFT_IMAGE_URL,
+  LEGACY_GIFT_IMAGE_MAP,
+  resolveGiftImageUrl,
+} from '../lib/gift-gallery';
 import { buildSharePayload, buildThankYouWhatsAppUrl } from '../lib/share';
 import { commonDict } from '../lib/i18n/dictionaries/common';
 import { landingDict } from '../lib/i18n/dictionaries/landing';
@@ -174,10 +182,25 @@ test('getDefaultGiftItems returns localized catalog parity across pt, en, and es
     assert.ok(ptGifts[i].price > 0);
     assert.equal(ptGifts[i].price, enGifts[i].price);
     assert.equal(ptGifts[i].price, esGifts[i].price);
-    assert.match(ptGifts[i].imageUrl, /^https:\/\//);
+    assert.match(ptGifts[i].imageUrl, /^\/images\/gifts\/[a-z0-9-]+\.webp$/);
+    assert.equal(enGifts[i].imageUrl, ptGifts[i].imageUrl);
+    assert.equal(esGifts[i].imageUrl, ptGifts[i].imageUrl);
+    assert.ok(ALLOWED_GIFT_IMAGE_URLS.has(ptGifts[i].imageUrl));
+    const diskPath = path.join(process.cwd(), 'public', ptGifts[i].imageUrl.replace(/^\//, ''));
+    assert.ok(fs.existsSync(diskPath), `Missing gift image asset: ${diskPath}`);
     assert.notEqual(ptGifts[i].title, enGifts[i].title);
     assert.notEqual(ptGifts[i].title, esGifts[i].title);
   }
+});
+
+test('resolveGiftImageUrl migrates legacy Unsplash URLs and falls back cleanly', () => {
+  assert.equal(resolveGiftImageUrl(undefined), DEFAULT_GIFT_IMAGE_URL);
+  assert.equal(resolveGiftImageUrl('   '), DEFAULT_GIFT_IMAGE_URL);
+  for (const [legacyUrl, expectedLocalUrl] of Object.entries(LEGACY_GIFT_IMAGE_MAP)) {
+    assert.equal(resolveGiftImageUrl(legacyUrl), expectedLocalUrl);
+    assert.ok(ALLOWED_GIFT_IMAGE_URLS.has(expectedLocalUrl));
+  }
+  assert.equal(resolveGiftImageUrl('/images/gifts/vale-baba.webp'), '/images/gifts/vale-baba.webp');
 });
 
 test('localizeGiftContent and localizeGiftTitle translate canonical defaults bidirectionally while preserving custom text', () => {

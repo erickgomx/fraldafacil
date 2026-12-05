@@ -6,6 +6,7 @@ import { ArrowUpRight, Heart } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 import { localizeGiftContent } from '@/lib/default-gifts';
+import { DEFAULT_GIFT_IMAGE_URL, resolveGiftImageUrl } from '@/lib/gift-gallery';
 
 export interface GiftItemData {
   id: string;
@@ -235,12 +236,11 @@ const GiftCard = forwardRef<
       <div className="relative h-48 w-full overflow-hidden bg-cream-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={item.imageUrl}
+          src={resolveGiftImageUrl(item.imageUrl)}
           alt={item.title}
           loading="lazy"
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src =
-              'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&auto=format&fit=crop&q=80';
+            (e.currentTarget as HTMLImageElement).src = DEFAULT_GIFT_IMAGE_URL;
           }}
           className="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
         />
