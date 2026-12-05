@@ -110,7 +110,6 @@ export default function DemoClient() {
       <div className="sticky top-0 z-50 bg-cream-100 border-b border-warm-border py-2 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-stone-700 shrink-0" />
             <span className="text-xs font-medium text-charcoal-700">
               {dict.topBanner}
             </span>
@@ -131,13 +130,13 @@ export default function DemoClient() {
       </div>
 
       <div className="max-w-2xl mx-auto px-6 pt-4">
-        <div className="card p-3 sm:px-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="card p-3 sm:px-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-xs">
           <div className="t-caption font-medium flex items-center gap-1.5">
             <Eye className="w-3.5 h-3.5 text-charcoal-400" />
             <span>{dict.simulatorLabel}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             <button
               type="button"
               onClick={() => handleToggleReveal('BOY')}

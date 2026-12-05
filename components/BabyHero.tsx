@@ -6,7 +6,6 @@ import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { Calendar, Clock } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
-import { commonDict } from '@/lib/i18n/dictionaries/common';
 import { localizeDefaultStoryMessage } from '@/lib/default-gifts';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -63,11 +62,9 @@ export default function BabyHero({
   storyMessage,
   coverImageUrl,
   revealedGender,
-  eventType = 'REVELACAO',
 }: BabyHeroProps) {
   const { locale, t, formatEventDate } = useI18n();
   const dict = eventDict[locale].babyHero;
-  const typesDict = commonDict[locale].eventTypes;
 
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
@@ -137,13 +134,6 @@ export default function BabyHero({
     ? boyName?.trim() || babyName?.trim() || dict.defaultBoy
     : girlName?.trim() || babyName?.trim() || dict.defaultGirl;
 
-  const eventLabel =
-    eventType === 'REVELACAO'
-      ? typesDict.REVELACAO
-      : eventType === 'FRALDA'
-      ? typesDict.FRALDA
-      : typesDict.AMBOS;
-
   return (
     <section className="relative pt-10 pb-16 px-6 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
@@ -182,11 +172,6 @@ export default function BabyHero({
                 : 'bg-gradient-to-b from-dusty-rose-light/90 via-cream-50/80 to-white dark:from-[#301B26] dark:via-[#1F181F] dark:to-[#151318] border-dusty-rose/30 dark:border-dusty-rose/40 shadow-dusty-rose/10'
             }`}
           >
-            <div className="badge gap-2 px-4 py-1.5 mb-3 border border-warm-border dark:border-white/15 bg-white/90 dark:bg-white/10 shadow-subtle text-charcoal-700 dark:text-stone-200">
-              <span className={`w-2 h-2 rounded-full animate-ping ${isBoy ? 'bg-dusty-blue' : 'bg-dusty-rose'}`} />
-              <span>{dict.revealedBadge}</span>
-            </div>
-
             <span
               className={`block text-sm font-semibold mb-2 ${
                 isBoy ? 'text-dusty-blue dark:text-sky-300' : 'text-dusty-rose dark:text-pink-300'
@@ -219,16 +204,6 @@ export default function BabyHero({
           </motion.div>
         ) : (
           <>
-            <motion.div variants={rise} className="mb-6">
-              <div className="badge gap-2 px-3.5 py-1 bg-white/90 dark:bg-white/10 backdrop-blur-sm border border-warm-border dark:border-white/15 text-charcoal-600 dark:text-stone-300 shadow-subtle">
-                <span className="relative flex w-1.5 h-1.5">
-                  <span className="absolute inset-0 rounded-full bg-terracotta animate-pulse-ring" />
-                  <span className="relative w-1.5 h-1.5 rounded-full bg-terracotta" />
-                </span>
-                <span>{eventLabel}</span>
-              </div>
-            </motion.div>
-
             <motion.h1
               variants={rise}
               className="t-display mb-4"

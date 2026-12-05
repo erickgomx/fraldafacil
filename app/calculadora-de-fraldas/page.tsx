@@ -199,31 +199,80 @@ export default function CalculadoraDeFraldasPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-warm-border bg-cream-50/70 shadow-subtle">
+          {/* Cards empilhados para mobile e tablet (sem rolagem horizontal) */}
+          <div className="space-y-3 lg:hidden">
+            {SIZE_TABLE_ROWS.map((row) => (
+              <div
+                key={row.size}
+                className="rounded-2xl border border-warm-border bg-white p-4 shadow-subtle space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-warm-border/60">
+                  <span className="font-serif text-base font-semibold text-charcoal-900">
+                    {row.size}
+                  </span>
+                  <span className="badge bg-terracotta/10 text-terracotta font-semibold">
+                    {row.packs}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                  <div className="rounded-xl bg-cream-50 border border-warm-border/60 px-3 py-2">
+                    <span className="block text-[11px] font-medium text-charcoal-500">
+                      Peso do bebê
+                    </span>
+                    <span className="block font-semibold text-charcoal-900 mt-0.5">
+                      {row.weight}
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-cream-50 border border-warm-border/60 px-3 py-2">
+                    <span className="block text-[11px] font-medium text-charcoal-500">
+                      Tempo médio
+                    </span>
+                    <span className="block font-semibold text-charcoal-900 mt-0.5">
+                      {row.avgDuration}
+                    </span>
+                  </div>
+                  <div className="col-span-2 sm:col-span-1 rounded-xl bg-cream-50 border border-warm-border/60 px-3 py-2">
+                    <span className="block text-[11px] font-medium text-charcoal-500">
+                      Trocas por dia
+                    </span>
+                    <span className="block font-semibold text-charcoal-900 mt-0.5">
+                      {row.perDay}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-xs text-charcoal-600 leading-relaxed">{row.notes}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Tabela completa para desktop */}
+          <div className="hidden lg:block rounded-3xl border border-warm-border bg-cream-50/70 shadow-subtle overflow-hidden">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-warm-border bg-cream-100/80">
-                  <th className="py-3.5 px-4 font-semibold text-charcoal-900">Tamanho</th>
-                  <th className="py-3.5 px-4 font-semibold text-charcoal-900">Peso do bebê</th>
-                  <th className="py-3.5 px-4 font-semibold text-charcoal-900">Tempo médio de uso</th>
-                  <th className="py-3.5 px-4 font-semibold text-charcoal-900">Trocas por dia</th>
-                  <th className="py-3.5 px-4 font-semibold text-terracotta">Pacotes (1 ano)</th>
-                  <th className="py-3.5 px-4 font-semibold text-charcoal-700">Observação prática</th>
+                  <th className="py-3.5 px-3.5 font-semibold text-charcoal-900">Tamanho</th>
+                  <th className="py-3.5 px-3.5 font-semibold text-charcoal-900">Peso do bebê</th>
+                  <th className="py-3.5 px-3.5 font-semibold text-charcoal-900">Tempo médio de uso</th>
+                  <th className="py-3.5 px-3.5 font-semibold text-charcoal-900">Trocas por dia</th>
+                  <th className="py-3.5 px-3.5 font-semibold text-terracotta">Pacotes (1 ano)</th>
+                  <th className="py-3.5 px-3.5 font-semibold text-charcoal-700">Observação prática</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-warm-border/60">
                 {SIZE_TABLE_ROWS.map((row) => (
-                  <tr key={row.size} className="bg-white/85">
-                    <td className="py-3.5 px-4 font-semibold text-charcoal-900 whitespace-nowrap">
+                  <tr key={row.size} className="bg-white">
+                    <td className="py-3.5 px-3.5 font-semibold text-charcoal-900 whitespace-nowrap">
                       {row.size}
                     </td>
-                    <td className="py-3.5 px-4 text-charcoal-700 whitespace-nowrap">{row.weight}</td>
-                    <td className="py-3.5 px-4 text-charcoal-700 whitespace-nowrap">{row.avgDuration}</td>
-                    <td className="py-3.5 px-4 text-charcoal-700 whitespace-nowrap">{row.perDay}</td>
-                    <td className="py-3.5 px-4 font-semibold text-terracotta whitespace-nowrap">
+                    <td className="py-3.5 px-3.5 text-charcoal-700 whitespace-nowrap">{row.weight}</td>
+                    <td className="py-3.5 px-3.5 text-charcoal-700 whitespace-nowrap">{row.avgDuration}</td>
+                    <td className="py-3.5 px-3.5 text-charcoal-700 whitespace-nowrap">{row.perDay}</td>
+                    <td className="py-3.5 px-3.5 font-semibold text-terracotta whitespace-nowrap">
                       {row.packs}
                     </td>
-                    <td className="py-3.5 px-4 text-charcoal-600">{row.notes}</td>
+                    <td className="py-3.5 px-3.5 text-charcoal-600">{row.notes}</td>
                   </tr>
                 ))}
               </tbody>

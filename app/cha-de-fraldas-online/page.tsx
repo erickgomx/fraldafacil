@@ -173,7 +173,42 @@ export default function ChaDeFraldasOnlinePage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-warm-border bg-cream-50/70 shadow-subtle">
+          {/* Cards empilhados para mobile (sem rolagem horizontal) */}
+          <div className="space-y-3 md:hidden">
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.aspect}
+                className="rounded-2xl border border-warm-border bg-white p-4 shadow-subtle space-y-2.5"
+              >
+                <h3 className="font-serif text-base font-semibold text-charcoal-900">
+                  {row.aspect}
+                </h3>
+
+                <div className="rounded-xl bg-cream-50 border border-warm-border/60 px-3 py-2.5 text-xs text-charcoal-600">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-500 mb-1">
+                    Fraldas físicas
+                  </span>
+                  <span className="inline-flex items-start gap-2">
+                    <X className="w-4 h-4 text-charcoal-400 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{row.traditional}</span>
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-sage-light/80 border border-sage/25 px-3 py-2.5 text-xs text-charcoal-800 font-medium">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-terracotta mb-1">
+                    Fralda Online (Pix)
+                  </span>
+                  <span className="inline-flex items-start gap-2">
+                    <Check className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{row.online}</span>
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tabela comparativa para tablet e desktop */}
+          <div className="hidden md:block rounded-3xl border border-warm-border bg-cream-50/70 shadow-subtle overflow-hidden">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-warm-border bg-cream-100/80">
@@ -184,7 +219,7 @@ export default function ChaDeFraldasOnlinePage() {
               </thead>
               <tbody className="divide-y divide-warm-border/60">
                 {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.aspect} className="bg-white/80">
+                  <tr key={row.aspect} className="bg-white">
                     <td className="py-4 px-5 font-semibold text-charcoal-900 align-top">
                       {row.aspect}
                     </td>
