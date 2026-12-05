@@ -2,7 +2,7 @@
  * 🎨 Sistema de Design e Temas (Tailwind CSS Configuration)
  *
  * Configuração visual do Fralda Online:
- * - Paleta "Algodão Doce & Brinquedo": Cream luminoso, Azul Céu, Rosa Morango, Coral Vivo, Amarelo Sol e Verde Menta
+ * - Paleta Nuvem & Enxoval: tons pastel infantis suaves e harmoniosos (Cream luminoso, Azul Céu, Rosa Suave, Coral Pêssego, Amarelo Sol e Menta)
  * - Tipografia Editorial: tipografia com serifa clássica (Newsreader / Playfair / Georgia) e sans-serif limpa
  * - Suporte a Modo Escuro comutável via classe `.dark` no elemento raiz
  * - Animações orgânicas: float, shimmer, pulse-slow para celebrações e feedback
@@ -26,42 +26,42 @@ const config: Config = {
       },
       colors: {
         cream: {
-          50: "#FFFDF9",
-          100: "#FFF8F0",
-          200: "#FFEEDD",
-          300: "#FFE0C4",
+          50: "#FFFDFB",
+          100: "#FBF6F1",
+          200: "#F3EAE1",
+          300: "#E8DDD1",
         },
         charcoal: {
-          900: "#231F20",
-          800: "#332E30",
-          700: "#4A4345",
-          600: "#5E5659",
-          500: "#7E7578",
-          400: "#A89FA2",
+          900: "#2B2630",
+          800: "#3D3644",
+          700: "#524B5A",
+          600: "#675F70",
+          500: "#827A8B",
+          400: "#A69FAE",
         },
         dusty: {
-          blue: "#2B9EE8",
-          "blue-light": "#E0F4FF",
-          rose: "#EC4899",
-          "rose-light": "#FCE7F3",
+          blue: "#5B9BD5",
+          "blue-light": "#EAF4FC",
+          rose: "#E07A9A",
+          "rose-light": "#FDF0F4",
         },
         butter: {
-          light: "#FEF9C3",
-          DEFAULT: "#FACC15",
+          light: "#FEF8E3",
+          DEFAULT: "#F5D06B",
         },
         sage: {
-          light: "#D1FAE5",
-          DEFAULT: "#10B981",
+          light: "#E8F7F0",
+          DEFAULT: "#5BB38E",
         },
         terracotta: {
-          DEFAULT: "#FF6B5B",
-          dark: "#E85545",
-          light: "#FFF0ED",
+          DEFAULT: "#E87A64",
+          dark: "#D6634D",
+          light: "#FFF1ED",
         },
         warm: {
-          border: "#F0E5D8",
-          muted: "#7E7578",
-          surface: "#FFFBF5",
+          border: "#EAE0D6",
+          muted: "#827A8B",
+          surface: "#FEFAF6",
         },
       },
       keyframes: {
@@ -98,11 +98,11 @@ const config: Config = {
         drift: "drift 14s ease-in-out infinite",
       },
       boxShadow: {
-        subtle: "0 1px 3px 0 rgba(35, 31, 32, 0.04), 0 1px 2px -1px rgba(35, 31, 32, 0.04)",
-        card: "0 4px 12px -2px rgba(35, 31, 32, 0.05), 0 2px 6px -2px rgba(35, 31, 32, 0.03)",
-        elevated: "0 12px 24px -4px rgba(35, 31, 32, 0.08), 0 4px 8px -2px rgba(35, 31, 32, 0.03)",
-        lift: "0 22px 40px -12px rgba(35, 31, 32, 0.18), 0 8px 16px -8px rgba(35, 31, 32, 0.08)",
-        featured: "0 30px 60px -18px rgba(35, 31, 32, 0.45), 0 12px 24px -12px rgba(255, 107, 91, 0.35)",
+        subtle: "0 1px 3px 0 rgba(43, 38, 48, 0.04), 0 1px 2px -1px rgba(43, 38, 48, 0.04)",
+        card: "0 4px 12px -2px rgba(43, 38, 48, 0.05), 0 2px 6px -2px rgba(43, 38, 48, 0.03)",
+        elevated: "0 12px 24px -4px rgba(43, 38, 48, 0.08), 0 4px 8px -2px rgba(43, 38, 48, 0.03)",
+        lift: "0 22px 40px -12px rgba(43, 38, 48, 0.18), 0 8px 16px -8px rgba(43, 38, 48, 0.08)",
+        featured: "0 30px 60px -18px rgba(43, 38, 48, 0.45), 0 12px 24px -12px rgba(232, 122, 100, 0.32)",
       },
     },
   },

@@ -35,7 +35,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               <span className="t-h3">
                 {item.q}
               </span>
-              <span className="w-8 h-8 rounded-full bg-cream-100 dark:bg-[#28242D] text-terracotta dark:text-[#FF8A7A] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-full bg-cream-100 dark:bg-[#28242D] text-terracotta dark:text-[#F49D8B] flex items-center justify-center shrink-0">
                 <ChevronDown
                   aria-hidden="true"
                   className={`w-4 h-4 transition-transform duration-200 ${

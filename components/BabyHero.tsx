@@ -118,13 +118,13 @@ export default function BabyHero({
       confetti({
         particleCount: 70,
         spread: 60,
-        colors: ['#2B9EE8', '#38BDF8', '#FACC15', '#FFFDF9'],
+        colors: ['#5B9BD5', '#8EC0EA', '#F5D06B', '#FFFDFB'],
       });
     } else if (revealedGender === 'GIRL') {
       confetti({
         particleCount: 70,
         spread: 60,
-        colors: ['#EC4899', '#F472B6', '#FACC15', '#FFFDF9'],
+        colors: ['#E07A9A', '#F2A6BE', '#F5D06B', '#FFFDFB'],
       });
     }
   }, [revealedGender]);
@@ -178,8 +178,8 @@ export default function BabyHero({
             variants={rise}
             className={`p-6 sm:p-10 rounded-3xl border shadow-card mb-8 text-center relative overflow-hidden backdrop-blur-md transition-all duration-700 ${
               isBoy
-                ? 'bg-gradient-to-b from-dusty-blue-light/90 via-cream-50/80 to-white dark:from-[#0C2638] dark:via-[#181B22] dark:to-[#141216] border-dusty-blue/30 dark:border-dusty-blue/40 shadow-dusty-blue/10'
-                : 'bg-gradient-to-b from-dusty-rose-light/90 via-cream-50/80 to-white dark:from-[#341225] dark:via-[#1F151D] dark:to-[#141216] border-dusty-rose/30 dark:border-dusty-rose/40 shadow-dusty-rose/10'
+                ? 'bg-gradient-to-b from-dusty-blue-light/90 via-cream-50/80 to-white dark:from-[#162738] dark:via-[#1B1D24] dark:to-[#151318] border-dusty-blue/30 dark:border-dusty-blue/40 shadow-dusty-blue/10'
+                : 'bg-gradient-to-b from-dusty-rose-light/90 via-cream-50/80 to-white dark:from-[#301B26] dark:via-[#1F181F] dark:to-[#151318] border-dusty-rose/30 dark:border-dusty-rose/40 shadow-dusty-rose/10'
             }`}
           >
             <div className="badge gap-2 px-4 py-1.5 mb-3 border border-warm-border dark:border-white/15 bg-white/90 dark:bg-white/10 shadow-subtle text-charcoal-700 dark:text-stone-200">
@@ -211,7 +211,7 @@ export default function BabyHero({
 
             <p className="t-body max-w-md mx-auto">
               {dict.revealedParentsLineStart}{' '}
-              <strong className="font-medium text-charcoal-900 dark:text-[#FFFDF9]">
+              <strong className="font-medium text-charcoal-900 dark:text-[#FFFDFB]">
                 {parentsNames}
               </strong>{' '}
               {dict.revealedParentsLineEnd}

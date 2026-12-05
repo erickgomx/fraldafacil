@@ -71,9 +71,9 @@ export default function BrandLogo({
       {!iconOnly && (
         <div className="flex flex-col text-left whitespace-nowrap">
           <span
-            className={`font-serif font-semibold tracking-[-0.025em] text-charcoal-900 dark:text-[#FFFDF9] leading-none whitespace-nowrap ${sizeMap.title}`}
+            className={`font-serif font-semibold tracking-[-0.025em] text-charcoal-900 dark:text-[#FFFDFB] leading-none whitespace-nowrap ${sizeMap.title}`}
           >
-            Fralda <span className="text-terracotta dark:text-[#FF8A7A]">Online</span>
+            Fralda <span className="text-terracotta dark:text-[#F49D8B]">Online</span>
           </span>
           {showTagline && (
             <span

@@ -22,7 +22,7 @@ export default function MercadoPagoLogo({
   }[size];
 
   return (
-    <span className={`inline-flex items-center shrink-0 border-0 !outline-none dark:bg-[#FFFDF9] dark:px-2 dark:py-0.5 dark:rounded-md ${className}`}>
+    <span className={`inline-flex items-center shrink-0 border-0 !outline-none dark:bg-[#FFFDFB] dark:px-2 dark:py-0.5 dark:rounded-md ${className}`}>
       <Image
         src="/mercado-pago.png"
         alt="Mercado Pago"

@@ -74,8 +74,8 @@ export default function GenderPoll({
 
         const colors =
           selectedGuess === 'BOY'
-            ? ['#2B9EE8', '#38BDF8', '#FACC15', '#FFFDF9']
-            : ['#EC4899', '#F472B6', '#FACC15', '#FFFDF9'];
+            ? ['#5B9BD5', '#8EC0EA', '#F5D06B', '#FFFDFB']
+            : ['#E07A9A', '#F2A6BE', '#F5D06B', '#FFFDFB'];
 
         confetti({
           particleCount: 60,

@@ -85,13 +85,13 @@ export default function DemoClient() {
       confetti({
         particleCount: 80,
         spread: 60,
-        colors: ['#2B9EE8', '#38BDF8', '#FACC15', '#FFFDF9'],
+        colors: ['#5B9BD5', '#8EC0EA', '#F5D06B', '#FFFDFB'],
       });
     } else if (gender === 'GIRL') {
       confetti({
         particleCount: 80,
         spread: 60,
-        colors: ['#EC4899', '#F472B6', '#FACC15', '#FFFDF9'],
+        colors: ['#E07A9A', '#F2A6BE', '#F5D06B', '#FFFDFB'],
       });
     }
   };
@@ -101,7 +101,7 @@ export default function DemoClient() {
     confetti({
       particleCount: 90,
       spread: 70,
-      colors: ['#FF6B5B', '#38BDF8', '#F472B6', '#FACC15', '#10B981'],
+      colors: ['#E87A64', '#5B9BD5', '#E07A9A', '#F5D06B', '#5BB38E'],
     });
   };
 
@@ -200,7 +200,7 @@ export default function DemoClient() {
         eventDate={demoDate}
         storyMessage={dict.storyMessage}
         coverImageUrl="https://images.unsplash.com/photo-1544126592-807ade215a0b?w=800&auto=format&fit=crop&q=80"
-        themeColor="#2B9EE8"
+        themeColor="#5B9BD5"
         revealedGender={revealedGender}
         eventType="REVELACAO"
       />
