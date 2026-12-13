@@ -62,6 +62,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!user.emailVerifiedAt) {
+      return NextResponse.json(
+        {
+          error:
+            'Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada ou solicite um novo link.',
+          code: 'EMAIL_NOT_VERIFIED',
+          email: user.email,
+        },
+        { status: 403 }
+      );
+    }
+
     const token = signJwt({
       userId: user.id,
       email: user.email,

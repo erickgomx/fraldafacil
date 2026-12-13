@@ -73,6 +73,7 @@ export async function POST(req: NextRequest) {
         where: { email: normalizedEmail },
         data: {
           role: 'ADMIN',
+          emailVerifiedAt: existingUser.emailVerifiedAt ?? new Date(),
           ...(hasNewPassword
             ? {
                 password: await hashPassword(password),
@@ -108,6 +109,7 @@ export async function POST(req: NextRequest) {
         email: normalizedEmail,
         password: hashedPassword,
         role: 'ADMIN',
+        emailVerifiedAt: new Date(),
       },
       select: {
         id: true,

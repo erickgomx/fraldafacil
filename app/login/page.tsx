@@ -21,6 +21,9 @@ function LoginForm() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [unverifiedEmail, setUnverifiedEmail] = useState('');
+  const [resending, setResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState('');
   const [resetSuccess, setResetSuccess] = useState(false);
 
   useEffect(() => {
@@ -32,6 +35,8 @@ function LoginForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setUnverifiedEmail('');
+    setResendMessage('');
     setLoading(true);
 
     try {
@@ -44,6 +49,9 @@ function LoginForm() {
       const data = await res.json();
 
       if (!res.ok) {
+        if (res.status === 403 && data.code === 'EMAIL_NOT_VERIFIED') {
+          setUnverifiedEmail(data.email || email.trim().toLowerCase());
+        }
         throw new Error(data.error || dict.errorFallback);
       }
 
@@ -76,8 +84,38 @@ function LoginForm() {
         )}
 
         {error && (
-          <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-sm">
-            {error}
+          <div className="mb-5 p-3 rounded-lg bg-dusty-rose-light border border-dusty-rose/30 text-dusty-rose text-sm space-y-2">
+            <p>{error}</p>
+            {unverifiedEmail && (
+              <button
+                type="button"
+                disabled={resending}
+                onClick={async () => {
+                  setResending(true);
+                  setResendMessage('');
+                  try {
+                    const r = await fetch('/api/auth/resend-verification', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ email: unverifiedEmail }),
+                    });
+                    const d = await r.json();
+                    setResendMessage(d.message || dict.resendSuccess);
+                  } finally {
+                    setResending(false);
+                  }
+                }}
+                className="text-xs font-semibold underline underline-offset-2 text-charcoal-900 hover:opacity-80"
+              >
+                {resending ? dict.resending : dict.resendPrompt}
+              </button>
+            )}
+          </div>
+        )}
+
+        {resendMessage && (
+          <div className="mb-5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+            {resendMessage}
           </div>
         )}
 

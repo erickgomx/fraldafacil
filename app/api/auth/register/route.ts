@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import {
   hashPassword,
-  signJwt,
-  AUTH_COOKIE_NAME,
+  signEmailVerificationToken,
   sanitizeEventPayload,
   isPasswordWithinBcryptLimit,
   MAX_PASSWORD_BYTES,
@@ -14,7 +13,7 @@ import {
   getDefaultGiftItems,
 } from '@/lib/default-gifts';
 import { LOCALE_COOKIE_NAME, normalizeLocale } from '@/lib/i18n/types';
-import { sendWelcomeEventEmail } from '@/lib/email';
+import { sendEmailVerificationEmail } from '@/lib/email';
 import {
   isValidEmail,
   isValidEventType,
@@ -168,12 +167,13 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Criação atômica do usuário, evento e presentes padrão
+    // Criação atômica do usuário (pendente de verificação), evento e presentes padrão
     const newUser = await prisma.user.create({
       data: {
         name: name.trim(),
         email: normalizedEmail,
         password: hashedPassword,
+        emailVerifiedAt: null,
         events: {
           create: {
             slug,
@@ -203,46 +203,45 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    const token = signJwt({
+    const verificationToken = signEmailVerificationToken({
       userId: newUser.id,
       email: newUser.email,
-      role: newUser.role,
-      tokenVersion: newUser.tokenVersion,
     });
 
-    await sendWelcomeEventEmail({
+    const defaultBase = 'https://fralda.online';
+    const envBase = process.env.NEXT_PUBLIC_APP_URL;
+    const baseUrl =
+      envBase && !envBase.includes('localhost') && !envBase.includes('vercel.app')
+        ? envBase
+        : defaultBase;
+    const hostHeader = req.headers.get('host');
+    const proto = req.headers.get('x-forwarded-proto') || 'http';
+    const requestOrigin = hostHeader ? `${proto}://${hostHeader}` : baseUrl;
+    const finalBase = process.env.NODE_ENV === 'production' ? baseUrl : requestOrigin;
+    const verifyLink = `${finalBase.replace(/\/$/, '')}/verificar-email?token=${encodeURIComponent(
+      verificationToken
+    )}`;
+
+    const emailResult = await sendEmailVerificationEmail({
       to: newUser.email,
-      parentsName: newUser.name,
-      slug,
-      babyName: resolvedBabyName,
+      name: newUser.name,
+      verifyLink,
     }).catch((err) => {
-      console.warn('[Welcome Email] Falha não bloqueante no envio de boas-vindas:', err);
+      console.warn('[Verify Email] Falha não bloqueante no envio de confirmação:', err);
+      return { success: false };
     });
 
-    const response = NextResponse.json(
+    return NextResponse.json(
       {
-        message: 'Cadastro realizado com sucesso!',
-        user: {
-          id: newUser.id,
-          name: newUser.name,
-          email: newUser.email,
-          role: newUser.role,
-        },
+        message: 'Cadastro criado! Enviamos um link de confirmação para o seu e-mail.',
+        requiresEmailVerification: true,
+        emailSent: emailResult.success,
+        email: newUser.email,
+        ...(process.env.NODE_ENV !== 'production' ? { devVerifyUrl: verifyLink } : {}),
         event: sanitizeEventPayload(newUser.events[0]),
       },
       { status: 201 }
     );
-
-    // Salva o cookie de sessão
-    response.cookies.set(AUTH_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 7 * 24 * 60 * 60, // 7 dias
-    });
-
-    return response;
   } catch (error: unknown) {
     console.error('Erro no registro:', error);
     return NextResponse.json(

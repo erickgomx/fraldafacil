@@ -172,8 +172,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const event = await prisma.event.findUnique({ where: { id: cleanEventId } });
-    if (!event) {
+    const event = await prisma.event.findUnique({
+      where: { id: cleanEventId },
+      include: { user: { select: { emailVerifiedAt: true } } },
+    });
+    if (!event || !event.user?.emailVerifiedAt) {
       return NextResponse.json({ error: 'Evento não encontrado.' }, { status: 404 });
     }
 

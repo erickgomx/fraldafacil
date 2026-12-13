@@ -36,10 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       revealedGender: true,
       coverImageUrl: true,
       storyMessage: true,
+      user: { select: { emailVerifiedAt: true } },
     },
   });
 
-  if (!event) {
+  if (!event || !event.user?.emailVerifiedAt) {
     return {
       title: { absolute: 'Chá de Bebê - Fralda Online' },
       robots: { index: false, follow: false },
@@ -132,6 +133,7 @@ export default async function PublicEventPage({ params }: Props) {
       raffleWinnerName: true,
       raffleWinnerTicket: true,
       raffleDrawnAt: true,
+      user: { select: { emailVerifiedAt: true } },
       items: {
         where: { active: true },
         orderBy: { price: 'asc' },
@@ -162,7 +164,7 @@ export default async function PublicEventPage({ params }: Props) {
     },
   });
 
-  if (!event) {
+  if (!event || !event.user?.emailVerifiedAt) {
     notFound();
   }
 

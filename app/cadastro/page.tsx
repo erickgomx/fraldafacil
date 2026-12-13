@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Lock, Mail, ArrowRight, User, Link2, Calendar, RotateCcw } from 'lucide-react';
+import { Lock, Mail, ArrowRight, User, Link2, Calendar, RotateCcw, CheckCircle2 } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
 import BrandLoader from '@/components/BrandLoader';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -70,8 +70,14 @@ export default function RegisterPage() {
   const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
   const [eventType, setEventType] = useState<'REVELACAO' | 'FRALDA' | 'AMBOS'>('REVELACAO');
   const [eventDate, setEventDate] = useState('');
+  const verifyDict = authDict[locale].verifyEmail;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [verificationPending, setVerificationPending] = useState(false);
+  const [registeredEmail, setRegisteredEmail] = useState('');
+  const [devVerifyUrl, setDevVerifyUrl] = useState<string | null>(null);
+  const [resending, setResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState('');
 
   useEffect(() => {
     if (!slugManuallyEdited) {
@@ -161,6 +167,13 @@ export default function RegisterPage() {
         throw new Error(data.error || dict.createErrorFallback);
       }
 
+      if (data.requiresEmailVerification) {
+        setRegisteredEmail(data.email || email.trim().toLowerCase());
+        setDevVerifyUrl(data.devVerifyUrl || null);
+        setVerificationPending(true);
+        return;
+      }
+
       router.push('/painel');
       router.refresh();
     } catch (err: unknown) {
@@ -195,6 +208,70 @@ export default function RegisterPage() {
           </div>
 
           <div className="card p-8">
+            {verificationPending ? (
+              <div className="text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <h1 className="t-h1">{verifyDict.pendingTitle}</h1>
+                <p className="t-body">
+                  {verifyDict.pendingBodyBefore}{' '}
+                  <strong className="text-charcoal-900">{registeredEmail}</strong>.
+                </p>
+                <p className="text-xs text-charcoal-500 leading-relaxed">
+                  {verifyDict.pendingHint}
+                </p>
+                <p className="text-xs text-charcoal-400">
+                  {verifyDict.pendingSpamTip}
+                </p>
+
+                {resendMessage && (
+                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>{resendMessage}</span>
+                  </div>
+                )}
+
+                {devVerifyUrl && (
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs break-all">
+                    <Link href={devVerifyUrl} className="underline font-medium">
+                      [DEV] Confirmar e-mail agora
+                    </Link>
+                  </div>
+                )}
+
+                <div className="pt-2 space-y-2.5">
+                  <button
+                    type="button"
+                    disabled={resending}
+                    onClick={async () => {
+                      setResending(true);
+                      setResendMessage('');
+                      try {
+                        const r = await fetch('/api/auth/resend-verification', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ email: registeredEmail }),
+                        });
+                        const d = await r.json();
+                        if (d.devVerifyUrl) setDevVerifyUrl(d.devVerifyUrl);
+                        setResendMessage(d.message || verifyDict.resendSent);
+                      } finally {
+                        setResending(false);
+                      }
+                    }}
+                    className="btn btn-md btn-secondary w-full"
+                  >
+                    {resending ? verifyDict.resendingButton : verifyDict.resendButton}
+                  </button>
+                  <Link href="/login" className="btn btn-md btn-primary w-full">
+                    <span>{verifyDict.goToLogin}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <>
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-warm-border/60">
               <h1 className="t-h1">
                 {dict.cardTitle}
@@ -489,6 +566,8 @@ export default function RegisterPage() {
                 </Link>
               </p>
             </div>
+              </>
+            )}
           </div>
         </div>
       </main>

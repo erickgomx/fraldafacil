@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
       include: { user: true },
     });
 
-    if (!event) {
+    if (!event || !event.user?.emailVerifiedAt) {
       return NextResponse.json({ error: 'Evento não encontrado.' }, { status: 404 });
     }
 

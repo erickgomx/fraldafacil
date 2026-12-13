@@ -53,10 +53,14 @@ export async function POST(req: NextRequest) {
 
     const event = await prisma.event.findUnique({
       where: { id: cleanEventId },
-      select: { id: true, allowFreeMessages: true },
+      select: {
+        id: true,
+        allowFreeMessages: true,
+        user: { select: { emailVerifiedAt: true } },
+      },
     });
 
-    if (!event) {
+    if (!event || !event.user?.emailVerifiedAt) {
       return NextResponse.json({ error: 'Evento não encontrado.' }, { status: 404 });
     }
 

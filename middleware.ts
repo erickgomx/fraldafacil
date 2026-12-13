@@ -482,6 +482,43 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  // 7b. Proteção contra abuso em verificação e reenvio de confirmação de e-mail
+  if (path === '/api/auth/verify-email' && req.method === 'POST') {
+    const allowed = await checkRateLimit(`verify_email_${ip}`, 10, 60);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({
+          error: 'Muitas tentativas de verificação de e-mail. Aguarde 60 segundos.',
+        }),
+        {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': '60',
+          },
+        }
+      );
+    }
+  }
+
+  if (path === '/api/auth/resend-verification' && req.method === 'POST') {
+    const allowed = await checkRateLimit(`resend_verify_${ip}`, 3, 180);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({
+          error: 'Muitos reenvios recentes. Aguarde 3 minutos antes de solicitar outro link.',
+        }),
+        {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': '180',
+          },
+        }
+      );
+    }
+  }
+
   // 8. Proteção contra injeção massiva de votos no bolão (máximo 10 por minuto por IP)
   if (path === '/api/poll' && req.method === 'POST') {
     const allowed = await checkRateLimit(`poll_${ip}`, 10, 60);

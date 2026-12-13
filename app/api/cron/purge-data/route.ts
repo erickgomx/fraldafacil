@@ -140,10 +140,26 @@ async function handlePurge(req: NextRequest) {
         ? (await prisma.order.count({ where: whereEligible })) > 0
         : false;
 
+    // Remove contas não verificadas criadas há mais de 7 dias sem pedidos (anti-spam / libera slugs)
+    const unverifiedCutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const deletedUnverified = await prisma.user.deleteMany({
+      where: {
+        emailVerifiedAt: null,
+        role: 'USER',
+        createdAt: { lte: unverifiedCutoff },
+        events: {
+          none: {
+            orders: { some: {} },
+          },
+        },
+      },
+    });
+
     return NextResponse.json({
       success: true,
-      message: `Rotina LGPD executada com sucesso. ${processedCount} registros anonimizados.`,
+      message: `Rotina LGPD executada com sucesso. ${processedCount} registros anonimizados e ${deletedUnverified.count} contas não verificadas removidas.`,
       processedCount,
+      deletedUnverifiedUsers: deletedUnverified.count,
       hasMore,
       cutoffDate: cutoffDate.toISOString(),
       daysRetention: days,

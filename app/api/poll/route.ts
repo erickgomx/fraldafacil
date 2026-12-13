@@ -59,13 +59,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Valida se o evento existe e permite palpites antes de registrar voto
+    // Valida se o evento existe, está com e-mail verificado e permite palpites antes de registrar voto
     const event = await prisma.event.findUnique({
       where: { id: cleanEventId },
-      select: { id: true, eventType: true, revealedGender: true },
+      select: {
+        id: true,
+        eventType: true,
+        revealedGender: true,
+        user: { select: { emailVerifiedAt: true } },
+      },
     });
 
-    if (!event) {
+    if (!event || !event.user?.emailVerifiedAt) {
       return NextResponse.json({ error: 'Evento não encontrado.' }, { status: 404 });
     }
 

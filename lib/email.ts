@@ -23,6 +23,12 @@ interface SendResetEmailInput {
   resetLink: string;
 }
 
+export interface SendEmailVerificationInput {
+  to: string;
+  name: string;
+  verifyLink: string;
+}
+
 export interface SendWelcomeEventEmailInput {
   to: string;
   parentsName: string;
@@ -333,6 +339,60 @@ async function dispatchResendEmail({
   console.log('---------------------------------------------------------');
 
   return { success: true };
+}
+
+export async function sendEmailVerificationEmail({
+  to,
+  name,
+  verifyLink,
+}: SendEmailVerificationInput): Promise<{ success: boolean; error?: string }> {
+  const safeFirstName = escapeHtml(name.split(' ')[0] || 'Futuro(a) Papai/Mamãe');
+  const safeVerifyLink = escapeHtml(verifyLink);
+
+  const html = renderEmailLayout({
+    title: 'Confirme seu e-mail',
+    bodyHtml: `
+      <h2 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 500; color: #2B2630;">
+        Confirme seu e-mail para ativar seu Chá
+      </h2>
+      <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: #524B5A;">
+        Olá, <strong>${safeFirstName}</strong>!
+      </p>
+      <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #675F70;">
+        Falta só um clique para ativar sua conta e publicar a página do seu chá no <strong>Fralda Online</strong>. Confirme seu endereço de e-mail no botão abaixo:
+      </p>
+
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 28px 0;">
+        <tr>
+          <td align="center">
+            <a href="${safeVerifyLink}" target="_blank" style="display: inline-block; padding: 14px 32px; background-color: #E87A64; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+              Confirmar Meu E-mail &rarr;
+            </a>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 24px 0 0 0; font-size: 12px; line-height: 1.5; color: #827A8B;">
+        Se o botão não funcionar, copie e cole o link abaixo no seu navegador:
+      </p>
+      <p style="margin: 6px 0 20px 0; font-size: 11px; word-break: break-all; color: #A69FAE; background: #FFFDFB; padding: 10px; border-radius: 8px; border: 1px solid #F3EAE1;">
+        <a href="${safeVerifyLink}" style="color: #524B5A; text-decoration: underline;">${safeVerifyLink}</a>
+      </p>
+
+      <div style="background-color: #FFFDFB; border-left: 3px solid #F5D06B; padding: 12px 14px; border-radius: 4px; margin-top: 24px;">
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #675F70;">
+          🔒 <strong>Segurança:</strong> Este link é válido por <strong>24 horas</strong>. Se você não criou uma conta no Fralda Online, pode ignorar este e-mail com segurança.
+        </p>
+      </div>
+    `,
+  });
+
+  return dispatchResendEmail({
+    to,
+    subject: 'Confirme seu e-mail — Fralda Online',
+    html,
+    devSummary: `Link de verificação (dev apenas): ${verifyLink}`,
+  });
 }
 
 export async function sendPasswordResetEmail({

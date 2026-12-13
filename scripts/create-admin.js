@@ -83,7 +83,10 @@ Exemplos:
       } else {
         await prisma.user.update({
           where: { email },
-          data: { role: 'ADMIN' },
+          data: {
+            role: 'ADMIN',
+            emailVerifiedAt: existingUser.emailVerifiedAt ?? new Date(),
+          },
         });
         console.log(`✅ Sucesso! O usuário "${existingUser.name}" (${existingUser.email}) foi promovido a SUPER ADMINISTRADOR!`);
       }
@@ -101,6 +104,7 @@ Exemplos:
           email,
           password: hashedPassword,
           role: 'ADMIN',
+          emailVerifiedAt: new Date(),
         },
       });
 

@@ -313,6 +313,55 @@ export function verifyPasswordResetToken(
   }
 }
 
+// Dados que compõem o payload do token de verificação de e-mail
+export interface EmailVerificationPayload {
+  userId: string;
+  email: string;
+  purpose?: 'email_verification';
+}
+
+/**
+ * Gera um token de confirmação de e-mail com validade de 24 horas e claim purpose='email_verification'.
+ */
+export function signEmailVerificationToken(payload: {
+  userId: string;
+  email: string;
+}): string {
+  return jwt.sign(
+    {
+      userId: payload.userId,
+      email: payload.email.trim().toLowerCase(),
+      purpose: 'email_verification' as const,
+    },
+    JWT_SECRET,
+    { expiresIn: '24h' }
+  );
+}
+
+/**
+ * Valida o token de confirmação de e-mail exigindo assinatura válida e purpose='email_verification'.
+ */
+export function verifyEmailVerificationToken(
+  token: string
+): { userId: string; email: string } | null {
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET) as EmailVerificationPayload;
+    if (
+      !decoded ||
+      decoded.purpose !== 'email_verification' ||
+      typeof decoded.userId !== 'string' ||
+      decoded.userId.length === 0 ||
+      typeof decoded.email !== 'string' ||
+      decoded.email.length === 0
+    ) {
+      return null;
+    }
+    return { userId: decoded.userId, email: decoded.email.trim().toLowerCase() };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Remove credenciais sensíveis (tokens OAuth, chaves privadas) antes de enviar dados do evento ao frontend.
  */
