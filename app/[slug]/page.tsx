@@ -115,6 +115,11 @@ export default async function PublicEventPage({ params }: Props) {
       girlName: true,
       parentsNames: true,
       eventDate: true,
+      eventTime: true,
+      eventLocation: true,
+      eventLocationUrl: true,
+      diaperGoal: true,
+      allowFreeMessages: true,
       coverImageUrl: true,
       storyMessage: true,
       themeColor: true,
@@ -161,11 +166,25 @@ export default async function PublicEventPage({ params }: Props) {
     notFound();
   }
 
-  // Contagem de votos do bolão
-  const [boyVotes, girlVotes] = await Promise.all([
+  // Contagem de votos do bolão, total de presentes aprovados e presente mais escolhido
+  const [boyVotes, girlVotes, totalApprovedOrders, popularGroups] = await Promise.all([
     prisma.pollVote.count({ where: { eventId: event.id, guess: 'BOY' } }),
     prisma.pollVote.count({ where: { eventId: event.id, guess: 'GIRL' } }),
+    prisma.order.count({ where: { eventId: event.id, status: 'APPROVED' } }),
+    prisma.order.groupBy({
+      by: ['giftItemId'],
+      where: {
+        eventId: event.id,
+        status: 'APPROVED',
+        giftItemId: { not: null },
+      },
+      _count: { giftItemId: true },
+      orderBy: { _count: { giftItemId: 'desc' } },
+      take: 1,
+    }),
   ]);
+
+  const mostPopularGiftId = popularGroups[0]?.giftItemId ?? null;
 
   return (
     <PublicEventClient
@@ -178,6 +197,11 @@ export default async function PublicEventPage({ params }: Props) {
         girlName: event.girlName,
         parentsNames: event.parentsNames,
         eventDate: event.eventDate.toISOString(),
+        eventTime: event.eventTime,
+        eventLocation: event.eventLocation,
+        eventLocationUrl: event.eventLocationUrl,
+        diaperGoal: event.diaperGoal,
+        allowFreeMessages: event.allowFreeMessages,
         coverImageUrl: event.coverImageUrl,
         storyMessage: event.storyMessage,
         themeColor: event.themeColor,
@@ -201,6 +225,8 @@ export default async function PublicEventPage({ params }: Props) {
       }))}
       initialBoyVotes={boyVotes}
       initialGirlVotes={girlVotes}
+      totalApprovedOrders={totalApprovedOrders}
+      mostPopularGiftId={mostPopularGiftId}
     />
   );
 }

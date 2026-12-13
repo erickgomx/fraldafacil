@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
     const {
       eventId,
       giftItemId,
+      items,
       amount,
       payerName,
       payerEmail,
@@ -214,11 +215,68 @@ export async function POST(req: NextRequest) {
 
     const allowPollGuess = event.eventType !== 'FRALDA' && !event.revealedGender;
 
-    // O valor é sempre validado pelo servidor quando há um presente do catálogo
+    // O valor é sempre validado pelo servidor quando há carrinho multi-itens ou presente do catálogo
+    const hasCartItems = Array.isArray(items) && items.length > 0;
     let baseAmount = 0;
     let giftTitle = 'Presente em Dinheiro';
     let validGiftId: string | null = null;
-    if (cleanGiftItemId) {
+    let serializedItemsJson: string | null = null;
+
+    if (hasCartItems) {
+      const rawItems = items as Array<Record<string, unknown>>;
+      if (rawItems.length > 30) {
+        return NextResponse.json({ error: 'Limite máximo de 30 itens por pedido.' }, { status: 400 });
+      }
+
+      const catalogIds = rawItems
+        .map((it) => (typeof it?.giftItemId === 'string' ? it.giftItemId.trim() : ''))
+        .filter((id) => id.length > 0);
+
+      const dbGifts = catalogIds.length > 0
+        ? await prisma.giftItem.findMany({
+            where: { id: { in: catalogIds }, eventId: cleanEventId, active: true },
+          })
+        : [];
+      const giftMap = new Map(dbGifts.map((g) => [g.id, g]));
+
+      const validatedItems: Array<{ giftItemId?: string; title: string; price: number; quantity: number }> = [];
+      let sum = 0;
+
+      for (const it of rawItems) {
+        if (!it || typeof it !== 'object') {
+          return NextResponse.json({ error: 'Item do carrinho inválido.' }, { status: 400 });
+        }
+        const qty = Math.trunc(Number(it.quantity ?? 1));
+        if (!Number.isFinite(qty) || qty < 1 || qty > 50) {
+          return NextResponse.json({ error: 'Quantidade de item inválida.' }, { status: 400 });
+        }
+        const itemId = typeof it.giftItemId === 'string' && it.giftItemId.trim() ? it.giftItemId.trim() : undefined;
+        if (itemId) {
+          const dbGift = giftMap.get(itemId);
+          if (!dbGift) {
+            return NextResponse.json({ error: 'Um ou mais presentes do carrinho estão indisponíveis.' }, { status: 400 });
+          }
+          validatedItems.push({ giftItemId: dbGift.id, title: dbGift.title, price: dbGift.price, quantity: qty });
+          sum += dbGift.price * qty;
+        } else {
+          const itemTitle = typeof it.title === 'string' ? it.title.trim().slice(0, 120) : '';
+          const itemPrice = Math.round(Number(it.price) * 100) / 100;
+          if (!itemTitle || !Number.isFinite(itemPrice) || itemPrice < 1 || itemPrice > MAX_ORDER_AMOUNT) {
+            return NextResponse.json({ error: 'Item personalizado do carrinho inválido.' }, { status: 400 });
+          }
+          validatedItems.push({ title: itemTitle, price: itemPrice, quantity: qty });
+          sum += itemPrice * qty;
+        }
+      }
+
+      baseAmount = Math.round(sum * 100) / 100;
+      serializedItemsJson = JSON.stringify(validatedItems);
+      validGiftId = validatedItems[0]?.giftItemId ?? null;
+      giftTitle = validatedItems
+        .map((i) => (i.quantity > 1 ? `${i.quantity}x ${i.title}` : i.title))
+        .join(', ')
+        .slice(0, 200);
+    } else if (cleanGiftItemId) {
       const gift = await prisma.giftItem.findUnique({ where: { id: cleanGiftItemId } });
       if (!gift || gift.eventId !== cleanEventId || !gift.active) {
         return NextResponse.json({ error: 'Presente indisponível.' }, { status: 400 });
@@ -288,6 +346,7 @@ export async function POST(req: NextRequest) {
       data: {
         eventId: cleanEventId,
         giftItemId: validGiftId,
+        itemsJson: serializedItemsJson,
         amount: finalChargeAmount,
         netAmount: feeCalc.parentsNetAmount,
         feeAmount: feeCalc.totalFee,

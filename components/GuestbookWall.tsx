@@ -1,7 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
+import { Heart, MessageSquarePlus, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 
@@ -21,11 +22,93 @@ export interface GuestMessageData {
 interface GuestbookWallProps {
   messages: GuestMessageData[];
   onOpenGiftModal: () => void;
+  eventId?: string;
+  allowFreeMessages?: boolean;
+  onMessageAdded?: () => void;
 }
 
-export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWallProps) {
+export default function GuestbookWall({
+  messages,
+  onOpenGiftModal,
+  eventId,
+  allowFreeMessages = false,
+  onMessageAdded,
+}: GuestbookWallProps) {
   const { locale, formatDate } = useI18n();
   const dict = eventDict[locale].guestbook;
+
+  const [addedMessages, setAddedMessages] = useState<GuestMessageData[]>([]);
+  const [showForm, setShowForm] = useState(false);
+  const [guestName, setGuestName] = useState('');
+  const [guestMessage, setGuestMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [sentSuccess, setSentSuccess] = useState(false);
+
+  const allMessages = [...addedMessages, ...messages];
+
+  const handleSendFreeMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!eventId) return;
+    setError('');
+
+    const trimmedName = guestName.trim();
+    const trimmedMsg = guestMessage.trim();
+    if (trimmedName.length < 2) {
+      setError('Por favor, informe seu nome.');
+      return;
+    }
+    if (trimmedMsg.length < 2) {
+      setError('Escreva um recado de carinho para os papais.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/events/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          eventId,
+          name: trimmedName,
+          message: trimmedMsg,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Não foi possível enviar seu recado.');
+      }
+
+      const created: GuestMessageData = data.guestMessage
+        ? {
+            id: data.guestMessage.id,
+            name: data.guestMessage.name,
+            message: data.guestMessage.message,
+            createdAt: data.guestMessage.createdAt || new Date().toISOString(),
+            order: null,
+          }
+        : {
+            id: `local-${Date.now()}`,
+            name: trimmedName,
+            message: trimmedMsg,
+            createdAt: new Date().toISOString(),
+            order: null,
+          };
+
+      setAddedMessages((prev) => [created, ...prev]);
+      setGuestName('');
+      setGuestMessage('');
+      setSentSuccess(true);
+      setShowForm(false);
+      onMessageAdded?.();
+      setTimeout(() => setSentSuccess(false), 4000);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Erro ao enviar recado.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <section className="my-16 max-w-4xl mx-auto px-6">
@@ -47,7 +130,99 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
         </p>
       </motion.div>
 
-      {messages.length === 0 ? (
+      {allowFreeMessages && eventId && (
+        <div className="mb-8 max-w-xl mx-auto">
+          {sentSuccess && (
+            <div className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2 justify-center">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>Seu recado de carinho foi publicado no mural!</span>
+            </div>
+          )}
+
+          {!showForm ? (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => setShowForm(true)}
+                className="btn btn-md btn-secondary inline-flex items-center gap-2"
+              >
+                <MessageSquarePlus className="w-4 h-4 text-terracotta" />
+                <span>Deixar um recado de carinho</span>
+              </button>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSendFreeMessage}
+              className="card p-5 sm:p-6 space-y-4 text-left"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="t-h3">Deixar um recado de carinho</h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowForm(false);
+                    setError('');
+                  }}
+                  className="text-xs text-charcoal-500 hover:text-charcoal-900"
+                >
+                  Cancelar
+                </button>
+              </div>
+
+              {error && (
+                <div className="p-3 rounded-xl bg-dusty-rose-light text-dusty-rose text-sm border border-dusty-rose/30 flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div>
+                <label className="field-label">Seu nome *</label>
+                <input
+                  type="text"
+                  required
+                  value={guestName}
+                  onChange={(e) => setGuestName(e.target.value)}
+                  placeholder="Ex: Tia Ana"
+                  className="field-input"
+                />
+              </div>
+
+              <div>
+                <label className="field-label">Seu recado *</label>
+                <textarea
+                  rows={3}
+                  required
+                  value={guestMessage}
+                  onChange={(e) => setGuestMessage(e.target.value)}
+                  placeholder="Escreva uma mensagem especial para os papais e o bebê..."
+                  className="field-input h-auto py-2.5 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn btn-md btn-primary w-full"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Publicando...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Publicar recado</span>
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+
+      {allMessages.length === 0 ? (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +245,7 @@ export default function GuestbookWall({ messages, onOpenGiftModal }: GuestbookWa
         </motion.div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {messages.map((item, i) => (
+          {allMessages.map((item, i) => (
             <motion.div
               key={item.id}
               layout

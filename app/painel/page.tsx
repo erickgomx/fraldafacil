@@ -35,6 +35,12 @@ export default async function PainelPage() {
           boyName: true,
           girlName: true,
           parentsNames: true,
+          eventDate: true,
+          eventTime: true,
+          eventLocation: true,
+          eventLocationUrl: true,
+          coverImageUrl: true,
+          diaperGoal: true,
           revealedGender: true,
           pixKey: true,
           mpConnected: true,
@@ -68,6 +74,8 @@ export default async function PainelPage() {
       raffleTicketNumber: true,
       createdAt: true,
       payerMessage: true,
+      thankedAt: true,
+      itemsJson: true,
       giftItem: {
         select: { title: true },
       },
@@ -81,8 +89,8 @@ export default async function PainelPage() {
   const platformFee = approvedOrders.reduce((sum, order) => sum + (order.platformFee ?? (order.amount * 0.0499)), 0);
   const netAmount = totalNet;
 
-  // Bolão, participantes e total de recados
-  const [boyVotes, girlVotes, totalMessages, pollVotes] = await Promise.all([
+  // Bolão, participantes, recados e confirmações de presença (RSVP)
+  const [boyVotes, girlVotes, totalMessages, pollVotes, rsvps] = await Promise.all([
     prisma.pollVote.count({ where: { eventId: event.id, guess: 'BOY' } }),
     prisma.pollVote.count({ where: { eventId: event.id, guess: 'GIRL' } }),
     prisma.guestMessage.count({ where: { eventId: event.id } }),
@@ -94,6 +102,21 @@ export default async function PainelPage() {
         id: true,
         voterName: true,
         guess: true,
+        createdAt: true,
+      },
+    }),
+    prisma.rsvp.findMany({
+      where: { eventId: event.id },
+      orderBy: { createdAt: 'desc' },
+      take: 300,
+      select: {
+        id: true,
+        guestName: true,
+        guestEmail: true,
+        guestPhone: true,
+        status: true,
+        companions: true,
+        message: true,
         createdAt: true,
       },
     }),
@@ -114,6 +137,12 @@ export default async function PainelPage() {
         boyName: event.boyName,
         girlName: event.girlName,
         parentsNames: event.parentsNames,
+        eventDate: event.eventDate.toISOString(),
+        eventTime: event.eventTime,
+        eventLocation: event.eventLocation,
+        eventLocationUrl: event.eventLocationUrl,
+        coverImageUrl: event.coverImageUrl,
+        diaperGoal: event.diaperGoal,
         revealedGender: event.revealedGender,
         pixKey: event.pixKey,
         mpConnected: event.mpConnected,
@@ -149,12 +178,24 @@ export default async function PainelPage() {
         raffleTicketNumber: o.raffleTicketNumber,
         createdAt: o.createdAt.toISOString(),
         payerMessage: o.payerMessage,
+        thankedAt: o.thankedAt ? o.thankedAt.toISOString() : null,
+        itemsJson: o.itemsJson,
       }))}
       pollVotes={pollVotes.map((v) => ({
         id: v.id,
         voterName: v.voterName,
         guess: v.guess,
         createdAt: v.createdAt.toISOString(),
+      }))}
+      rsvps={rsvps.map((r) => ({
+        id: r.id,
+        guestName: r.guestName,
+        guestEmail: r.guestEmail,
+        guestPhone: r.guestPhone,
+        status: r.status,
+        companions: r.companions,
+        message: r.message,
+        createdAt: r.createdAt.toISOString(),
       }))}
     />
   );

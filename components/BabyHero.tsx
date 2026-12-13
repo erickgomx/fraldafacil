@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
-import { Calendar, Clock } from 'lucide-react';
+import { Calendar, Clock, MapPin, ExternalLink, Gift } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 import { localizeDefaultStoryMessage } from '@/lib/default-gifts';
@@ -46,6 +46,11 @@ interface BabyHeroProps {
   boyName?: string | null;
   girlName?: string | null;
   eventDate: string | Date;
+  eventTime?: string | null;
+  eventLocation?: string | null;
+  eventLocationUrl?: string | null;
+  totalApprovedOrders?: number;
+  diaperGoal?: number | null;
   storyMessage?: string | null;
   coverImageUrl?: string | null;
   themeColor?: string;
@@ -59,6 +64,11 @@ export default function BabyHero({
   boyName,
   girlName,
   eventDate,
+  eventTime,
+  eventLocation,
+  eventLocationUrl,
+  totalApprovedOrders = 0,
+  diaperGoal,
   storyMessage,
   coverImageUrl,
   revealedGender,
@@ -286,6 +296,73 @@ export default function BabyHero({
             <div className="card inline-flex items-center gap-2 t-caption font-medium py-2 px-4 rounded-full">
               <Calendar className="w-3.5 h-3.5 text-charcoal-500" />
               <span>{t(dict.celebrationDate, { date: formatEventDate(eventDate) })}</span>
+            </div>
+          )}
+
+          {(eventTime || eventLocation) && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              {eventTime && (
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-warm-border text-xs font-medium text-charcoal-700 shadow-subtle">
+                  <Clock className="w-3.5 h-3.5 text-terracotta" />
+                  <span>{eventTime}</span>
+                </span>
+              )}
+              {eventLocation && (
+                eventLocationUrl ? (
+                  <a
+                    href={eventLocationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-warm-border text-xs font-medium text-charcoal-700 hover:text-charcoal-900 hover:border-charcoal-400 transition shadow-subtle"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-terracotta shrink-0" />
+                    <span>{eventLocation}</span>
+                    <ExternalLink className="w-3 h-3 text-charcoal-400 shrink-0" />
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-warm-border text-xs font-medium text-charcoal-700 shadow-subtle">
+                    <MapPin className="w-3.5 h-3.5 text-terracotta shrink-0" />
+                    <span>{eventLocation}</span>
+                  </span>
+                )
+              )}
+            </div>
+          )}
+
+          {((diaperGoal && diaperGoal > 0) || totalApprovedOrders > 0) && (
+            <div className="mt-5 max-w-sm mx-auto">
+              {diaperGoal && diaperGoal > 0 ? (
+                <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-warm-border/80 px-4 py-3 shadow-subtle">
+                  <div className="flex items-center justify-between text-xs mb-1.5">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-charcoal-700">
+                      <Gift className="w-3.5 h-3.5 text-terracotta" />
+                      <span>
+                        {totalApprovedOrders} de {diaperGoal} pacotes garantidos
+                      </span>
+                    </span>
+                    <span className="font-semibold text-charcoal-900 tabular-nums">
+                      {Math.min(100, Math.round((totalApprovedOrders / diaperGoal) * 100))}%
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-cream-200/80 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-terracotta to-dusty-rose transition-all duration-700"
+                      style={{
+                        width: `${Math.min(100, Math.round((totalApprovedOrders / diaperGoal) * 100))}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-warm-border/80 text-xs font-medium text-charcoal-700 shadow-subtle">
+                  <Gift className="w-3.5 h-3.5 text-terracotta" />
+                  <span>
+                    {totalApprovedOrders === 1
+                      ? '1 presente já recebido'
+                      : `${totalApprovedOrders} presentes já recebidos`}
+                  </span>
+                </div>
+              )}
             </div>
           )}
         </motion.div>

@@ -13,8 +13,14 @@ import {
   ChevronUp,
   Users,
   Ticket,
+  Download,
+  Image as ImageIcon,
+  CalendarCheck2,
+  CheckCircle2,
+  Circle,
 } from 'lucide-react';
 import Link from 'next/link';
+import InviteCardGenerator from '@/components/InviteCardGenerator';
 import { shareEvent, buildSharePayload, buildThankYouWhatsAppUrl } from '@/lib/share';
 import { localizeGiftTitle } from '@/lib/default-gifts';
 import { useI18n } from '@/components/LanguageProvider';
@@ -33,6 +39,19 @@ interface DashboardOrderItem {
   raffleTicketNumber?: number | null;
   createdAt: string;
   payerMessage: string | null;
+  thankedAt?: string | null;
+  itemsJson?: string | null;
+}
+
+interface DashboardRsvpItem {
+  id: string;
+  guestName: string;
+  guestEmail: string | null;
+  guestPhone: string | null;
+  status: string;
+  companions: number;
+  message: string | null;
+  createdAt: string;
 }
 
 interface DashboardPollVote {
@@ -51,6 +70,12 @@ interface DashboardClientProps {
     boyName?: string | null;
     girlName?: string | null;
     parentsNames: string;
+    eventDate?: string | null;
+    eventTime?: string | null;
+    eventLocation?: string | null;
+    eventLocationUrl?: string | null;
+    coverImageUrl?: string | null;
+    diaperGoal?: number | null;
     revealedGender: string | null;
     pixKey: string | null;
     mpConnected?: boolean;
@@ -76,6 +101,59 @@ interface DashboardClientProps {
   };
   orders?: DashboardOrderItem[];
   pollVotes?: DashboardPollVote[];
+  rsvps?: DashboardRsvpItem[];
+}
+
+function escapeCsvCell(value: string | number | null | undefined): string {
+  const str = value === null || value === undefined ? '' : String(value);
+  if (/[",\r\n;]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+function downloadCsvFile(
+  filename: string,
+  headers: string[],
+  rows: (string | number | null | undefined)[][]
+) {
+  const csvLines = [
+    headers.map(escapeCsvCell).join(';'),
+    ...rows.map((row) => row.map(escapeCsvCell).join(';')),
+  ];
+  const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], {
+    type: 'text/csv;charset=utf-8;',
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+function formatOrderItemsSummary(
+  itemsJson: string | null | undefined,
+  fallbackTitle: string
+): string {
+  if (!itemsJson) return fallbackTitle;
+  try {
+    const parsed = JSON.parse(itemsJson) as Array<{
+      title?: string;
+      quantity?: number;
+    }>;
+    if (!Array.isArray(parsed) || parsed.length === 0) return fallbackTitle;
+    return parsed
+      .map((item) => {
+        const qty = item.quantity && item.quantity > 1 ? `${item.quantity}x ` : '';
+        return `${qty}${item.title || 'Presente'}`;
+      })
+      .join(', ');
+  } catch {
+    return fallbackTitle;
+  }
 }
 
 export default function DashboardClient({
@@ -83,6 +161,7 @@ export default function DashboardClient({
   metrics,
   orders = [],
   pollVotes = [],
+  rsvps = [],
 }: DashboardClientProps) {
   const { locale, t, formatCurrency, formatDate } = useI18n();
   const dict = painelDict[locale].dashboard;
@@ -99,6 +178,97 @@ export default function DashboardClient({
   const [showAllOrders, setShowAllOrders] = useState(false);
   const [showPollVoters, setShowPollVoters] = useState(false);
   const [pollFilter, setPollFilter] = useState<'ALL' | 'BOY' | 'GIRL' | 'WINNERS'>('ALL');
+  const [showInviteModal, setShowInviteModal] = useState(false);
+  const [thankedMap, setThankedMap] = useState<Record<string, string | null>>(() =>
+    Object.fromEntries(orders.map((o) => [o.id, o.thankedAt ?? null]))
+  );
+  const [togglingThankId, setTogglingThankId] = useState<string | null>(null);
+
+  const handleToggleThanked = async (orderId: string) => {
+    setTogglingThankId(orderId);
+    try {
+      const res = await fetch(`/api/orders/${orderId}/thank`, {
+        method: 'PATCH',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setThankedMap((prev) => ({
+          ...prev,
+          [orderId]: data.order?.thankedAt ?? null,
+        }));
+      }
+    } catch (err) {
+      console.error('Erro ao atualizar agradecimento:', err);
+    } finally {
+      setTogglingThankId(null);
+    }
+  };
+
+  const rsvpStats = useMemo(() => {
+    const confirmed = rsvps.filter((r) => r.status === 'CONFIRMED');
+    const declined = rsvps.filter((r) => r.status === 'DECLINED');
+    const totalCompanions = confirmed.reduce((sum, r) => sum + (r.companions || 0), 0);
+    return {
+      confirmedCount: confirmed.length,
+      declinedCount: declined.length,
+      totalCompanions,
+      totalPeople: confirmed.length + totalCompanions,
+    };
+  }, [rsvps]);
+
+  const handleExportOrdersCsv = () => {
+    const headers = [
+      'Data',
+      'Convidado',
+      'Telefone',
+      'Presente',
+      'Valor Bruto (R$)',
+      'Valor Líquido (R$)',
+      'Pagamento',
+      'Palpite',
+      'Número da Sorte',
+      'Já agradeci',
+      'Recado',
+    ];
+    const rows = orders.map((o) => [
+      new Date(o.createdAt).toLocaleString('pt-BR'),
+      o.payerName,
+      o.payerPhone || '',
+      formatOrderItemsSummary(o.itemsJson, localizeGiftTitle(o.giftTitle, locale)),
+      o.amount.toFixed(2).replace('.', ','),
+      o.netAmount.toFixed(2).replace('.', ','),
+      o.paymentMethod === 'CREDIT_CARD' ? 'Cartão' : 'Pix',
+      o.pollGuess === 'BOY' ? 'Menino' : o.pollGuess === 'GIRL' ? 'Menina' : '',
+      o.raffleTicketNumber ? `#${String(o.raffleTicketNumber).padStart(3, '0')}` : '',
+      thankedMap[o.id] ? 'Sim' : 'Não',
+      o.payerMessage || '',
+    ]);
+    downloadCsvFile(`presentes-${event.slug}.csv`, headers, rows);
+  };
+
+  const handleExportRsvpsCsv = () => {
+    const headers = [
+      'Data',
+      'Convidado',
+      'Status',
+      'Acompanhantes',
+      'Total Pessoas',
+      'Telefone',
+      'E-mail',
+      'Mensagem',
+    ];
+    const rows = rsvps.map((r) => [
+      new Date(r.createdAt).toLocaleString('pt-BR'),
+      r.guestName,
+      r.status === 'CONFIRMED' ? 'Confirmado' : 'Não poderá ir',
+      r.status === 'CONFIRMED' ? r.companions : 0,
+      r.status === 'CONFIRMED' ? 1 + (r.companions || 0) : 0,
+      r.guestPhone || '',
+      r.guestEmail || '',
+      r.message || '',
+    ]);
+    downloadCsvFile(`presencas-${event.slug}.csv`, headers, rows);
+  };
 
   const [raffleWinner, setRaffleWinner] = useState<{
     name: string;
@@ -343,6 +513,15 @@ export default function DashboardClient({
               <MessageCircle className="w-4 h-4" />
               <span>{dict.shareWhatsApp}</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setShowInviteModal(true)}
+              className="btn btn-md btn-secondary"
+            >
+              <ImageIcon className="w-4 h-4 text-terracotta" />
+              <span>Gerar Convite (Imagem)</span>
+            </button>
 
             <button
               type="button"
@@ -939,6 +1118,115 @@ export default function DashboardClient({
         )}
       </section>
 
+      {/* Confirmações de Presença (RSVP) */}
+      <section className="card p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <CalendarCheck2 className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
+            <h2 className="t-h3">Confirmações de Presença (RSVP)</h2>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-600 tabular-nums">
+              {rsvps.length}
+            </span>
+          </div>
+
+          {rsvps.length > 0 && (
+            <button
+              type="button"
+              onClick={handleExportRsvpsCsv}
+              className="btn btn-sm btn-secondary self-start sm:self-auto"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Exportar CSV</span>
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+            <span className="text-xs text-emerald-800 block">Confirmados</span>
+            <strong className="text-lg font-semibold text-emerald-900 tabular-nums">
+              {rsvpStats.confirmedCount}
+            </strong>
+          </div>
+          <div className="p-3 rounded-xl bg-cream-50 border border-warm-border">
+            <span className="text-xs text-charcoal-500 block">Acompanhantes</span>
+            <strong className="text-lg font-semibold text-charcoal-900 tabular-nums">
+              +{rsvpStats.totalCompanions}
+            </strong>
+          </div>
+          <div className="p-3 rounded-xl bg-cream-50 border border-warm-border">
+            <span className="text-xs text-charcoal-500 block">Total de pessoas</span>
+            <strong className="text-lg font-semibold text-charcoal-900 tabular-nums">
+              {rsvpStats.totalPeople}
+            </strong>
+          </div>
+          <div className="p-3 rounded-xl bg-cream-50 border border-warm-border">
+            <span className="text-xs text-charcoal-500 block">Não poderão ir</span>
+            <strong className="text-lg font-semibold text-charcoal-700 tabular-nums">
+              {rsvpStats.declinedCount}
+            </strong>
+          </div>
+        </div>
+
+        {rsvps.length === 0 ? (
+          <div className="py-6 px-4 text-center bg-cream-50/40 rounded-xl border border-dashed border-warm-border">
+            <p className="t-body max-w-md mx-auto">
+              Nenhuma confirmação de presença ainda. Quando os convidados responderem na sua página, a lista aparece aqui.
+            </p>
+          </div>
+        ) : (
+          <div className="max-h-72 overflow-y-auto divide-y divide-warm-border/60 rounded-xl border border-warm-border/80 px-3.5">
+            {rsvps.map((rsvp) => {
+              const isConfirmed = rsvp.status === 'CONFIRMED';
+              return (
+                <div
+                  key={rsvp.id}
+                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <strong className="font-medium text-charcoal-900">
+                        {rsvp.guestName}
+                      </strong>
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded-full border ${
+                          isConfirmed
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-cream-100 text-charcoal-600 border-warm-border'
+                        }`}
+                      >
+                        {isConfirmed ? 'Confirmado' : 'Não vai'}
+                      </span>
+                      {isConfirmed && rsvp.companions > 0 && (
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-700">
+                          +{rsvp.companions} acomp.
+                        </span>
+                      )}
+                    </div>
+                    {rsvp.message && (
+                      <p className="text-xs text-charcoal-600 italic line-clamp-2">
+                        &ldquo;{rsvp.message}&rdquo;
+                      </p>
+                    )}
+                    {(rsvp.guestPhone || rsvp.guestEmail) && (
+                      <p className="text-xs text-charcoal-400">
+                        {[rsvp.guestPhone, rsvp.guestEmail].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                  <span className="text-xs text-charcoal-400 tabular-nums shrink-0">
+                    {formatDate(rsvp.createdAt, {
+                      day: '2-digit',
+                      month: 'short',
+                    })}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       {/* Lista de presentes recebidos */}
       <section className="card p-5 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -952,12 +1240,22 @@ export default function DashboardClient({
           </div>
 
           {orders.length > 0 && (
-            <Link
-              href="/painel/recados"
-              className="text-xs font-medium text-charcoal-600 hover:text-charcoal-900 underline underline-offset-2"
-            >
-              {dict.orders.viewMessagesLink}
-            </Link>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleExportOrdersCsv}
+                className="btn btn-sm btn-secondary"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Exportar CSV</span>
+              </button>
+              <Link
+                href="/painel/recados"
+                className="text-xs font-medium text-charcoal-600 hover:text-charcoal-900 underline underline-offset-2"
+              >
+                {dict.orders.viewMessagesLink}
+              </Link>
+            </div>
           )}
         </div>
 
@@ -990,7 +1288,11 @@ export default function DashboardClient({
           <>
             <div className="divide-y divide-warm-border/70">
               {visibleOrders.map((order) => {
-                const localizedGiftTitle = localizeGiftTitle(order.giftTitle, locale);
+                const localizedGiftTitle = formatOrderItemsSummary(
+                  order.itemsJson,
+                  localizeGiftTitle(order.giftTitle, locale)
+                );
+                const isThanked = Boolean(thankedMap[order.id]);
                 const thankYouUrl = buildThankYouWhatsAppUrl({
                   phone: order.payerPhone,
                   guestName: order.payerName,
@@ -1059,6 +1361,23 @@ export default function DashboardClient({
                             <span>{dict.orders.thankWhatsApp}</span>
                           </a>
                         )}
+                        <button
+                          type="button"
+                          disabled={togglingThankId === order.id}
+                          onClick={() => void handleToggleThanked(order.id)}
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium transition ${
+                            isThanked
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                              : 'bg-white text-charcoal-600 border-warm-border hover:bg-cream-50 hover:text-charcoal-900'
+                          }`}
+                        >
+                          {isThanked ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Circle className="w-3.5 h-3.5 text-charcoal-400" />
+                          )}
+                          <span>{isThanked ? 'Já agradeci' : 'Marcar agradecido'}</span>
+                        </button>
                       </div>
                     </div>
 
@@ -1093,6 +1412,12 @@ export default function DashboardClient({
           </>
         )}
       </section>
+
+      <InviteCardGenerator
+        isOpen={showInviteModal}
+        onClose={() => setShowInviteModal(false)}
+        event={event}
+      />
     </div>
   );
 }

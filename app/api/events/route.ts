@@ -21,6 +21,11 @@ export async function PUT(req: NextRequest) {
       boyName,
       girlName,
       eventDate,
+      eventTime,
+      eventLocation,
+      eventLocationUrl,
+      allowFreeMessages,
+      diaperGoal,
       storyMessage,
       themeColor,
       pixKey,
@@ -84,6 +89,37 @@ export async function PUT(req: NextRequest) {
       );
     }
 
+    let validLocationUrl: string | null | undefined;
+    if (eventLocationUrl !== undefined) {
+      const trimmedUrl = eventLocationUrl ? String(eventLocationUrl).trim() : '';
+      if (!trimmedUrl) {
+        validLocationUrl = null;
+      } else {
+        try {
+          const parsedUrl = new URL(trimmedUrl);
+          if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+            return NextResponse.json({ error: 'Link do local deve começar com http:// ou https://.' }, { status: 400 });
+          }
+          validLocationUrl = trimmedUrl.slice(0, 500);
+        } catch {
+          return NextResponse.json({ error: 'Link do local inválido.' }, { status: 400 });
+        }
+      }
+    }
+
+    let validDiaperGoal: number | null | undefined;
+    if (diaperGoal !== undefined) {
+      if (diaperGoal === null || diaperGoal === '' || diaperGoal === 0) {
+        validDiaperGoal = null;
+      } else {
+        const parsedGoal = Math.trunc(Number(diaperGoal));
+        if (!Number.isFinite(parsedGoal) || parsedGoal < 1 || parsedGoal > 100000) {
+          return NextResponse.json({ error: 'Meta de fraldas inválida.' }, { status: 400 });
+        }
+        validDiaperGoal = parsedGoal;
+      }
+    }
+
     const updated = await prisma.event.update({
       where: { id },
       data: {
@@ -93,6 +129,11 @@ export async function PUT(req: NextRequest) {
         ...(boyName !== undefined && { boyName: boyName ? String(boyName).trim().slice(0, 100) : null }),
         ...(girlName !== undefined && { girlName: girlName ? String(girlName).trim().slice(0, 100) : null }),
         ...(parsedEventDate !== undefined && { eventDate: parsedEventDate }),
+        ...(eventTime !== undefined && { eventTime: eventTime ? String(eventTime).trim().slice(0, 50) : null }),
+        ...(eventLocation !== undefined && { eventLocation: eventLocation ? String(eventLocation).trim().slice(0, 250) : null }),
+        ...(validLocationUrl !== undefined && { eventLocationUrl: validLocationUrl }),
+        ...(allowFreeMessages !== undefined && { allowFreeMessages: Boolean(allowFreeMessages) }),
+        ...(validDiaperGoal !== undefined && { diaperGoal: validDiaperGoal }),
         ...(storyMessage !== undefined && { storyMessage: storyMessage ? String(storyMessage).slice(0, 2000) : null }),
         ...(validThemeColor !== undefined && { themeColor: validThemeColor }),
         ...(pixKey !== undefined && { pixKey: pixKey ? String(pixKey).trim().slice(0, 120) : null }),

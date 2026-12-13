@@ -53,11 +53,11 @@ export default async function RecadosPage() {
         name: m.name,
         message: m.message,
         createdAt: m.createdAt.toISOString(),
-        amount: m.order.amount,
-        paymentMethod: m.order.paymentMethod,
-        pollGuess: m.order.pollGuess,
-        payerPhone: m.order.payerPhone,
-        giftTitle: m.order.giftItem?.title || 'Presente em Dinheiro',
+        amount: m.order?.amount ?? 0,
+        paymentMethod: m.order?.paymentMethod ?? 'FREE',
+        pollGuess: m.order?.pollGuess ?? null,
+        payerPhone: m.order?.payerPhone ?? null,
+        giftTitle: m.order ? (m.order.giftItem?.title || 'Presente em Dinheiro') : 'Recado de Carinho',
       }))}
     />
   );

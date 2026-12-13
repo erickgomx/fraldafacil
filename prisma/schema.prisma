@@ -42,6 +42,11 @@ model Event {
   girlName        String?        // Nome se for menina (ex: "Helena")
   parentsNames    String         // Ex: "Mariana e Rafael"
   eventDate       DateTime
+  eventTime       String?
+  eventLocation   String?
+  eventLocationUrl String?
+  allowFreeMessages Boolean      @default(true)
+  diaperGoal      Int?
   coverImageUrl   String?
   storyMessage    String?
   themeColor      String         @default("#38BDF8") // Azul, Rosa, Neutro
@@ -68,6 +73,7 @@ model Event {
   orders          Order[]
   guestMessages   GuestMessage[]
   pollVotes       PollVote[]
+  rsvps           Rsvp[]
   createdAt       DateTime       @default(now())
 
   @@index([userId])
@@ -123,6 +129,8 @@ model Order {
   gatewayFee     Float?        // Taxa estimada do MP (0,99% Pix ou 3,99% Cartão)
   feePayer       String        @default("GUEST") // "GUEST" ou "PARENTS"
   raffleTicketNumber Int?      // Número da sorte atribuído automaticamente na aprovação (se sorteio ativo)
+  thankedAt      DateTime?
+  itemsJson      String?       // JSON string para carrinho multi-itens
   guestMessage   GuestMessage?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
@@ -137,11 +145,26 @@ model GuestMessage {
   id        String   @id @default(uuid())
   eventId   String
   event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  orderId   String   @unique
-  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String?  @unique
+  order     Order?   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   name      String
   message   String
   createdAt DateTime @default(now())
 
   @@index([eventId, createdAt])
+}
+
+model Rsvp {
+  id         String   @id @default(uuid())
+  eventId    String
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  guestName  String
+  guestEmail String?
+  guestPhone String?
+  status     String   @default("CONFIRMED") // "CONFIRMED" | "DECLINED"
+  companions Int      @default(0)
+  message    String?
+  createdAt  DateTime @default(now())
+
+  @@index([eventId])
 }

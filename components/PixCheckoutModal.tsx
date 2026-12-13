@@ -16,7 +16,7 @@ import {
   Clock,
   Ticket,
 } from 'lucide-react';
-import { GiftItemData } from './DiaperCatalog';
+import { GiftItemData, CartItemData } from './DiaperCatalog';
 import { CardPayment, initMercadoPago } from '@mercadopago/sdk-react';
 import type { ICardPaymentFormData, ICardPaymentBrickPayer } from '@mercadopago/sdk-react/esm/bricks/cardPayment/type';
 import { calculatePaymentFees } from '@/lib/fees';
@@ -38,6 +38,7 @@ interface PixCheckoutModalProps {
   eventId: string;
   parentsNames: string;
   selectedGift: GiftItemData | null;
+  cartItems?: CartItemData[];
   initialGuess?: 'BOY' | 'GIRL' | null;
   feePayer?: 'GUEST' | 'PARENTS';
   mpConnected?: boolean;
@@ -57,6 +58,7 @@ export default function PixCheckoutModal({
   eventId,
   parentsNames,
   selectedGift,
+  cartItems,
   initialGuess = null,
   feePayer = 'GUEST',
   mpConnected = false,
@@ -258,11 +260,21 @@ export default function PixCheckoutModal({
     };
   }, [step, orderId, checkStatus]);
 
+  const hasCartItems = Boolean(cartItems && cartItems.length > 0);
+  const totalCartCount = useMemo(
+    () => (cartItems ? cartItems.reduce((sum, item) => sum + item.quantity, 0) : 0),
+    [cartItems]
+  );
+
   const finalNumericAmount = useMemo(() => {
+    if (hasCartItems && cartItems) {
+      const sum = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+      return Math.round(sum * 100) / 100;
+    }
     if (selectedGift) return selectedGift.price;
     const parsed = parseFloat(customAmount.replace(',', '.'));
     return isNaN(parsed) ? 0 : Math.round(parsed * 100) / 100;
-  }, [selectedGift, customAmount]);
+  }, [hasCartItems, cartItems, selectedGift, customAmount]);
 
   const feeCalculation = useMemo(() => {
     return calculatePaymentFees({
@@ -335,7 +347,8 @@ export default function PixCheckoutModal({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           eventId,
-          giftItemId: selectedGift ? selectedGift.id : null,
+          giftItemId: hasCartItems ? null : selectedGift ? selectedGift.id : null,
+          ...(hasCartItems ? { items: cartItems } : {}),
           amount: finalNumericAmount,
           payerName: trimmedName || dict.errors.anonymousName,
           payerEmail: trimmedEmail,
@@ -377,7 +390,8 @@ export default function PixCheckoutModal({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           eventId,
-          giftItemId: selectedGift ? selectedGift.id : null,
+          giftItemId: hasCartItems ? null : selectedGift ? selectedGift.id : null,
+          ...(hasCartItems ? { items: cartItems } : {}),
           amount: finalNumericAmount,
           payerName: payerName.trim() || dict.errors.anonymousName,
           payerEmail: payerEmail.trim(),
@@ -542,7 +556,11 @@ export default function PixCheckoutModal({
                     {dict.form.eyebrow}
                   </span>
                   <h3 className="t-h3">
-                    {selectedGift ? localizeGiftTitle(selectedGift.title, locale) : dict.form.customGiftTitle}
+                    {hasCartItems
+                      ? `Sacola de Presentes (${totalCartCount} ${totalCartCount === 1 ? 'item' : 'itens'})`
+                      : selectedGift
+                        ? localizeGiftTitle(selectedGift.title, locale)
+                        : dict.form.customGiftTitle}
                   </h3>
                   <p className="t-body mt-1">
                     {dict.form.forShowerOf}{' '}
@@ -629,9 +647,28 @@ export default function PixCheckoutModal({
                 <form onSubmit={handleProceedToPayment} className="space-y-4">
                   <div>
                     <label className="field-label">
-                      {dict.form.giftAmountLabel}
+                      {hasCartItems ? 'Resumo da sacola' : dict.form.giftAmountLabel}
                     </label>
-                    {selectedGift ? (
+                    {hasCartItems && cartItems ? (
+                      <div className="p-3.5 bg-cream-50 rounded-xl border border-warm-border space-y-2">
+                        {cartItems.map((ci) => (
+                          <div
+                            key={ci.giftItemId}
+                            className="flex items-center justify-between gap-2 text-sm"
+                          >
+                            <span className="text-charcoal-700 truncate">
+                              <strong className="font-semibold text-charcoal-900 tabular-nums">
+                                {ci.quantity}x
+                              </strong>{' '}
+                              {ci.title}
+                            </span>
+                            <span className="font-medium text-charcoal-900 tabular-nums shrink-0">
+                              {formatCurrency(ci.price * ci.quantity)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : selectedGift ? (
                       <div className="p-3 bg-cream-50 rounded-xl border border-warm-border text-base font-semibold text-charcoal-900 tabular-nums">
                         {formatCurrency(selectedGift.price)}
                       </div>
@@ -663,10 +700,15 @@ export default function PixCheckoutModal({
                     </div>
 
                     {feeCalculation.feePayer === 'GUEST' ? (
-                      <div className="flex justify-between text-charcoal-500 text-xs">
-                        <span>{t(dict.form.summaryFeeLine, { rate: formattedEffectiveRate })}</span>
-                        <span className="tabular-nums">+ {formatCurrency(feeCalculation.totalFee)}</span>
-                      </div>
+                      <>
+                        <div className="flex justify-between text-charcoal-500 text-xs">
+                          <span>{t(dict.form.summaryFeeLine, { rate: formattedEffectiveRate })}</span>
+                          <span className="tabular-nums">+ {formatCurrency(feeCalculation.totalFee)}</span>
+                        </div>
+                        <p className="text-[11px] text-charcoal-500 leading-relaxed pt-0.5">
+                          Para que 100% do valor do presente chegue integralmente aos papais, uma pequena taxa de processamento é somada ao pagamento.
+                        </p>
+                      </>
                     ) : (
                       <div className="text-xs text-emerald-700 italic">
                         {dict.form.summaryParentsCover}

@@ -13,6 +13,9 @@ import {
   Trash2,
   Upload,
   Check,
+  Lock,
+  Zap,
+  Sparkles,
 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useI18n } from '@/components/LanguageProvider';
@@ -85,6 +88,11 @@ interface ConfigClientProps {
     boyName?: string | null;
     girlName?: string | null;
     eventDate: string;
+    eventTime?: string | null;
+    eventLocation?: string | null;
+    eventLocationUrl?: string | null;
+    diaperGoal?: number | null;
+    allowFreeMessages?: boolean;
     coverImageUrl?: string | null;
     storyMessage: string | null;
     pixKey: string | null;
@@ -148,6 +156,15 @@ export default function ConfigClient({ event }: ConfigClientProps) {
   const [boyName, setBoyName] = useState(event.boyName || '');
   const [girlName, setGirlName] = useState(event.girlName || '');
   const [eventDate, setEventDate] = useState(event.eventDate.split('T')[0] || '');
+  const [eventTime, setEventTime] = useState(event.eventTime || '');
+  const [eventLocation, setEventLocation] = useState(event.eventLocation || '');
+  const [eventLocationUrl, setEventLocationUrl] = useState(event.eventLocationUrl || '');
+  const [diaperGoal, setDiaperGoal] = useState(
+    event.diaperGoal !== null && event.diaperGoal !== undefined ? String(event.diaperGoal) : ''
+  );
+  const [allowFreeMessages, setAllowFreeMessages] = useState(
+    event.allowFreeMessages ?? true
+  );
   const [storyMessage, setStoryMessage] = useState(event.storyMessage || '');
   const [pixKey, setPixKey] = useState(event.pixKey || '');
   const [feePayer, setFeePayer] = useState<'GUEST' | 'PARENTS'>(event.feePayer || 'GUEST');
@@ -222,6 +239,14 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       boyName: resolvedBoy,
       girlName: resolvedGirl,
       eventDate: eventDate || undefined,
+      eventTime: eventTime.trim() || null,
+      eventLocation: eventLocation.trim() || null,
+      eventLocationUrl: eventLocationUrl.trim() || null,
+      diaperGoal:
+        diaperGoal.trim() !== '' && Number.isFinite(Number(diaperGoal)) && Number(diaperGoal) > 0
+          ? Math.round(Number(diaperGoal))
+          : null,
+      allowFreeMessages,
       storyMessage,
       pixKey,
       feePayer,
@@ -240,6 +265,11 @@ export default function ConfigClient({ event }: ConfigClientProps) {
     girlName,
     orJoiner,
     eventDate,
+    eventTime,
+    eventLocation,
+    eventLocationUrl,
+    diaperGoal,
+    allowFreeMessages,
     storyMessage,
     pixKey,
     feePayer,
@@ -756,16 +786,94 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   ))}
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="field-label">
+                    {dict.eventForm.eventDateLabel}
+                  </label>
+                  <input
+                    type="date"
+                    value={eventDate}
+                    onChange={(e) => setEventDate(e.target.value)}
+                    className="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label className="field-label">Horário (opcional)</label>
+                  <input
+                    type="text"
+                    value={eventTime}
+                    onChange={(e) => setEventTime(e.target.value)}
+                    placeholder="Ex: 15h às 19h"
+                    className="field-input"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="field-label">Local / Endereço (opcional)</label>
+                  <input
+                    type="text"
+                    value={eventLocation}
+                    onChange={(e) => setEventLocation(e.target.value)}
+                    placeholder="Ex: Salão de Festas ou Online"
+                    className="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label className="field-label">Link do Google Maps ou Live (opcional)</label>
+                  <input
+                    type="url"
+                    value={eventLocationUrl}
+                    onChange={(e) => setEventLocationUrl(e.target.value)}
+                    placeholder="https://maps.google.com/..."
+                    className="field-input"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="field-label">
-                  {dict.eventForm.eventDateLabel}
-                </label>
+                <label className="field-label">Meta de pacotes de fralda (opcional)</label>
                 <input
-                  type="date"
-                  value={eventDate}
-                  onChange={(e) => setEventDate(e.target.value)}
+                  type="number"
+                  min={1}
+                  max={1000}
+                  value={diaperGoal}
+                  onChange={(e) => setDiaperGoal(e.target.value)}
+                  placeholder="Ex: 50"
                   className="field-input"
                 />
+                <p className="t-caption mt-1">
+                  Exibe uma barra de progresso discreta na página pública para motivar os convidados.
+                </p>
+              </div>
+
+              <div className="pt-2 border-t border-warm-border/70 flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-sm font-medium text-charcoal-900 block">
+                    Permitir recados sem precisar presentear
+                  </span>
+                  <span className="t-caption block mt-0.5">
+                    Convidados podem deixar uma mensagem de carinho no mural mesmo sem comprar um presente.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAllowFreeMessages((prev) => !prev)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors mt-0.5 cursor-pointer ${
+                    allowFreeMessages ? 'bg-charcoal-900' : 'bg-stone-200'
+                  }`}
+                  aria-label="Permitir recados sem precisar presentear"
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      allowFreeMessages ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
               </div>
 
               <div>
@@ -863,17 +971,53 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 </button>
               </div>
             ) : (
-              <div className="pt-2 space-y-4">
-                <ol className="space-y-2.5 border-l-2 border-warm-border pl-4">
-                  {dict.mpSection.steps.map((step) => (
-                    <li key={step.title}>
-                      <strong className="text-sm font-medium text-charcoal-900 block">
-                        {step.title}
-                      </strong>
-                      <span className="t-caption">{step.description}</span>
-                    </li>
-                  ))}
-                </ol>
+              <div className="pt-2 space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="p-4 rounded-xl bg-cream-50/80 border border-warm-border space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full bg-[#009EE3]/15 text-[#007eb5] text-xs font-bold flex items-center justify-center">
+                        1
+                      </span>
+                      <Lock className="w-4 h-4 text-emerald-600" />
+                    </div>
+                    <strong className="text-sm font-semibold text-charcoal-900 block">
+                      Conexão 100% segura
+                    </strong>
+                    <p className="t-caption leading-relaxed">
+                      Você autoriza direto no ambiente oficial do Mercado Pago. Nós nunca vemos sua senha nem movimentamos sua conta.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-cream-50/80 border border-warm-border space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full bg-[#009EE3]/15 text-[#007eb5] text-xs font-bold flex items-center justify-center">
+                        2
+                      </span>
+                      <Zap className="w-4 h-4 text-amber-600" />
+                    </div>
+                    <strong className="text-sm font-semibold text-charcoal-900 block">
+                      Recebimento instantâneo
+                    </strong>
+                    <p className="t-caption leading-relaxed">
+                      Cada presente pago via Pix ou cartão cai direto no seu saldo do Mercado Pago para sacar via Pix quando quiser.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-cream-50/80 border border-warm-border space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full bg-[#009EE3]/15 text-[#007eb5] text-xs font-bold flex items-center justify-center">
+                        3
+                      </span>
+                      <Sparkles className="w-4 h-4 text-terracotta" />
+                    </div>
+                    <strong className="text-sm font-semibold text-charcoal-900 block">
+                      Página liberada na hora
+                    </strong>
+                    <p className="t-caption leading-relaxed">
+                      Assim que concluir, você volta automaticamente para cá e seus convidados já podem presentear.
+                    </p>
+                  </div>
+                </div>
 
                 <div>
                   <a

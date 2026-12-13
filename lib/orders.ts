@@ -102,6 +102,20 @@ export async function approveOrder(orderId: string): Promise<boolean> {
       }
     }
 
+    let resolvedGiftTitle = order.giftItem?.title || 'Presente em Dinheiro';
+    if (order.itemsJson) {
+      try {
+        const parsedItems = JSON.parse(order.itemsJson) as Array<{ title?: string; quantity?: number }>;
+        if (Array.isArray(parsedItems) && parsedItems.length > 0) {
+          resolvedGiftTitle = parsedItems
+            .map((i) => ((i.quantity ?? 1) > 1 ? `${i.quantity}x ${i.title || 'Presente'}` : (i.title || 'Presente')))
+            .join(', ');
+        }
+      } catch {
+        // fallback para giftItem.title
+      }
+    }
+
     return {
       parentEmail: order.event?.user?.email || null,
       parentsNames: order.event?.parentsNames || 'Papais',
@@ -109,7 +123,7 @@ export async function approveOrder(orderId: string): Promise<boolean> {
       rafflePrize: order.event?.rafflePrize || null,
       guestName: order.payerName,
       payerEmail: order.payerEmail,
-      giftTitle: order.giftItem?.title || 'Presente em Dinheiro',
+      giftTitle: resolvedGiftTitle,
       amountPaid: order.amount,
       netAmount: order.netAmount ?? order.amount,
       paymentMethod: order.paymentMethod,

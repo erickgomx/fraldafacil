@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
     const {
       eventId,
       giftItemId,
+      items,
       amount,
       payerName,
       payerEmail,
@@ -56,7 +57,9 @@ export async function POST(req: NextRequest) {
     }
     const cleanGiftItemId = typeof giftItemId === 'string' && giftItemId.trim() !== '' ? giftItemId.trim() : null;
 
-    if (!cleanGiftItemId && !isValidOrderAmount(amount)) {
+    const hasCartItems = Array.isArray(items) && items.length > 0;
+
+    if (!hasCartItems && !cleanGiftItemId && !isValidOrderAmount(amount)) {
       return NextResponse.json(
         { error: `O valor do presente deve estar entre R$ 1,00 e R$ ${MAX_ORDER_AMOUNT.toLocaleString('pt-BR')},00.` },
         { status: 400 }
@@ -168,11 +171,73 @@ export async function POST(req: NextRequest) {
 
     const allowPollGuess = event.eventType !== 'FRALDA' && !event.revealedGender;
 
-    // Se houver giftItemId, busca o presente, valida propriedade e preço
+    // Se houver carrinho multi-itens ou giftItemId, valida propriedade e preço no servidor
     let giftTitle = 'Presente em Dinheiro';
     let basePresentAmount = numAmount;
     let validGiftId: string | null = null;
-    if (cleanGiftItemId) {
+    let serializedItemsJson: string | null = null;
+
+    if (hasCartItems) {
+      const rawItems = items as Array<Record<string, unknown>>;
+      if (rawItems.length > 30) {
+        return NextResponse.json({ error: 'Limite máximo de 30 itens por pedido.' }, { status: 400 });
+      }
+
+      const catalogIds = rawItems
+        .map((it) => (typeof it?.giftItemId === 'string' ? it.giftItemId.trim() : ''))
+        .filter((id) => id.length > 0);
+
+      const dbGifts = catalogIds.length > 0
+        ? await prisma.giftItem.findMany({
+            where: { id: { in: catalogIds }, eventId: cleanEventId, active: true },
+          })
+        : [];
+      const giftMap = new Map(dbGifts.map((g) => [g.id, g]));
+
+      const validatedItems: Array<{ giftItemId?: string; title: string; price: number; quantity: number }> = [];
+      let sum = 0;
+
+      for (const it of rawItems) {
+        if (!it || typeof it !== 'object') {
+          return NextResponse.json({ error: 'Item do carrinho inválido.' }, { status: 400 });
+        }
+        const qty = Math.trunc(Number(it.quantity ?? 1));
+        if (!Number.isFinite(qty) || qty < 1 || qty > 50) {
+          return NextResponse.json({ error: 'Quantidade de item inválida.' }, { status: 400 });
+        }
+        const itemId = typeof it.giftItemId === 'string' && it.giftItemId.trim() ? it.giftItemId.trim() : undefined;
+        if (itemId) {
+          const dbGift = giftMap.get(itemId);
+          if (!dbGift) {
+            return NextResponse.json({ error: 'Um ou mais presentes do carrinho estão indisponíveis.' }, { status: 400 });
+          }
+          validatedItems.push({ giftItemId: dbGift.id, title: dbGift.title, price: dbGift.price, quantity: qty });
+          sum += dbGift.price * qty;
+        } else {
+          const itemTitle = typeof it.title === 'string' ? it.title.trim().slice(0, 120) : '';
+          const itemPrice = Math.round(Number(it.price) * 100) / 100;
+          if (!itemTitle || !Number.isFinite(itemPrice) || itemPrice < 1 || itemPrice > MAX_ORDER_AMOUNT) {
+            return NextResponse.json({ error: 'Item personalizado do carrinho inválido.' }, { status: 400 });
+          }
+          validatedItems.push({ title: itemTitle, price: itemPrice, quantity: qty });
+          sum += itemPrice * qty;
+        }
+      }
+
+      basePresentAmount = Math.round(sum * 100) / 100;
+      if (!Number.isFinite(basePresentAmount) || basePresentAmount < 1 || basePresentAmount > MAX_ORDER_AMOUNT) {
+        return NextResponse.json(
+          { error: `O valor total do carrinho deve estar entre R$ 1,00 e R$ ${MAX_ORDER_AMOUNT.toLocaleString('pt-BR')},00.` },
+          { status: 400 }
+        );
+      }
+      serializedItemsJson = JSON.stringify(validatedItems);
+      validGiftId = validatedItems[0]?.giftItemId ?? null;
+      giftTitle = validatedItems
+        .map((i) => (i.quantity > 1 ? `${i.quantity}x ${i.title}` : i.title))
+        .join(', ')
+        .slice(0, 200);
+    } else if (cleanGiftItemId) {
       const gift = await prisma.giftItem.findUnique({
         where: { id: cleanGiftItemId },
       });
@@ -197,6 +262,7 @@ export async function POST(req: NextRequest) {
       data: {
         eventId: cleanEventId,
         giftItemId: validGiftId,
+        itemsJson: serializedItemsJson,
         amount: feeCalc.chargeAmount,
         netAmount: feeCalc.parentsNetAmount,
         feeAmount: feeCalc.totalFee,

@@ -2,7 +2,7 @@
 
 import { forwardRef, useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, type Variants } from 'framer-motion';
-import { ArrowUpRight, Heart } from 'lucide-react';
+import { ArrowUpRight, Heart, ShoppingBag, Plus, Minus, Sparkles } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 import { localizeGiftContent } from '@/lib/default-gifts';
@@ -18,9 +18,20 @@ export interface GiftItemData {
   active: boolean;
 }
 
+export interface CartItemData {
+  giftItemId: string;
+  title: string;
+  price: number;
+  quantity: number;
+}
+
 interface DiaperCatalogProps {
   items: GiftItemData[];
   onSelectGift: (gift: GiftItemData | null) => void;
+  mostPopularGiftId?: string | null;
+  cartItems?: CartItemData[];
+  onAddToCart?: (gift: GiftItemData) => void;
+  onUpdateCartQty?: (giftItemId: string, delta: number) => void;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -55,7 +66,14 @@ function getFeaturedIndex(count: number) {
   return Math.min(middleRow * 3 + 1, count);
 }
 
-export default function DiaperCatalog({ items, onSelectGift }: DiaperCatalogProps) {
+export default function DiaperCatalog({
+  items,
+  onSelectGift,
+  mostPopularGiftId = null,
+  cartItems = [],
+  onAddToCart,
+  onUpdateCartQty,
+}: DiaperCatalogProps) {
   const { locale, formatCurrency } = useI18n();
   const dict = eventDict[locale].catalog;
   const [selectedCategory, setSelectedCategory] = useState<string>('todos');
@@ -169,12 +187,21 @@ export default function DiaperCatalog({ items, onSelectGift }: DiaperCatalogProp
                   title: localized.title,
                   description: localized.description,
                 };
+                const cartEntry = cartItems.find((c) => c.giftItemId === entry.item.id);
                 return (
                   <GiftCard
                     key={entry.item.id}
                     item={localizedItem}
                     index={i}
                     onClick={() => onSelectGift(localizedItem)}
+                    isMostPopular={Boolean(mostPopularGiftId && entry.item.id === mostPopularGiftId)}
+                    cartQuantity={cartEntry?.quantity || 0}
+                    onAddToCart={onAddToCart ? () => onAddToCart(localizedItem) : undefined}
+                    onUpdateCartQty={
+                      onUpdateCartQty
+                        ? (delta) => onUpdateCartQty(entry.item.id, delta)
+                        : undefined
+                    }
                     categoryBadge={
                       dict.categoryBadge[entry.item.category as keyof typeof dict.categoryBadge] ??
                       entry.item.category
@@ -200,6 +227,10 @@ const GiftCard = forwardRef<
     item: GiftItemData;
     index: number;
     onClick: () => void;
+    isMostPopular?: boolean;
+    cartQuantity?: number;
+    onAddToCart?: () => void;
+    onUpdateCartQty?: (delta: number) => void;
     categoryBadge: string;
     defaultDescription: string;
     suggestedValueLabel: string;
@@ -211,6 +242,10 @@ const GiftCard = forwardRef<
     item,
     index,
     onClick,
+    isMostPopular = false,
+    cartQuantity = 0,
+    onAddToCart,
+    onUpdateCartQty,
     categoryBadge,
     defaultDescription,
     suggestedValueLabel,
@@ -245,6 +280,12 @@ const GiftCard = forwardRef<
           className="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        {isMostPopular && (
+          <span className="badge absolute top-3 left-3 bg-terracotta text-white border border-terracotta/80 shadow-subtle inline-flex items-center gap-1">
+            <Sparkles className="w-3 h-3" />
+            <span>Mais escolhido</span>
+          </span>
+        )}
         <span className="badge absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-charcoal-600 border border-warm-border/50">
           {categoryBadge}
         </span>
@@ -260,8 +301,8 @@ const GiftCard = forwardRef<
           </p>
         </div>
 
-        <div className="mt-5 pt-3.5 border-t border-warm-border/60 flex items-center justify-between">
-          <div>
+        <div className="mt-5 pt-3.5 border-t border-warm-border/60 flex items-center justify-between gap-2">
+          <div className="shrink-0">
             <span className="t-caption block">
               {suggestedValueLabel}
             </span>
@@ -270,14 +311,53 @@ const GiftCard = forwardRef<
             </span>
           </div>
 
-          <motion.button
-            onClick={onClick}
-            whileTap={{ scale: 0.96 }}
-            className="btn btn-sm btn-primary relative overflow-hidden"
-          >
-            <span>{giftButtonLabel}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </motion.button>
+          <div className="flex items-center gap-1.5">
+            {onAddToCart && (
+              cartQuantity > 0 && onUpdateCartQty ? (
+                <div className="inline-flex items-center rounded-lg border border-charcoal-900 bg-cream-100 overflow-hidden h-8">
+                  <button
+                    type="button"
+                    onClick={() => onUpdateCartQty(-1)}
+                    aria-label="Remover um da sacola"
+                    className="px-2 h-full hover:bg-cream-200 text-charcoal-800 transition flex items-center justify-center"
+                  >
+                    <Minus className="w-3 h-3" />
+                  </button>
+                  <span className="px-2 text-xs font-semibold text-charcoal-900 tabular-nums">
+                    {cartQuantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onUpdateCartQty(1)}
+                    aria-label="Adicionar mais um à sacola"
+                    className="px-2 h-full hover:bg-cream-200 text-charcoal-800 transition flex items-center justify-center"
+                  >
+                    <Plus className="w-3 h-3" />
+                  </button>
+                </div>
+              ) : (
+                <motion.button
+                  type="button"
+                  onClick={onAddToCart}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn btn-sm btn-secondary px-2.5 text-xs"
+                  title="Adicionar à sacola"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 text-charcoal-600" />
+                  <span>+ Sacola</span>
+                </motion.button>
+              )
+            )}
+
+            <motion.button
+              onClick={onClick}
+              whileTap={{ scale: 0.96 }}
+              className="btn btn-sm btn-primary relative overflow-hidden"
+            >
+              <span>{giftButtonLabel}</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.button>
+          </div>
         </div>
       </div>
     </motion.article>
