@@ -1,0 +1,392 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <!-- Paper warmth gradient -->
+    <radialGradient id="paperBg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#FCF9F4" />
+      <stop offset="55%" stop-color="#F9F4EC" />
+      <stop offset="100%" stop-color="#F2EAE0" />
+    </radialGradient>
+
+    <!-- Soft watercolor washes -->
+    <radialGradient id="washBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8DDE9" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#C8DDE9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="washPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2CDD1" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#F2CDD1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="washCream" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EFE2D1" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#EFE2D1" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Balloon panel gradients -->
+    <linearGradient id="panelBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7E7F0" />
+      <stop offset="55%" stop-color="#BDD4E3" />
+      <stop offset="100%" stop-color="#A7C2D4" />
+    </linearGradient>
+    <linearGradient id="panelPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7DCE0" />
+      <stop offset="55%" stop-color="#ECC2C8" />
+      <stop offset="100%" stop-color="#DFACB4" />
+    </linearGradient>
+    <linearGradient id="panelCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF3EA" />
+      <stop offset="100%" stop-color="#EADAC7" />
+    </linearGradient>
+
+    <!-- Ribbons -->
+    <linearGradient id="topRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5ECDF" />
+      <stop offset="100%" stop-color="#E6D5C0" />
+    </linearGradient>
+    <linearGradient id="dateRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7DFDD" />
+      <stop offset="100%" stop-color="#EAC1BD" />
+    </linearGradient>
+
+    <!-- Basket & Fur -->
+    <linearGradient id="basketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9B794" />
+      <stop offset="100%" stop-color="#BA926C" />
+    </linearGradient>
+    <linearGradient id="bearFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8AF88" />
+      <stop offset="100%" stop-color="#B98B62" />
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#EFE4D8" stop-opacity="0.88" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Paper Base -->
+  <rect width="1080" height="1920" fill="url(#paperBg)" />
+  <circle cx="380" cy="540" r="320" fill="url(#washBlue)" />
+  <circle cx="700" cy="560" r="320" fill="url(#washPink)" />
+  <circle cx="540" cy="1000" r="340" fill="url(#washCream)" />
+
+  <!-- Subtle watercolor speckles -->
+  <g fill="#C9A88C" opacity="0.28">
+    <circle cx="150" cy="310" r="3.5" /><circle cx="920" cy="340" r="4" />
+    <circle cx="195" cy="780" r="3" /><circle cx="885" cy="830" r="3.5" />
+    <circle cx="135" cy="1190" r="3" /><circle cx="945" cy="1160" r="3" />
+    <circle cx="240" cy="240" r="2.5" /><circle cx="845" cy="235" r="2.5" />
+  </g>
+
+  <!-- 2. Delicate Double Warm-Brown Frame with Curved Inner Corners -->
+  <rect x="40" y="40" width="1000" height="1840" rx="44" fill="none" stroke="#C7B29E" stroke-width="2.5" />
+  <path d="M 88 58 L 992 58 Q 992 88 1022 88 L 1022 1832 Q 992 1832 992 1862 L 88 1862 Q 88 1832 58 1832 L 58 88 Q 88 88 88 58 Z"
+        fill="none" stroke="#D2BFAE" stroke-width="2" />
+
+  <!-- 3. Top-Left & Top-Right Botanical Eucalyptus + Daisies + Blush Buds -->
+  <g id="botanical-top-left" transform="translate(46,48)">
+    <!-- Eucalyptus stems -->
+    <path d="M 14 215 Q 52 135 125 65 Q 168 28 228 16" fill="none" stroke="#8FA48D" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 48 162 Q 44 105 74 42" fill="none" stroke="#8FA48D" stroke-width="2" stroke-linecap="round" />
+    <!-- Eucalyptus leaves -->
+    <g fill="#A8BEA3" stroke="#859B82" stroke-width="1.2" opacity="0.92">
+      <ellipse cx="22" cy="182" rx="14" ry="24" transform="rotate(-24 22 182)" />
+      <ellipse cx="48" cy="196" rx="13" ry="22" transform="rotate(34 48 196)" />
+      <ellipse cx="42" cy="136" rx="15" ry="25" transform="rotate(-18 42 136)" />
+      <ellipse cx="78" cy="144" rx="14" ry="22" transform="rotate(42 78 144)" />
+      <ellipse cx="64" cy="94" rx="13" ry="22" transform="rotate(-12 64 94)" />
+      <ellipse cx="95" cy="60" rx="15" ry="23" transform="rotate(-35 95 60)" />
+      <ellipse cx="132" cy="84" rx="13" ry="22" transform="rotate(52 132 84)" />
+      <ellipse cx="152" cy="36" rx="14" ry="23" transform="rotate(-55 152 36)" />
+      <ellipse cx="195" cy="48" rx="13" ry="20" transform="rotate(64 195 48)" />
+      <ellipse cx="212" cy="18" rx="12" ry="18" transform="rotate(-70 212 18)" />
+    </g>
+    <!-- Tiny Blush Pink Flowers & Buds -->
+    <g transform="translate(88, 102)">
+      <circle cx="0" cy="-10" r="8" fill="#F0C3C8" /><circle cx="10" cy="-2" r="8" fill="#EBB8BE" />
+      <circle cx="6" cy="9" r="8" fill="#F0C3C8" /><circle cx="-6" cy="9" r="8" fill="#EBB8BE" />
+      <circle cx="-10" cy="-2" r="8" fill="#F0C3C8" /><circle cx="0" cy="0" r="5" fill="#DFB878" />
+    </g>
+    <!-- Tiny White Daisies -->
+    <g transform="translate(132, 34)">
+      <ellipse cx="0" cy="-11" rx="4.5" ry="9" fill="#FFFDF9" stroke="#D8C9B8" stroke-width="0.8" />
+      <ellipse cx="0" cy="11" rx="4.5" ry="9" fill="#FFFDF9" stroke="#D8C9B8" stroke-width="0.8" />
+      <ellipse cx="-11" cy="0" rx="9" ry="4.5" fill="#FFFDF9" stroke="#D8C9B8" stroke-width="0.8" />
+      <ellipse cx="11" cy="0" rx="9" ry="4.5" fill="#FFFDF9" stroke="#D8C9B8" stroke-width="0.8" />
+      <circle cx="0" cy="0" r="5" fill="#E3BE78" />
+    </g>
+    <circle cx="52" cy="54" r="7" fill="#ECC0C5" opacity="0.9" />
+  </g>
+
+  <!-- Mirror Top-Right Botanical -->
+  <g transform="translate(1034, 48) scale(-1, 1)">
+    <use href="#botanical-top-left" x="-46" y="-48" />
+  </g>
+
+  <!-- 4. Top Vintage Cream Ribbon Banner (Blank inside, centered y=155..238) -->
+  <g id="top-ribbon">
+    <!-- Ribbon tails behind -->
+    <path d="M 248 182 L 195 198 L 222 222 L 196 248 L 266 232 Z" fill="#DECBB5" stroke="#B69B82" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 832 182 L 885 198 L 858 222 L 884 248 L 814 232 Z" fill="#DECBB5" stroke="#B69B82" stroke-width="2" stroke-linejoin="round" />
+    <!-- Fold shadows -->
+    <path d="M 248 228 L 266 232 L 266 212 Z" fill="#C4AA90" />
+    <path d="M 832 228 L 814 232 L 814 212 Z" fill="#C4AA90" />
+    <!-- Main curved banner -->
+    <path d="M 248 166 Q 540 132 832 166 L 832 228 Q 540 194 248 228 Z"
+          fill="url(#topRibbonGrad)" stroke="#B69B82" stroke-width="2.4" stroke-linejoin="round" />
+    <!-- Inner subtle stitch line -->
+    <path d="M 262 174 Q 540 142 818 174" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65" />
+    <path d="M 262 220 Q 540 188 818 220" fill="none" stroke="#C8B19A" stroke-width="1" stroke-dasharray="4 6" opacity="0.7" />
+  </g>
+
+  <!-- Heart & Olive Sprigs below Top Ribbon (around y=272) -->
+  <g transform="translate(540, 272)">
+    <!-- Heart -->
+    <path d="M 0 14 C -16 2 -20 -12 -9 -16 C -3 -18 0 -12 0 -10 C 0 -12 3 -18 9 -16 C 20 -12 16 2 0 14 Z"
+          fill="#E4A39D" stroke="#BA817C" stroke-width="1.8" />
+    <!-- Left sprig -->
+    <path d="M -32 2 Q -74 0 -115 -6" fill="none" stroke="#92A68F" stroke-width="1.8" stroke-linecap="round" />
+    <g fill="#ADC0A8" stroke="#859A82" stroke-width="1">
+      <ellipse cx="-48" cy="-8" rx="10" ry="5" transform="rotate(-25 -48 -8)" />
+      <ellipse cx="-52" cy="8" rx="10" ry="5" transform="rotate(20 -52 8)" />
+      <ellipse cx="-78" cy="-10" rx="10" ry="5" transform="rotate(-20 -78 -10)" />
+      <ellipse cx="-82" cy="6" rx="10" ry="5" transform="rotate(18 -82 6)" />
+      <ellipse cx="-106" cy="-7" rx="9" ry="4.5" transform="rotate(-10 -106 -7)" />
+    </g>
+    <!-- Right sprig -->
+    <g transform="scale(-1, 1)">
+      <path d="M -32 2 Q -74 0 -115 -6" fill="none" stroke="#92A68F" stroke-width="1.8" stroke-linecap="round" />
+      <g fill="#ADC0A8" stroke="#859A82" stroke-width="1">
+        <ellipse cx="-48" cy="-8" rx="10" ry="5" transform="rotate(-25 -48 -8)" />
+        <ellipse cx="-52" cy="8" rx="10" ry="5" transform="rotate(20 -52 8)" />
+        <ellipse cx="-78" cy="-10" rx="10" ry="5" transform="rotate(-20 -78 -10)" />
+        <ellipse cx="-82" cy="6" rx="10" ry="5" transform="rotate(18 -82 6)" />
+        <ellipse cx="-106" cy="-7" rx="9" ry="4.5" transform="rotate(-10 -106 -7)" />
+      </g>
+    </g>
+  </g>
+
+  <!-- 5. Centerpiece: Soft Clouds, Floating Balloons, Hot-Air Balloon with Teddy & Bunny (y=310..875) -->
+  <!-- Fluffy Clouds -->
+  <g fill="url(#cloudGrad)" stroke="#DED0C2" stroke-width="1.5">
+    <!-- Left cloud -->
+    <path d="M 165 510 Q 150 475 188 468 Q 208 432 252 444 Q 288 430 315 462 Q 345 468 338 502 Q 332 522 295 522 L 190 522 Q 168 522 165 510 Z" opacity="0.88" />
+    <!-- Right cloud -->
+    <path d="M 720 640 Q 708 612 738 606 Q 758 575 796 588 Q 828 578 848 606 Q 875 612 868 640 Q 860 656 825 656 L 745 656 Q 724 656 720 640 Z" opacity="0.88" />
+  </g>
+
+  <!-- Floating Side Balloons -->
+  <!-- Left baby-blue balloon -->
+  <g transform="translate(278, 682)">
+    <path d="M 0 38 Q -8 76 12 114" fill="none" stroke="#B69F8A" stroke-width="1.6" />
+    <ellipse cx="0" cy="0" rx="28" ry="35" transform="rotate(-12)" fill="url(#panelBlue)" stroke="#9AB4C7" stroke-width="1.8" />
+    <ellipse cx="-9" cy="-12" rx="6" ry="11" transform="rotate(-18 -9 -12)" fill="#FFFFFF" opacity="0.45" />
+    <polygon points="-4,34 4,34 0,40" fill="#A7C2D4" />
+  </g>
+  <!-- Right blush-pink balloon -->
+  <g transform="translate(790, 405)">
+    <path d="M 0 38 Q 8 82 -10 120" fill="none" stroke="#B69F8A" stroke-width="1.6" />
+    <ellipse cx="0" cy="0" rx="28" ry="36" transform="rotate(10)" fill="url(#panelPink)" stroke="#CC9CA4" stroke-width="1.8" />
+    <ellipse cx="-9" cy="-12" rx="6" ry="11" transform="rotate(-12 -9 -12)" fill="#FFFFFF" opacity="0.45" />
+    <polygon points="-4,35 4,35 0,41" fill="#DFACB4" />
+  </g>
+
+  <!-- Tiny Gold Four-Point Stars & Confetti -->
+  <g fill="#DFBA73" stroke="#C59D53" stroke-width="0.8">
+    <path d="M 300 415 L 304 426 L 315 430 L 304 434 L 300 445 L 296 434 L 285 430 L 296 426 Z" />
+    <path d="M 795 510 L 799 521 L 810 525 L 799 529 L 795 540 L 791 529 L 780 525 L 791 521 Z" />
+    <path d="M 248 590 L 251 598 L 259 601 L 251 604 L 248 612 L 245 604 L 237 601 L 245 598 Z" />
+    <path d="M 740 735 L 743 744 L 752 747 L 743 750 L 740 759 L 737 750 L 728 747 L 737 744 Z" />
+    <circle cx="345" cy="365" r="4" /><circle cx="725" cy="370" r="4.5" />
+    <circle cx="830" cy="465" r="3.5" /><circle cx="215" cy="645" r="3.5" />
+  </g>
+
+  <!-- Hot-Air Balloon (centered x=540, envelope y=318..645, basket y=735..848) -->
+  <g id="hot-air-balloon">
+    <!-- Ropes -->
+    <g stroke="#B89B7E" stroke-width="2.4">
+      <line x1="468" y1="642" x2="478" y2="742" />
+      <line x1="612" y1="642" x2="602" y2="742" />
+      <line x1="505" y1="645" x2="508" y2="742" />
+      <line x1="575" y1="645" x2="572" y2="742" />
+    </g>
+
+    <!-- Balloon Envelope Panels -->
+    <!-- Outer base shape -->
+    <path d="M 540 318 C 402 318 354 425 385 522 C 404 582 444 622 465 645 L 615 645 C 636 622 676 582 695 522 C 726 425 678 318 540 318 Z"
+          fill="url(#panelCream)" stroke="#AD927B" stroke-width="2.4" />
+    <!-- Left blue panel -->
+    <path d="M 540 318 C 435 318 390 422 415 522 C 432 582 465 622 482 645 L 515 645 C 492 585 480 435 540 318 Z"
+          fill="url(#panelBlue)" stroke="#AD927B" stroke-width="1.8" />
+    <!-- Right pink panel -->
+    <path d="M 540 318 C 645 318 690 422 665 522 C 648 582 615 622 598 645 L 565 645 C 588 585 600 435 540 318 Z"
+          fill="url(#panelPink)" stroke="#AD927B" stroke-width="1.8" />
+    <!-- Center alternating cream/blue-tint stripe -->
+    <path d="M 540 318 C 510 420 510 565 525 645 L 555 645 C 570 565 570 420 540 318 Z"
+          fill="url(#panelBlue)" opacity="0.72" stroke="#AD927B" stroke-width="1.6" />
+    <!-- Outer subtle highlight -->
+    <ellipse cx="458" cy="405" rx="22" ry="52" transform="rotate(18 458 405)" fill="#FFFFFF" opacity="0.28" />
+
+    <!-- Balloon Neck Collar -->
+    <rect x="462" y="638" width="156" height="14" rx="7" fill="#C9A886" stroke="#9B7A5B" stroke-width="2" />
+
+    <!-- Scalloped Bunting Flags around Middle -->
+    <path d="M 380 492 Q 540 538 700 492" fill="none" stroke="#AE9179" stroke-width="2" />
+    <g stroke="#AD8F77" stroke-width="1.4" stroke-linejoin="round">
+      <polygon points="396,496 426,503 406,526" fill="#EFC8CD" />
+      <polygon points="434,504 466,510 446,535" fill="#C2D8E6" />
+      <polygon points="474,511 506,515 488,541" fill="#F5E8D6" />
+      <polygon points="514,516 546,517 530,544" fill="#EFC8CD" />
+      <polygon points="554,516 586,514 572,541" fill="#C2D8E6" />
+      <polygon points="594,512 626,507 612,534" fill="#F5E8D6" />
+      <polygon points="634,505 664,499 652,525" fill="#EFC8CD" />
+      <polygon points="670,497 694,492 686,516" fill="#C2D8E6" />
+    </g>
+
+    <!-- Draped Ribbons & Bows on Left & Right -->
+    <g fill="#EFC8CD" stroke="#B68B8E" stroke-width="1.5">
+      <!-- Left bow -->
+      <ellipse cx="385" cy="524" rx="13" ry="7" transform="rotate(-20 385 524)" />
+      <ellipse cx="406" cy="532" rx="13" ry="7" transform="rotate(20 406 532)" />
+      <circle cx="395" cy="528" r="5" fill="#DFACB4" />
+      <!-- Right bow -->
+      <ellipse cx="674" cy="532" rx="13" ry="7" transform="rotate(-20 674 532)" />
+      <ellipse cx="695" cy="524" rx="13" ry="7" transform="rotate(20 695 524)" />
+      <circle cx="685" cy="528" r="5" fill="#DFACB4" />
+    </g>
+
+    <!-- Cute Teddy Bear (Left in Basket) -->
+    <g transform="translate(505, 725)">
+      <!-- Ears -->
+      <circle cx="-26" cy="-28" r="13" fill="url(#bearFur)" stroke="#9A7250" stroke-width="1.8" />
+      <circle cx="26" cy="-28" r="13" fill="url(#bearFur)" stroke="#9A7250" stroke-width="1.8" />
+      <circle cx="-26" cy="-28" r="6.5" fill="#EBC5B8" />
+      <circle cx="26" cy="-28" r="6.5" fill="#EBC5B8" />
+      <!-- Head -->
+      <ellipse cx="0" cy="-6" rx="34" ry="30" fill="url(#bearFur)" stroke="#9A7250" stroke-width="1.8" />
+      <!-- Snout -->
+      <ellipse cx="0" cy="4" rx="13" ry="10" fill="#F2DEC8" />
+      <ellipse cx="0" cy="0" rx="5.5" ry="4" fill="#6E4C36" />
+      <path d="M 0 4 L 0 9 M -5 8 Q 0 12 5 8" fill="none" stroke="#6E4C36" stroke-width="1.6" stroke-linecap="round" />
+      <!-- Eyes & Cheeks -->
+      <circle cx="-13" cy="-9" r="3.4" fill="#4A3224" />
+      <circle cx="13" cy="-9" r="3.4" fill="#4A3224" />
+      <circle cx="-20" cy="1" r="5" fill="#E89E9A" opacity="0.55" />
+      <circle cx="20" cy="1" r="5" fill="#E89E9A" opacity="0.55" />
+      <!-- Paws resting on basket rim -->
+      <ellipse cx="-24" cy="22" rx="10" ry="7" fill="#C99D75" stroke="#9A7250" stroke-width="1.5" />
+      <ellipse cx="24" cy="22" rx="10" ry="7" fill="#C99D75" stroke="#9A7250" stroke-width="1.5" />
+    </g>
+
+    <!-- Cute Bunny (Right in Basket) -->
+    <g transform="translate(578, 728)">
+      <!-- Long Ears -->
+      <ellipse cx="-14" cy="-42" rx="9" ry="26" transform="rotate(-14 -14 -42)" fill="#F7EFE7" stroke="#A68B78" stroke-width="1.8" />
+      <ellipse cx="14" cy="-42" rx="9" ry="26" transform="rotate(14 14 -42)" fill="#F7EFE7" stroke="#A68B78" stroke-width="1.8" />
+      <ellipse cx="-14" cy="-41" rx="4.5" ry="17" transform="rotate(-14 -14 -41)" fill="#F2C8CD" />
+      <ellipse cx="14" cy="-41" rx="4.5" ry="17" transform="rotate(14 14 -41)" fill="#F2C8CD" />
+      <!-- Head -->
+      <ellipse cx="0" cy="-6" rx="30" ry="27" fill="#F7EFE7" stroke="#A68B78" stroke-width="1.8" />
+      <!-- Happy closed eyes -->
+      <path d="M -15 -8 Q -11 -13 -7 -8" fill="none" stroke="#5B4234" stroke-width="2" stroke-linecap="round" />
+      <path d="M 7 -8 Q 11 -13 15 -8" fill="none" stroke="#5B4234" stroke-width="2" stroke-linecap="round" />
+      <!-- Nose & cheeks -->
+      <polygon points="-3,-1 3,-1 0,3" fill="#E39EA2" />
+      <path d="M -4 4 Q 0 8 4 4" fill="none" stroke="#6E4C36" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="-18" cy="1" r="5" fill="#F0B5BA" opacity="0.6" />
+      <circle cx="18" cy="1" r="5" fill="#F0B5BA" opacity="0.6" />
+    </g>
+
+    <!-- Woven Wicker Basket (y=742..842) -->
+    <path d="M 466 742 L 614 742 L 598 836 Q 540 848 482 836 Z"
+          fill="url(#basketGrad)" stroke="#936E4D" stroke-width="2.4" stroke-linejoin="round" />
+    <!-- Basket weave texture -->
+    <g stroke="#9B7553" stroke-width="1.4" opacity="0.55">
+      <line x1="471" y1="766" x2="609" y2="766" />
+      <line x1="475" y1="790" x2="605" y2="790" />
+      <line x1="479" y1="814" x2="601" y2="814" />
+      <line x1="504" y1="744" x2="508" y2="838" />
+      <line x1="540" y1="744" x2="540" y2="841" />
+      <line x1="576" y1="744" x2="572" y2="838" />
+    </g>
+    <!-- Basket Rim -->
+    <rect x="458" y="734" width="164" height="16" rx="8" fill="#DFBE9B" stroke="#936E4D" stroke-width="2.2" />
+  </g>
+
+  <!-- 6. Blank Space for Baby Name & Parents (y=870..1130) -->
+  <!-- Subtle leaf sprigs flanking the parents line at y=1085 -->
+  <g transform="translate(540, 1085)" fill="#A9BCA4" stroke="#859A82" stroke-width="1" opacity="0.9">
+    <path d="M -255 0 Q -285 -2 -315 -6" fill="none" stroke="#92A68F" stroke-width="1.6" />
+    <ellipse cx="-268" cy="-7" rx="9" ry="4" transform="rotate(-22 -268 -7)" />
+    <ellipse cx="-272" cy="6" rx="9" ry="4" transform="rotate(18 -272 6)" />
+    <ellipse cx="-294" cy="-8" rx="9" ry="4" transform="rotate(-18 -294 -8)" />
+    <ellipse cx="-298" cy="5" rx="9" ry="4" transform="rotate(16 -298 5)" />
+
+    <g transform="scale(-1, 1)">
+      <path d="M -255 0 Q -285 -2 -315 -6" fill="none" stroke="#92A68F" stroke-width="1.6" />
+      <ellipse cx="-268" cy="-7" rx="9" ry="4" transform="rotate(-22 -268 -7)" />
+      <ellipse cx="-272" cy="6" rx="9" ry="4" transform="rotate(18 -272 6)" />
+      <ellipse cx="-294" cy="-8" rx="9" ry="4" transform="rotate(-18 -294 -8)" />
+      <ellipse cx="-298" cy="5" rx="9" ry="4" transform="rotate(16 -298 5)" />
+    </g>
+  </g>
+
+  <!-- 7. Date Blush Ribbon Banner (Blank inside, centered y=1162..1238) -->
+  <g id="date-ribbon">
+    <!-- Tails -->
+    <path d="M 272 1185 L 218 1200 L 242 1222 L 218 1244 L 290 1228 Z" fill="#DFB5B0" stroke="#BA8D88" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 808 1185 L 862 1200 L 838 1222 L 862 1244 L 790 1228 Z" fill="#DFB5B0" stroke="#BA8D88" stroke-width="2" stroke-linejoin="round" />
+    <!-- Main date ribbon -->
+    <path d="M 272 1170 Q 540 1146 808 1170 L 808 1230 Q 540 1206 272 1230 Z"
+          fill="url(#dateRibbonGrad)" stroke="#BA8D88" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M 288 1178 Q 540 1156 792 1178" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.65" />
+  </g>
+
+  <!-- 8. Bottom Dotted/Dashed QR Frame (y=1332..1812) -->
+  <g id="qr-frame">
+    <rect x="116" y="1332" width="848" height="480" rx="42" fill="#FCF9F4" fill-opacity="0.72" stroke="#C8B4A0" stroke-width="2.4" />
+    <rect x="132" y="1348" width="816" height="448" rx="32" fill="none" stroke="#BFA994" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" />
+
+    <!-- Delicate inner botanical accents along left & right edges of QR frame -->
+    <g fill="#A8BEA3" stroke="#859A82" stroke-width="1" opacity="0.9">
+      <!-- Left top sprig -->
+      <path d="M 164 1465 Q 170 1425 186 1392" fill="none" stroke="#92A68F" stroke-width="1.8" />
+      <ellipse cx="160" cy="1434" rx="8" ry="14" transform="rotate(-25 160 1434)" />
+      <ellipse cx="178" cy="1420" rx="7" ry="13" transform="rotate(30 178 1420)" />
+      <ellipse cx="172" cy="1396" rx="7" ry="12" transform="rotate(-15 172 1396)" />
+      <!-- Left bottom sprig -->
+      <path d="M 164 1695 Q 170 1735 188 1765" fill="none" stroke="#92A68F" stroke-width="1.8" />
+      <ellipse cx="160" cy="1726" rx="8" ry="14" transform="rotate(25 160 1726)" />
+      <ellipse cx="180" cy="1742" rx="7" ry="13" transform="rotate(-30 180 1742)" />
+
+      <!-- Right top sprig -->
+      <path d="M 916 1465 Q 910 1425 894 1392" fill="none" stroke="#92A68F" stroke-width="1.8" />
+      <ellipse cx="920" cy="1434" rx="8" ry="14" transform="rotate(25 920 1434)" />
+      <ellipse cx="902" cy="1420" rx="7" ry="13" transform="rotate(-30 902 1420)" />
+      <ellipse cx="908" cy="1396" rx="7" ry="12" transform="rotate(15 908 1396)" />
+      <!-- Right bottom sprig -->
+      <path d="M 916 1695 Q 910 1735 892 1765" fill="none" stroke="#92A68F" stroke-width="1.8" />
+      <ellipse cx="920" cy="1726" rx="8" ry="14" transform="rotate(-25 920 1726)" />
+      <ellipse cx="900" cy="1742" rx="7" ry="13" transform="rotate(30 900 1742)" />
+    </g>
+
+    <!-- Tiny gold stars inside QR frame edges -->
+    <g fill="#DFBA73" stroke="#C59D53" stroke-width="0.7">
+      <path d="M 172 1560 L 175 1569 L 184 1572 L 175 1575 L 172 1584 L 169 1575 L 160 1572 L 169 1569 Z" />
+      <path d="M 908 1560 L 911 1569 L 920 1572 L 911 1575 L 908 1584 L 905 1575 L 896 1572 L 905 1569 Z" />
+      <circle cx="176" cy="1625" r="3.5" />
+      <circle cx="904" cy="1625" r="3.5" />
+    </g>
+
+    <!-- Tiny leaf sprigs flanking the QR code box -->
+    <g fill="#ADC0A8" stroke="#859A82" stroke-width="1">
+      <path d="M 358 1645 Q 344 1595 348 1545" fill="none" stroke="#92A68F" stroke-width="1.6" />
+      <ellipse cx="342" cy="1618" rx="6" ry="12" transform="rotate(-30 342 1618)" />
+      <ellipse cx="354" cy="1592" rx="6" ry="12" transform="rotate(22 354 1592)" />
+      <ellipse cx="340" cy="1564" rx="6" ry="11" transform="rotate(-24 340 1564)" />
+
+      <path d="M 722 1645 Q 736 1595 732 1545" fill="none" stroke="#92A68F" stroke-width="1.6" />
+      <ellipse cx="738" cy="1618" rx="6" ry="12" transform="rotate(30 738 1618)" />
+      <ellipse cx="726" cy="1592" rx="6" ry="12" transform="rotate(-22 726 1592)" />
+      <ellipse cx="740" cy="1564" rx="6" ry="11" transform="rotate(24 740 1564)" />
+    </g>
+  </g>
+</svg>
