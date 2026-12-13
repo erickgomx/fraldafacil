@@ -1,6 +1,7 @@
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  maskEmailForLog,
   sendGuestGiftConfirmationEmail,
   sendParentGiftReceivedEmail,
   sendWelcomeEventEmail,
@@ -130,5 +131,33 @@ describe('transactional email service', () => {
     assert.ok(!capturedHtmls[0].includes('<script>'));
     assert.ok(capturedHtmls[1].includes('cha-da-clara'));
     assert.ok(!capturedHtmls[1].includes('<img onerror=1>'));
+  });
+
+  it('mascara e-mail (PII) nos logs de envio em produção', async () => {
+    assert.equal(maskEmailForLog('joao.silva@exemplo.com'), 'j***@exemplo.com');
+    assert.equal(maskEmailForLog('invalido'), '***');
+    assert.equal(maskEmailForLog(null), '***');
+
+    process.env.RESEND_API_KEY = 're_test_key';
+    const loggedMessages: string[] = [];
+    const originalLog = console.log;
+    console.log = (...args: unknown[]) => {
+      loggedMessages.push(args.map(String).join(' '));
+    };
+
+    try {
+      global.fetch = (async () => new Response(JSON.stringify({ id: 'email_masked' }), { status: 200 })) as typeof fetch;
+
+      await sendWelcomeEventEmail({
+        to: 'segredo.pii@exemplo.com',
+        parentsName: 'Julia & Leo',
+        slug: 'cha-da-clara',
+      });
+    } finally {
+      console.log = originalLog;
+    }
+
+    assert.ok(loggedMessages.some((m) => m.includes('s***@exemplo.com')));
+    assert.ok(!loggedMessages.some((m) => m.includes('segredo.pii@exemplo.com')));
   });
 });

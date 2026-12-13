@@ -94,6 +94,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Script estático canônico anti-flicker de tema (sem entrada de usuário; hash determinístico)
+const THEME_INIT_SCRIPT =
+  "(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -105,19 +109,7 @@ export default function RootLayout({
         {/* Script síncrono para prevenir Flash of Incorrect Theme (FOIT) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme');
-                  // Inicia sempre no modo claro por padrão; ativa escuro apenas se o usuário tiver escolhido manualmente
-                  if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch (e) {}
-              })();
-            `,
+            __html: THEME_INIT_SCRIPT,
           }}
         />
         <LanguageProvider>{children}</LanguageProvider>

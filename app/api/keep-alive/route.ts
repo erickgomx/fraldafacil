@@ -14,6 +14,14 @@ export async function GET(req: NextRequest) {
   try {
     const cronSecret = process.env.CRON_SECRET;
 
+    // Fail-closed em produção se CRON_SECRET não estiver configurado
+    if (process.env.NODE_ENV === 'production' && (!cronSecret || cronSecret.trim() === '')) {
+      return NextResponse.json(
+        { error: 'CRON_SECRET não configurado no servidor.' },
+        { status: 500 }
+      );
+    }
+
     if (cronSecret && cronSecret.trim() !== '') {
       const authHeader = req.headers.get('authorization') || '';
       const expectedHeader = `Bearer ${cronSecret}`;
@@ -45,9 +53,8 @@ export async function GET(req: NextRequest) {
     );
   } catch (error) {
     console.error('Erro no keep-alive do banco:', error);
-    const message = error instanceof Error ? error.message : 'Erro interno ao consultar o banco de dados.';
     return NextResponse.json(
-      { error: message },
+      { error: 'Erro interno ao consultar o banco de dados.' },
       { status: 500 }
     );
   }

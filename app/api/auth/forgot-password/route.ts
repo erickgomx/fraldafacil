@@ -5,6 +5,9 @@ import { sendPasswordResetEmail } from '@/lib/email';
 
 export const dynamic = 'force-dynamic';
 
+const GENERIC_RECOVERY_MESSAGE =
+  'Se este endereço estiver cadastrado, você receberá um link seguro de recuperação em instantes.';
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -27,7 +30,7 @@ export async function POST(req: NextRequest) {
       // Resposta uniforme contra enumeração de contas de usuários (OWASP Top 10)
       return NextResponse.json({
         success: true,
-        message: 'Se este endereço estiver cadastrado, você receberá um link seguro de recuperação em instantes.',
+        message: GENERIC_RECOVERY_MESSAGE,
       });
     }
 
@@ -59,14 +62,8 @@ export async function POST(req: NextRequest) {
     });
 
     if (!emailResult.success) {
-      return NextResponse.json(
-        {
-          error:
-            emailResult.error ||
-            'Não foi possível enviar o e-mail no momento. Tente novamente em instantes.',
-        },
-        { status: 502 }
-      );
+      // Loga apenas no servidor sem PII e sem expor status 502 ao cliente (evita enumeração)
+      console.error('[Forgot Password] Falha ao enviar e-mail de recuperação de senha.');
     }
 
     let devResetUrl: string | undefined;
@@ -76,7 +73,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Enviamos as instruções e o link seguro de recuperação para o seu e-mail.',
+      message: GENERIC_RECOVERY_MESSAGE,
       ...(devResetUrl ? { devResetUrl } : {}),
     });
   } catch (err) {

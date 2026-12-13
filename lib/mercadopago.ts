@@ -48,6 +48,9 @@ export interface MpPaymentStatusInfo {
   status?: string;
   status_detail?: string;
   external_reference?: string;
+  transactionAmount?: number;
+  currencyId?: string;
+  collectorId?: string;
 }
 
 /** Indica se há um Access Token real do Mercado Pago configurado no servidor. */
@@ -303,33 +306,15 @@ export async function createCardPayment(input: CreateCardInput): Promise<CardPay
   const shouldAttemptSplit = Boolean(input.applicationFee && input.applicationFee > 0);
   const primaryKey = buildIdempotencyKey(input.idempotencyKey);
 
-  let res;
-  let splitApplied = shouldAttemptSplit;
-
-  if (shouldAttemptSplit) {
-    try {
-      res = await executeWithRefresh(true, primaryKey, 'r1');
-    } catch (err: unknown) {
-      if (isMpAuthError(err)) {
-        throw err;
-      }
-      console.warn(
-        '[MP Split Fallback] Tentativa com application_fee no cartão falhou; tentando sem fee com nova chave de idempotência:',
-        extractMpErrorMessage(err)
-      );
-      res = await executeWithRefresh(false, buildIdempotencyKey(primaryKey, 'nosplit'), 'r2');
-      splitApplied = false;
-    }
-  } else {
-    res = await executeWithRefresh(false, primaryKey, 'r1');
-    splitApplied = false;
-  }
+  // Não faz fallback automático sem application_fee com nova chave de idempotência,
+  // evitando risco de dupla cobrança em caso de timeout e perda de comissão da plataforma.
+  const res = await executeWithRefresh(shouldAttemptSplit, primaryKey, 'r1');
 
   return {
     id: String(res.id),
     status: res.status || 'pending',
     statusDetail: res.status_detail || '',
-    splitApplied,
+    splitApplied: shouldAttemptSplit,
   };
 }
 
@@ -470,38 +455,23 @@ export async function createPixPayment(input: CreatePixInput): Promise<PixPaymen
     };
   };
 
-  let lastError: unknown = null;
+  const shouldAttemptSplit = Boolean(input.applicationFee && input.applicationFee > 0);
 
-  // Tentativa 1: Token do vendedor COM application_fee (split nativo)
-  if (input.applicationFee && input.applicationFee > 0) {
-    try {
-      const res = await executePixAttempt(true, buildIdempotencyKey(`pix-${input.orderId}`, 's1'), 'r1');
-      const formatted = await formatPixResult(res, true);
-      if (formatted) return formatted;
-    } catch (err: unknown) {
-      lastError = err;
-      if (isMpAuthError(err)) {
-        throw new Error(`Mercado Pago: ${extractMpErrorMessage(err)}`);
-      }
-      console.warn(
-        '[MP Split Fallback] Tentativa de Pix com application_fee falhou; tentando sem fee com nova chave:',
-        extractMpErrorMessage(err)
-      );
-    }
-  }
-
-  // Tentativa 2: Token do vendedor SEM application_fee (ex: mesma conta da aplicação)
+  // Executa com chave de idempotência determinística sem fallback silencioso sem application_fee
+  // para impedir duplicação de cobranças e evasão de comissão da plataforma.
   try {
-    const res = await executePixAttempt(false, buildIdempotencyKey(`pix-${input.orderId}`, 'ns1'), 'nsr');
-    const formatted = await formatPixResult(res, false);
+    const res = await executePixAttempt(
+      shouldAttemptSplit,
+      buildIdempotencyKey(`pix-${input.orderId}`, 's1'),
+      'r1'
+    );
+    const formatted = await formatPixResult(res, shouldAttemptSplit);
     if (formatted) return formatted;
+    throw new Error('QR Code Pix não retornado pelo Mercado Pago.');
   } catch (err: unknown) {
-    lastError = err;
-    console.warn('Tentativa de Pix direto com token do vendedor falhou:', extractMpErrorMessage(err));
+    const detailedMsg = extractMpErrorMessage(err);
+    throw new Error(`Mercado Pago: ${detailedMsg}`);
   }
-
-  const detailedMsg = extractMpErrorMessage(lastError);
-  throw new Error(`Mercado Pago: ${detailedMsg}`);
 }
 
 /**
@@ -554,6 +524,9 @@ export async function fetchMpPaymentStatus(params: {
       status?: string;
       status_detail?: string;
       external_reference?: string;
+      transaction_amount?: number;
+      currency_id?: string;
+      collector_id?: string | number;
     } | null;
     if (!data?.status) {
       return { statusCode: res.status, payment: null };
@@ -565,6 +538,16 @@ export async function fetchMpPaymentStatus(params: {
         status: data.status,
         status_detail: data.status_detail,
         external_reference: data.external_reference,
+        transactionAmount:
+          typeof data.transaction_amount === 'number' && Number.isFinite(data.transaction_amount)
+            ? data.transaction_amount
+            : undefined,
+        currencyId:
+          typeof data.currency_id === 'string' ? data.currency_id.trim().toUpperCase() : undefined,
+        collectorId:
+          data.collector_id !== undefined && data.collector_id !== null
+            ? String(data.collector_id)
+            : undefined,
       },
     };
   };
@@ -588,6 +571,9 @@ export async function fetchMpPaymentStatus(params: {
         status?: string;
         status_detail?: string;
         external_reference?: string;
+        transaction_amount?: number;
+        currency_id?: string;
+        collector_id?: string | number;
       }>;
     } | null;
     const first = searchData?.results?.[0];
@@ -601,6 +587,16 @@ export async function fetchMpPaymentStatus(params: {
         status: first.status,
         status_detail: first.status_detail,
         external_reference: first.external_reference,
+        transactionAmount:
+          typeof first.transaction_amount === 'number' && Number.isFinite(first.transaction_amount)
+            ? first.transaction_amount
+            : undefined,
+        currencyId:
+          typeof first.currency_id === 'string' ? first.currency_id.trim().toUpperCase() : undefined,
+        collectorId:
+          first.collector_id !== undefined && first.collector_id !== null
+            ? String(first.collector_id)
+            : undefined,
       },
     };
   };

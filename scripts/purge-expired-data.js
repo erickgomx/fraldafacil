@@ -125,9 +125,9 @@ async function main() {
           : order.payerEmail;
         console.log(`  [${idx + 1}] ID: ${order.id}`);
         console.log(`      Data: ${new Date(order.createdAt).toLocaleDateString('pt-BR')}`);
-        console.log(`      CPF Atual: ${order.payerCpf || 'N/A'} -> Mascarado: ${nextCpf}`);
-        console.log(`      E-mail Atual: ${order.payerEmail} -> Mascarado: ${nextEmail}`);
-        console.log(`      Telefone Atual: ${order.payerPhone || 'N/A'} -> Removido (null)`);
+        console.log(`      CPF: ${order.payerCpf ? 'presente' : 'N/A'} -> Mascarado: ${nextCpf}`);
+        console.log(`      E-mail: ${order.payerEmail ? 'presente' : 'N/A'} -> Mascarado: ${nextEmail}`);
+        console.log(`      Telefone: ${order.payerPhone ? 'presente' : 'N/A'} -> Removido (null)`);
       });
       console.log('\n(Execute sem a flag --dry-run para aplicar a anonimização)');
       process.exit(0);

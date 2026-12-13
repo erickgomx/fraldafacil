@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { decodePasswordResetToken, verifyPasswordResetToken, hashPassword } from '@/lib/auth';
+import {
+  decodePasswordResetToken,
+  verifyPasswordResetToken,
+  hashPassword,
+  isPasswordWithinBcryptLimit,
+  MAX_PASSWORD_BYTES,
+} from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +25,13 @@ export async function POST(req: NextRequest) {
     if (!password || typeof password !== 'string' || password.length < 6) {
       return NextResponse.json(
         { error: 'A nova senha deve conter pelo menos 6 caracteres.' },
+        { status: 400 }
+      );
+    }
+
+    if (!isPasswordWithinBcryptLimit(password)) {
+      return NextResponse.json(
+        { error: `A nova senha deve ter no máximo ${MAX_PASSWORD_BYTES} bytes.` },
         { status: 400 }
       );
     }
@@ -68,7 +81,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    console.log(`[Fralda Online] Senha redefinida com sucesso para o usuário: ${user.email}`);
+    console.log('[Fralda Online] Senha redefinida com sucesso.');
 
     return NextResponse.json({
       success: true,

@@ -72,6 +72,17 @@ function sanitizeSubjectSegment(text: string): string {
   return String(text || '').replace(/[\r\n]+/g, ' ').trim();
 }
 
+/** Mascara endereços de e-mail (PII) antes de gravar em logs de produção. */
+export function maskEmailForLog(email: string | null | undefined): string {
+  if (!email || typeof email !== 'string') return '***';
+  const trimmed = email.trim();
+  const atIdx = trimmed.indexOf('@');
+  if (atIdx <= 0 || atIdx === trimmed.length - 1) return '***';
+  const local = trimmed.slice(0, atIdx);
+  const domain = trimmed.slice(atIdx + 1);
+  return `${local[0]}***@${domain}`;
+}
+
 /**
  * Sanitiza strings para interpolação segura em HTML, prevenindo ataques de HTML Injection / Email XSS.
  */
@@ -255,7 +266,9 @@ async function dispatchResendEmail({
           });
 
           if (fallbackResponse.ok) {
-            console.log(`[Fralda Online] E-mail enviado com sucesso via onboarding@resend.dev para: ${to}`);
+            console.log(
+              `[Fralda Online] E-mail enviado com sucesso via onboarding@resend.dev para: ${maskEmailForLog(to)}`
+            );
             return { success: true };
           }
 
@@ -294,7 +307,7 @@ async function dispatchResendEmail({
         };
       }
 
-      console.log(`[Fralda Online] E-mail "${subject}" enviado com sucesso para: ${to}`);
+      console.log(`[Fralda Online] E-mail transacional enviado com sucesso para: ${maskEmailForLog(to)}`);
       return { success: true };
     } catch (err) {
       console.error('Erro de conexão ao enviar e-mail via Resend:', err);

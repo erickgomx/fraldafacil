@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { approveOrder, refundOrChargebackOrder, rejectOrder } from '@/lib/orders';
 import { fetchMpPaymentStatus } from '@/lib/mercadopago';
+import { validateWebhookPaymentForOrder } from '@/lib/validation';
 import { verifyMercadoPagoWebhookSignature } from '@/lib/webhook';
 
 export const dynamic = 'force-dynamic';
@@ -88,9 +89,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (!paymentInfo || !paymentInfo.status) {
+      // Retorna HTTP 500 para permitir retry automático do Mercado Pago em falhas transitórias
       return NextResponse.json(
-        { message: 'Falha ao consultar transação ou credenciais indisponíveis' },
-        { status: 200 }
+        { error: 'Falha ao consultar transação no Mercado Pago.' },
+        { status: 500 }
       );
     }
 
@@ -106,6 +108,32 @@ export async function POST(req: NextRequest) {
     }
 
     if (order) {
+      // Validação anti-fraude obrigatória: vínculo de tenant/evento, mpPaymentId, moeda BRL e valor pago
+      const validation = validateWebhookPaymentForOrder({
+        order: {
+          id: order.id,
+          eventId: order.eventId,
+          amount: order.amount,
+          mpPaymentId: order.mpPaymentId,
+        },
+        sellerEventId: sellerEvent?.id || null,
+        cleanPaymentId,
+        payment: {
+          transactionAmount: paymentInfo.transactionAmount,
+          currencyId: paymentInfo.currencyId,
+        },
+        requireAmountAndCurrency: paymentStatus === 'approved',
+      });
+
+      if (!validation.valid) {
+        console.warn('[Webhook MP] Pagamento rejeitado na validação de integridade:', {
+          orderId: order.id,
+          paymentId: cleanPaymentId,
+          reason: validation.reason,
+        });
+        return NextResponse.json({ received: true, ignored: true });
+      }
+
       // Garante que o mpPaymentId esteja salvo
       if (!order.mpPaymentId) {
         await prisma.order.update({

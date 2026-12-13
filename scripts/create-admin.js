@@ -42,11 +42,16 @@ Exemplos:
   }
 
   const email = args[0].trim().toLowerCase();
-  const password = args[1]?.trim();
+  const password = (process.env.ADMIN_PASSWORD || args[1])?.trim();
   const name = args[2]?.trim() || 'Super Administrador';
 
   if (!email || !email.includes('@')) {
     console.error('❌ Erro: Por favor, informe um endereço de e-mail válido.');
+    process.exit(1);
+  }
+
+  if (password && Buffer.byteLength(password, 'utf8') > 72) {
+    console.error('❌ Erro: A senha deve ter no máximo 72 bytes (limite do bcrypt).');
     process.exit(1);
   }
 
@@ -59,14 +64,21 @@ Exemplos:
       if (existingUser.role === 'ADMIN') {
         console.log(`ℹ️  O usuário "${existingUser.name}" (${existingUser.email}) JÁ É um Administrador (role: ADMIN).`);
         
-        // Se uma nova senha foi passada, atualiza a senha também
+        // Se uma nova senha foi passada, atualiza a senha e revoga sessões antigas
         if (password) {
+          if (password.length < 6) {
+            console.error('❌ Erro: A senha deve ter no mínimo 6 caracteres.');
+            process.exit(1);
+          }
           const hashedPassword = await bcrypt.hash(password, 10);
           await prisma.user.update({
             where: { email },
-            data: { password: hashedPassword },
+            data: {
+              password: hashedPassword,
+              tokenVersion: { increment: 1 },
+            },
           });
-          console.log(`🔑 Senha do administrador atualizada com sucesso!`);
+          console.log(`🔑 Senha do administrador atualizada e sessões anteriores revogadas com sucesso!`);
         }
       } else {
         await prisma.user.update({

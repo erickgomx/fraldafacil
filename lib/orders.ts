@@ -187,12 +187,24 @@ export async function refundOrChargebackOrder(
   newStatus: 'REFUNDED' | 'CHARGED_BACK'
 ): Promise<boolean> {
   return await prisma.$transaction(async (tx) => {
+    const { count } = await tx.order.updateMany({
+      where: {
+        id: orderId,
+        status: { notIn: [newStatus] },
+      },
+      data: {
+        status: newStatus,
+      },
+    });
+
+    if (count === 0) {
+      return false;
+    }
+
     const order = await tx.order.findUnique({
       where: { id: orderId },
       select: {
         id: true,
-        eventId: true,
-        status: true,
         raffleTicketNumber: true,
         event: {
           select: {
@@ -202,20 +214,15 @@ export async function refundOrChargebackOrder(
       },
     });
 
-    if (!order || order.status === newStatus) {
-      return false;
+    if (order && order.raffleTicketNumber !== null && !order.event?.raffleDrawnAt) {
+      await tx.order.update({
+        where: { id: order.id },
+        data: { raffleTicketNumber: null },
+      });
     }
 
-    await tx.order.update({
-      where: { id: order.id },
-      data: {
-        status: newStatus,
-        ...(!order.event?.raffleDrawnAt ? { raffleTicketNumber: null } : {}),
-      },
-    });
-
     await tx.guestMessage.deleteMany({
-      where: { orderId: order.id },
+      where: { orderId },
     });
 
     return true;

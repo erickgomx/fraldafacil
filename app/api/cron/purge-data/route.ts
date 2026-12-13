@@ -6,6 +6,7 @@ export const dynamic = 'force-dynamic';
 
 const BATCH_SIZE = 200;
 const MAX_BATCHES = 5;
+const MIN_RETENTION_DAYS = 30;
 
 function maskCpf(cpf: string | null): string | null {
   if (!cpf) return null;
@@ -64,10 +65,10 @@ async function handlePurge(req: NextRequest) {
       );
     }
 
-    // Parâmetro de dias (padrão: 90 dias)
+    // Parâmetro de dias (padrão: 90 dias, piso mínimo seguro: 30 dias)
     const { searchParams } = new URL(req.url);
     const daysParam = parseInt(searchParams.get('days') || '90', 10);
-    const days = !isNaN(daysParam) && daysParam > 0 ? daysParam : 90;
+    const days = !isNaN(daysParam) && daysParam > 0 ? Math.max(MIN_RETENTION_DAYS, daysParam) : 90;
 
     const cutoffDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 

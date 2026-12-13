@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import prisma from '@/lib/prisma';
-import { hashPassword } from '@/lib/auth';
+import { hashPassword, isPasswordWithinBcryptLimit, MAX_PASSWORD_BYTES } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,9 +47,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!email || !email.includes('@')) {
+    if (!email || typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json(
         { error: 'Por favor, informe um e-mail válido.' },
+        { status: 400 }
+      );
+    }
+
+    if (password !== undefined && typeof password === 'string' && !isPasswordWithinBcryptLimit(password)) {
+      return NextResponse.json(
+        { error: `A senha deve ter no máximo ${MAX_PASSWORD_BYTES} bytes.` },
         { status: 400 }
       );
     }
@@ -61,11 +68,17 @@ export async function POST(req: NextRequest) {
     });
 
     if (existingUser) {
+      const hasNewPassword = typeof password === 'string' && password.length >= 6;
       const updatedUser = await prisma.user.update({
         where: { email: normalizedEmail },
         data: {
           role: 'ADMIN',
-          ...(password && password.length >= 6 ? { password: await hashPassword(password) } : {}),
+          ...(hasNewPassword
+            ? {
+                password: await hashPassword(password),
+                tokenVersion: { increment: 1 },
+              }
+            : {}),
         },
         select: {
           id: true,

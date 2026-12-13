@@ -74,6 +74,188 @@ export function validateImageMagicBytes(buffer: Buffer): MagicBytesValidationRes
   return { valid: false };
 }
 
+/**
+ * Remove segmentos de metadados sensíveis (APP1–APP15: EXIF/GPS/XMP/IPTC e COM)
+ * de buffers JPEG mantendo os marcadores essenciais da imagem intactos.
+ */
+function stripJpegMetadata(buffer: Buffer): Buffer {
+  if (buffer.length < 4 || buffer[0] !== 0xff || buffer[1] !== 0xd8) {
+    return buffer;
+  }
+
+  const chunks: Buffer[] = [buffer.subarray(0, 2)];
+  let offset = 2;
+
+  while (offset < buffer.length) {
+    if (buffer[offset] !== 0xff) {
+      return buffer;
+    }
+
+    // Pula eventuais bytes de preenchimento 0xFF
+    let markerPos = offset;
+    while (markerPos < buffer.length && buffer[markerPos] === 0xff) {
+      markerPos++;
+    }
+    if (markerPos >= buffer.length) {
+      return buffer;
+    }
+
+    const marker = buffer[markerPos];
+    const nextOffset = markerPos + 1;
+
+    // Marcadores sem payload (SOI, EOI, TEM, RST0–RST7)
+    if (
+      marker === 0xd8 ||
+      marker === 0xd9 ||
+      marker === 0x01 ||
+      (marker >= 0xd0 && marker <= 0xd7)
+    ) {
+      chunks.push(buffer.subarray(offset, nextOffset));
+      offset = nextOffset;
+      if (marker === 0xd9) {
+        break;
+      }
+      continue;
+    }
+
+    // SOS (Start of Scan): copia dados comprimidos + EOI até o fim
+    if (marker === 0xda) {
+      chunks.push(buffer.subarray(offset));
+      break;
+    }
+
+    // Marcadores com comprimento de 2 bytes (big-endian, inclui os 2 bytes de tamanho)
+    if (nextOffset + 2 > buffer.length) {
+      return buffer;
+    }
+    const segLen = buffer.readUInt16BE(nextOffset);
+    const segEnd = nextOffset + segLen;
+    if (segLen < 2 || segEnd > buffer.length) {
+      return buffer;
+    }
+
+    // Remove APP1–APP15 (0xE1–0xEF: EXIF, GPS, XMP, etc.) e COM (0xFE: comentários)
+    const isMetadataSegment = (marker >= 0xe1 && marker <= 0xef) || marker === 0xfe;
+    if (!isMetadataSegment) {
+      chunks.push(buffer.subarray(offset, segEnd));
+    }
+
+    offset = segEnd;
+  }
+
+  return Buffer.concat(chunks);
+}
+
+const PNG_METADATA_CHUNKS = new Set(['eXIf', 'tEXt', 'zTXt', 'iTXt']);
+
+/**
+ * Remove chunks de metadados EXIF e texto (`eXIf`, `tEXt`, `zTXt`, `iTXt`)
+ * de buffers PNG mantendo a integridade dos chunks de imagem.
+ */
+function stripPngMetadata(buffer: Buffer): Buffer {
+  if (buffer.length < 8) {
+    return buffer;
+  }
+
+  const chunks: Buffer[] = [buffer.subarray(0, 8)];
+  let offset = 8;
+
+  while (offset < buffer.length) {
+    if (offset + 12 > buffer.length) {
+      return buffer;
+    }
+
+    const dataLength = buffer.readUInt32BE(offset);
+    const chunkType = buffer.subarray(offset + 4, offset + 8).toString('ascii');
+    const chunkEnd = offset + 12 + dataLength;
+
+    if (chunkEnd > buffer.length) {
+      return buffer;
+    }
+
+    if (!PNG_METADATA_CHUNKS.has(chunkType)) {
+      chunks.push(buffer.subarray(offset, chunkEnd));
+    }
+
+    offset = chunkEnd;
+    if (chunkType === 'IEND') {
+      break;
+    }
+  }
+
+  return Buffer.concat(chunks);
+}
+
+const WEBP_METADATA_CHUNKS = new Set(['EXIF', 'XMP ']);
+
+/**
+ * Remove chunks `EXIF` e `XMP ` de containers WebP (RIFF), atualizando flags VP8X
+ * e o tamanho total no cabeçalho RIFF.
+ */
+function stripWebpMetadata(buffer: Buffer): Buffer {
+  if (
+    buffer.length < 12 ||
+    buffer.subarray(0, 4).toString('ascii') !== 'RIFF' ||
+    buffer.subarray(8, 12).toString('ascii') !== 'WEBP'
+  ) {
+    return buffer;
+  }
+
+  const keptChunks: Buffer[] = [];
+  let offset = 12;
+  let strippedAny = false;
+
+  while (offset + 8 <= buffer.length) {
+    const fourCC = buffer.subarray(offset, offset + 4).toString('ascii');
+    const chunkSize = buffer.readUInt32LE(offset + 4);
+    const paddedSize = chunkSize + (chunkSize % 2);
+    const chunkEnd = offset + 8 + paddedSize;
+
+    if (chunkEnd > buffer.length) {
+      return buffer;
+    }
+
+    if (WEBP_METADATA_CHUNKS.has(fourCC)) {
+      strippedAny = true;
+    } else if (fourCC === 'VP8X' && chunkSize >= 1) {
+      const vp8xCopy = Buffer.from(buffer.subarray(offset, chunkEnd));
+      // Limpa bits de EXIF (0x08) e XMP (0x04) no byte de flags do VP8X
+      vp8xCopy[8] = vp8xCopy[8] & ~(0x08 | 0x04);
+      keptChunks.push(vp8xCopy);
+    } else {
+      keptChunks.push(buffer.subarray(offset, chunkEnd));
+    }
+
+    offset = chunkEnd;
+  }
+
+  if (!strippedAny) {
+    return buffer;
+  }
+
+  const body = Buffer.concat(keptChunks);
+  const header = Buffer.alloc(12);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(4 + body.length, 4);
+  header.write('WEBP', 8, 'ascii');
+  return Buffer.concat([header, body]);
+}
+
+/**
+ * Remove metadados sensíveis (EXIF/GPS/XMP/comentários) de imagens JPG, PNG ou WebP
+ * sem dependências nativas externas.
+ */
+export function stripImageMetadata(
+  buffer: Buffer,
+  mimeType: 'image/jpeg' | 'image/png' | 'image/webp'
+): Buffer {
+  if (!buffer || buffer.length === 0) return buffer;
+  if (mimeType === 'image/jpeg') return stripJpegMetadata(buffer);
+  if (mimeType === 'image/png') return stripPngMetadata(buffer);
+  if (mimeType === 'image/webp') return stripWebpMetadata(buffer);
+  return buffer;
+}
+
 export async function uploadCoverToSupabase(params: {
   eventId: string;
   buffer: Buffer;
@@ -131,11 +313,12 @@ export async function deleteCoverFromSupabaseByUrl(
   if (!objectPath) return;
 
   try {
-    const encodedPath = objectPath
-      .split('/')
-      .filter(Boolean)
-      .map((seg) => encodeURIComponent(seg))
-      .join('/');
+    const segments = objectPath.split('/').filter(Boolean);
+    if (segments.some((seg) => seg === '.' || seg === '..')) {
+      return;
+    }
+
+    const encodedPath = segments.map((seg) => encodeURIComponent(seg)).join('/');
 
     await fetch(
       `${config.url}/storage/v1/object/${encodeURIComponent(config.bucket)}/${encodedPath}`,

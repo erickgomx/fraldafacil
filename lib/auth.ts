@@ -7,9 +7,17 @@
  */
 
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 import prisma from '@/lib/prisma';
+
+// Limite máximo em bytes suportado pelo algoritmo bcrypt (evita truncamento silencioso)
+export const MAX_PASSWORD_BYTES = 72;
+
+export function isPasswordWithinBcryptLimit(password: string): boolean {
+  return Buffer.byteLength(password, 'utf8') <= MAX_PASSWORD_BYTES;
+}
 
 // Lista de senhas/chaves fracas conhecidas que são bloqueadas em produção para garantir a segurança dos usuários
 const FORBIDDEN_SECRETS = [
@@ -20,6 +28,9 @@ const FORBIDDEN_SECRETS = [
   'fralda-facil-prod-fallback-secret-key-32chars!',
   'fralda-facil-dev-secret-key-must-be-changed-in-prod-32chars!',
   'gere_um_segredo_criptografico_forte_com_openssl_rand_hex_32',
+  'gere_um_segredo_jwt_exclusivo_com_openssl_rand_hex_32',
+  'gere_uma_chave_setup_exclusiva_com_openssl_rand_hex_32',
+  'gere_uma_chave_aes_exclusiva_com_openssl_rand_hex_32',
 ];
 
 // Carrega e valida o segredo do JWT. Em ambiente de produção, exige um segredo forte com no mínimo 32 caracteres
@@ -48,29 +59,44 @@ export interface TokenPayload {
   email: string;
   role?: string;
   tokenVersion?: number;
+  purpose?: 'session';
 }
 
 // Estrutura do estado temporário usado na autorização OAuth do Mercado Pago
 export interface OAuthStatePayload {
   eventId: string;
   userId: string;
+  purpose?: 'oauth_state';
 }
 
 /**
  * Assina o token de estado temporário para o fluxo de autorização OAuth do Mercado Pago.
- * Tem validade de 15 minutos para evitar ataques de repetição ou falsificação de requisição (CSRF).
+ * Tem validade de 15 minutos e claim purpose='oauth_state' para evitar confusão de tipo e CSRF.
  */
-export function signOAuthState(payload: OAuthStatePayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: '15m' });
+export function signOAuthState(payload: Omit<OAuthStatePayload, 'purpose'>): string {
+  return jwt.sign(
+    { eventId: payload.eventId, userId: payload.userId, purpose: 'oauth_state' as const },
+    JWT_SECRET,
+    { expiresIn: '15m' }
+  );
 }
 
 /**
  * Valida o estado OAuth retornado pelo Mercado Pago no callback.
- * Retorna os dados se a assinatura for válida ou null caso tenha expirado ou sido adulterada.
+ * Retorna os dados se a assinatura e o purpose='oauth_state' forem válidos.
  */
 export function verifyOAuthState(token: string): OAuthStatePayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as OAuthStatePayload;
+    const decoded = jwt.verify(token, JWT_SECRET) as OAuthStatePayload;
+    if (
+      !decoded ||
+      decoded.purpose !== 'oauth_state' ||
+      typeof decoded.eventId !== 'string' ||
+      typeof decoded.userId !== 'string'
+    ) {
+      return null;
+    }
+    return decoded;
   } catch {
     return null;
   }
@@ -91,18 +117,27 @@ export async function comparePassword(password: string, hash: string): Promise<b
 }
 
 /**
- * Emite um token JWT de sessão autenticada com validade de 7 dias para o usuário logado.
+ * Emite um token JWT de sessão autenticada com validade de 7 dias e claim purpose='session'.
  */
 export function signJwt(payload: TokenPayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign({ ...payload, purpose: 'session' as const }, JWT_SECRET, { expiresIn: '7d' });
 }
 
 /**
- * Valida a integridade e a assinatura de um JWT emitido pela plataforma.
+ * Valida a integridade, a assinatura e o purpose='session' de um JWT emitido pela plataforma.
  */
 export function verifyJwt(token: string): TokenPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as TokenPayload;
+    const decoded = jwt.verify(token, JWT_SECRET) as TokenPayload;
+    if (
+      !decoded ||
+      decoded.purpose !== 'session' ||
+      typeof decoded.userId !== 'string' ||
+      decoded.userId.length === 0
+    ) {
+      return null;
+    }
+    return decoded;
   } catch {
     return null;
   }
@@ -110,26 +145,30 @@ export function verifyJwt(token: string): TokenPayload | null {
 
 /**
  * Recupera e valida a sessão do usuário atual a partir dos cookies HTTP da requisição.
- * Se o token possuir controle de versão (tokenVersion), checa no banco de dados se a sessão ainda é válida,
- * permitindo revogação instantânea de sessões quando a senha é trocada.
+ * Exige estritamente purpose='session' e tokenVersion numérico válido contra o banco,
+ * garantindo revogação instantânea e impedindo confusão de tipo com tokens OAuth/reset.
  */
 export async function getSession(): Promise<TokenPayload | null> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const token = cookieStore.get(COOKIE_NAME)?.value;
     if (!token) return null;
     const payload = verifyJwt(token);
-    if (!payload || !payload.userId) return null;
+    if (
+      !payload ||
+      !payload.userId ||
+      payload.purpose !== 'session' ||
+      typeof payload.tokenVersion !== 'number'
+    ) {
+      return null;
+    }
 
-    // Se o token contém tokenVersion, valida contra o banco para garantir que a sessão não foi revogada
-    if (typeof payload.tokenVersion === 'number') {
-      const user = await prisma.user.findUnique({
-        where: { id: payload.userId },
-        select: { tokenVersion: true },
-      });
-      if (!user || user.tokenVersion !== payload.tokenVersion) {
-        return null;
-      }
+    const user = await prisma.user.findUnique({
+      where: { id: payload.userId },
+      select: { tokenVersion: true },
+    });
+    if (!user || user.tokenVersion !== payload.tokenVersion) {
+      return null;
     }
 
     return payload;
@@ -198,10 +237,11 @@ export interface PasswordResetPayload {
   userId: string;
   email: string;
   pwdStamp: string;
+  purpose?: 'password_reset';
 }
 
 /**
- * Gera um token de redefinição de senha com validade de 1 hora.
+ * Gera um token de redefinição de senha com validade de 1 hora e claim purpose='password_reset'.
  * O stamp dos últimos 10 caracteres do hash garante que o token seja de uso único
  * e seja automaticamente invalidado assim que a senha for alterada.
  */
@@ -212,18 +252,31 @@ export function signPasswordResetToken(payload: {
 }): string {
   const pwdStamp = payload.currentPasswordHash.slice(-10);
   return jwt.sign(
-    { userId: payload.userId, email: payload.email, pwdStamp },
+    {
+      userId: payload.userId,
+      email: payload.email,
+      pwdStamp,
+      purpose: 'password_reset' as const,
+    },
     JWT_SECRET,
     { expiresIn: '1h' }
   );
 }
 
 /**
- * Decodifica o token para identificar o usuário sem validar a assinatura do stamp ainda.
+ * Decodifica o token para identificar o usuário exigindo purpose='password_reset'.
  */
 export function decodePasswordResetToken(token: string): PasswordResetPayload | null {
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as PasswordResetPayload;
+    if (
+      !decoded ||
+      decoded.purpose !== 'password_reset' ||
+      typeof decoded.userId !== 'string' ||
+      typeof decoded.pwdStamp !== 'string'
+    ) {
+      return null;
+    }
     return decoded;
   } catch {
     return null;
@@ -231,7 +284,7 @@ export function decodePasswordResetToken(token: string): PasswordResetPayload | 
 }
 
 /**
- * Valida o token e confirma que a senha não foi alterada após a emissão do token.
+ * Valida o token (purpose='password_reset') e confirma em tempo constante que a senha não foi alterada após a emissão.
  */
 export function verifyPasswordResetToken(
   token: string,
@@ -239,8 +292,19 @@ export function verifyPasswordResetToken(
 ): { userId: string; email: string } | null {
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as PasswordResetPayload;
+    if (
+      !decoded ||
+      decoded.purpose !== 'password_reset' ||
+      typeof decoded.userId !== 'string' ||
+      typeof decoded.email !== 'string' ||
+      typeof decoded.pwdStamp !== 'string'
+    ) {
+      return null;
+    }
     const expectedStamp = currentPasswordHash.slice(-10);
-    if (decoded.pwdStamp !== expectedStamp) {
+    const bufDecoded = Buffer.from(decoded.pwdStamp, 'utf8');
+    const bufExpected = Buffer.from(expectedStamp, 'utf8');
+    if (bufDecoded.length !== bufExpected.length || !crypto.timingSafeEqual(bufDecoded, bufExpected)) {
       return null;
     }
     return { userId: decoded.userId, email: decoded.email };

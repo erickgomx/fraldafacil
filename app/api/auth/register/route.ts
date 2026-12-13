@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { hashPassword, signJwt, AUTH_COOKIE_NAME, sanitizeEventPayload } from '@/lib/auth';
+import {
+  hashPassword,
+  signJwt,
+  AUTH_COOKIE_NAME,
+  sanitizeEventPayload,
+  isPasswordWithinBcryptLimit,
+  MAX_PASSWORD_BYTES,
+} from '@/lib/auth';
 import {
   DEFAULT_GIFT_ITEMS,
   DEFAULT_STORY_MESSAGES,
@@ -35,7 +42,16 @@ export async function POST(req: NextRequest) {
       eventDate,
     } = body;
 
-    if (!name || !email || !password || !rawSlug) {
+    if (
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      typeof rawSlug !== 'string' ||
+      !name.trim() ||
+      !email.trim() ||
+      !password ||
+      !rawSlug.trim()
+    ) {
       return NextResponse.json(
         { error: 'Por favor, preencha todos os campos obrigatórios.' },
         { status: 400 }
@@ -45,6 +61,13 @@ export async function POST(req: NextRequest) {
     if (password.length < 6) {
       return NextResponse.json(
         { error: 'A senha deve conter no mínimo 6 caracteres.' },
+        { status: 400 }
+      );
+    }
+
+    if (!isPasswordWithinBcryptLimit(password)) {
+      return NextResponse.json(
+        { error: `A senha deve ter no máximo ${MAX_PASSWORD_BYTES} bytes.` },
         { status: 400 }
       );
     }

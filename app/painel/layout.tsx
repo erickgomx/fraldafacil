@@ -16,10 +16,17 @@ export default async function PainelLayout({
 
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    include: {
+    select: {
+      name: true,
+      email: true,
       events: {
         orderBy: { createdAt: 'desc' },
         take: 1,
+        select: {
+          slug: true,
+          babyName: true,
+          parentsNames: true,
+        },
       },
     },
   });

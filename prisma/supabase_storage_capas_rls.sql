@@ -6,8 +6,11 @@
 -- 2. Cole todo este script e clique em "Run"
 --
 -- Arquitetura de segurança:
--- - Leitura pública (SELECT) liberada para visitantes exibirem a foto de capa
---   e cards OpenGraph no WhatsApp.
+-- - Bucket com `public = true` permite leitura direta por URL conhecida
+--   (`/storage/v1/object/public/capas/...`) para exibir a capa e cards OpenGraph.
+-- - NÃO concedemos SELECT em `storage.objects` para `public`/`anon`, bloqueando
+--   a API de listagem (`POST /storage/v1/object/list/capas`) e impedindo a
+--   enumeração de `eventId`s e fotos de capa de outros usuários.
 -- - Escrita, atualização e exclusão (INSERT/UPDATE/DELETE) restritas à role
 --   `service_role` (usada exclusivamente pelo servidor Next.js autenticado),
 --   bloqueando uploads anônimos diretos de terceiros no bucket.
@@ -27,12 +30,8 @@ SET
   file_size_limit = 3145728,
   allowed_mime_types = ARRAY['image/jpeg', 'image/png', 'image/webp'];
 
+-- Remove política permissiva legada que permitia listar objetos do bucket
 DROP POLICY IF EXISTS "Public read access for capas" ON storage.objects;
-CREATE POLICY "Public read access for capas"
-  ON storage.objects
-  FOR SELECT
-  TO public
-  USING (bucket_id = 'capas');
 
 DROP POLICY IF EXISTS "Service role insert for capas" ON storage.objects;
 CREATE POLICY "Service role insert for capas"

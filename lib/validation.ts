@@ -202,3 +202,105 @@ export function formatEventDateBR(date: string | Date): string {
     timeZone: 'UTC',
   }).format(d);
 }
+
+// ---------------------------------------------------------------------------
+// Limites e validações estritas para Checkout, Enquete e Webhook MP
+// ---------------------------------------------------------------------------
+
+export const MIN_ORDER_AMOUNT = 1;
+export const MAX_ORDER_AMOUNT = 50000;
+export const MAX_PAYER_NAME_LENGTH = 120;
+export const MAX_PAYER_EMAIL_LENGTH = 254;
+export const MAX_PAYER_PHONE_LENGTH = 30;
+export const MAX_PAYER_MESSAGE_LENGTH = 1000;
+export const MAX_VOTER_NAME_LENGTH = 100;
+export const MAX_ID_LENGTH = 100;
+
+/** Valida se o valor monetário do pedido é finito e está dentro da faixa permitida (R$ 1 a R$ 50.000). */
+export function isValidOrderAmount(value: unknown): boolean {
+  if (typeof value !== 'number' && typeof value !== 'string') return false;
+  if (typeof value === 'string' && value.trim() === '') return false;
+  const num = Number(value);
+  return Number.isFinite(num) && num >= MIN_ORDER_AMOUNT && num <= MAX_ORDER_AMOUNT;
+}
+
+/** Valida que um campo opcional é string (se fornecido) e respeita o comprimento máximo após trim. */
+export function parseOptionalString(
+  value: unknown,
+  maxLength: number
+): { valid: true; value: string } | { valid: false; error: 'type' | 'length' } {
+  if (value === undefined || value === null) {
+    return { valid: true, value: '' };
+  }
+  if (typeof value !== 'string') {
+    return { valid: false, error: 'type' };
+  }
+  const trimmed = value.trim();
+  if (trimmed.length > maxLength) {
+    return { valid: false, error: 'length' };
+  }
+  return { valid: true, value: trimmed };
+}
+
+export interface WebhookPaymentValidationInput {
+  order: {
+    id: string;
+    eventId: string;
+    amount: number;
+    mpPaymentId: string | null;
+  };
+  sellerEventId: string | null;
+  cleanPaymentId: string;
+  payment: {
+    transactionAmount?: number;
+    currencyId?: string;
+  };
+  requireAmountAndCurrency?: boolean;
+}
+
+export type WebhookPaymentValidationResult =
+  | { valid: true }
+  | {
+      valid: false;
+      reason:
+        | 'cross_tenant_event_mismatch'
+        | 'payment_id_mismatch'
+        | 'invalid_currency'
+        | 'amount_mismatch';
+    };
+
+/**
+ * Garante vínculo estrito entre pagamento consultado no Mercado Pago e pedido interno:
+ * - Impede aprovação cross-tenant (`order.eventId === sellerEventId`)
+ * - Impede sobrescrita de `mpPaymentId` já vinculado a outra transação
+ * - Valida moeda BRL e correspondência do valor pago com `order.amount` (tolerância R$ 0,01)
+ */
+export function validateWebhookPaymentForOrder(
+  input: WebhookPaymentValidationInput
+): WebhookPaymentValidationResult {
+  if (!input.sellerEventId || input.order.eventId !== input.sellerEventId) {
+    return { valid: false, reason: 'cross_tenant_event_mismatch' };
+  }
+
+  if (input.order.mpPaymentId && input.order.mpPaymentId !== input.cleanPaymentId) {
+    return { valid: false, reason: 'payment_id_mismatch' };
+  }
+
+  if (input.requireAmountAndCurrency) {
+    const currency = (input.payment.currencyId || '').trim().toUpperCase();
+    if (currency !== 'BRL') {
+      return { valid: false, reason: 'invalid_currency' };
+    }
+
+    const paidAmount = input.payment.transactionAmount;
+    if (
+      typeof paidAmount !== 'number' ||
+      !Number.isFinite(paidAmount) ||
+      Math.abs(paidAmount - input.order.amount) > 0.01
+    ) {
+      return { valid: false, reason: 'amount_mismatch' };
+    }
+  }
+
+  return { valid: true };
+}

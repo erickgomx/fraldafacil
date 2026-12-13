@@ -22,10 +22,29 @@ export default async function PainelPage() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    include: {
+    select: {
+      id: true,
       events: {
         orderBy: { createdAt: 'desc' },
         take: 1,
+        select: {
+          id: true,
+          slug: true,
+          eventType: true,
+          babyName: true,
+          boyName: true,
+          girlName: true,
+          parentsNames: true,
+          revealedGender: true,
+          pixKey: true,
+          mpConnected: true,
+          feePayer: true,
+          raffleEnabled: true,
+          rafflePrize: true,
+          raffleWinnerName: true,
+          raffleWinnerTicket: true,
+          raffleDrawnAt: true,
+        },
       },
     },
   });
@@ -34,10 +53,21 @@ export default async function PainelPage() {
 
   const event = user.events[0];
 
-  // Pedidos aprovados com nome do item escolhido
+  // Pedidos aprovados com nome do item escolhido (projeção mínima sem CPF/e-mail)
   const approvedOrders = await prisma.order.findMany({
     where: { eventId: event.id, status: 'APPROVED' },
-    include: {
+    select: {
+      id: true,
+      amount: true,
+      netAmount: true,
+      platformFee: true,
+      paymentMethod: true,
+      payerName: true,
+      payerPhone: true,
+      pollGuess: true,
+      raffleTicketNumber: true,
+      createdAt: true,
+      payerMessage: true,
       giftItem: {
         select: { title: true },
       },

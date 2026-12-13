@@ -2,13 +2,30 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { createPixPayment } from '@/lib/mercadopago';
 import { calculatePaymentFees } from '@/lib/fees';
-import { cleanDigits, isValidCpf, isValidEmail } from '@/lib/validation';
+import { rejectOrder } from '@/lib/orders';
+import {
+  cleanDigits,
+  isValidCpf,
+  isValidEmail,
+  isValidOrderAmount,
+  MAX_ID_LENGTH,
+  MAX_ORDER_AMOUNT,
+  MAX_PAYER_EMAIL_LENGTH,
+  MAX_PAYER_MESSAGE_LENGTH,
+  MAX_PAYER_NAME_LENGTH,
+  MAX_PAYER_PHONE_LENGTH,
+  parseOptionalString,
+} from '@/lib/validation';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const rawBody = await req.json().catch(() => null);
+    if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+      return NextResponse.json({ error: 'Payload inválido.' }, { status: 400 });
+    }
+
     const {
       eventId,
       giftItemId,
@@ -19,16 +36,74 @@ export async function POST(req: NextRequest) {
       payerCpf,
       payerMessage,
       pollGuess,
-    } = body;
+    } = rawBody as Record<string, unknown>;
 
-    if (!eventId || !amount) {
+    if (typeof eventId !== 'string' || eventId.trim() === '' || eventId.trim().length > MAX_ID_LENGTH) {
       return NextResponse.json(
-        { error: 'Por favor, informe o evento e o valor do presente.' },
+        { error: 'Por favor, informe um evento válido.' },
+        { status: 400 }
+      );
+    }
+    const cleanEventId = eventId.trim();
+
+    if (
+      giftItemId !== undefined &&
+      giftItemId !== null &&
+      giftItemId !== '' &&
+      (typeof giftItemId !== 'string' || giftItemId.trim().length > MAX_ID_LENGTH)
+    ) {
+      return NextResponse.json({ error: 'Identificador de presente inválido.' }, { status: 400 });
+    }
+    const cleanGiftItemId = typeof giftItemId === 'string' && giftItemId.trim() !== '' ? giftItemId.trim() : null;
+
+    if (!cleanGiftItemId && !isValidOrderAmount(amount)) {
+      return NextResponse.json(
+        { error: `O valor do presente deve estar entre R$ 1,00 e R$ ${MAX_ORDER_AMOUNT.toLocaleString('pt-BR')},00.` },
         { status: 400 }
       );
     }
 
-    const trimmedEmail = payerEmail?.trim() || '';
+    const parsedName = parseOptionalString(payerName, MAX_PAYER_NAME_LENGTH);
+    if (!parsedName.valid) {
+      return NextResponse.json(
+        { error: `O nome deve ser um texto de até ${MAX_PAYER_NAME_LENGTH} caracteres.` },
+        { status: 400 }
+      );
+    }
+
+    const parsedEmail = parseOptionalString(payerEmail, MAX_PAYER_EMAIL_LENGTH);
+    if (!parsedEmail.valid) {
+      return NextResponse.json(
+        { error: 'Por favor, informe um endereço de e-mail válido.' },
+        { status: 400 }
+      );
+    }
+
+    const parsedPhone = parseOptionalString(payerPhone, MAX_PAYER_PHONE_LENGTH);
+    if (!parsedPhone.valid) {
+      return NextResponse.json(
+        { error: 'Por favor, informe um telefone válido.' },
+        { status: 400 }
+      );
+    }
+
+    const parsedCpf = parseOptionalString(payerCpf, 20);
+    if (!parsedCpf.valid) {
+      return NextResponse.json(
+        { error: 'Por favor, informe um CPF válido.' },
+        { status: 400 }
+      );
+    }
+
+    const parsedMessage = parseOptionalString(payerMessage, MAX_PAYER_MESSAGE_LENGTH);
+    if (!parsedMessage.valid) {
+      return NextResponse.json(
+        { error: `A mensagem deve ter no máximo ${MAX_PAYER_MESSAGE_LENGTH} caracteres.` },
+        { status: 400 }
+      );
+    }
+
+    const trimmedEmail = parsedEmail.value;
     if (trimmedEmail && !isValidEmail(trimmedEmail)) {
       return NextResponse.json(
         { error: 'Por favor, informe um endereço de e-mail válido.' },
@@ -37,7 +112,7 @@ export async function POST(req: NextRequest) {
     }
 
     // CPF opcional: valida apenas se o convidado optar por informar
-    const digitsCpf = cleanDigits(payerCpf);
+    const digitsCpf = cleanDigits(parsedCpf.value);
     if (digitsCpf && !isValidCpf(digitsCpf)) {
       return NextResponse.json(
         { error: 'Por favor, informe um CPF válido.' },
@@ -45,20 +120,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const resolvedPayerName = payerName?.trim() || 'Convidado Anônimo';
+    const resolvedPayerName = parsedName.value || 'Convidado Anônimo';
     const resolvedPayerEmail = (trimmedEmail || 'convidado@fralda.online').toLowerCase();
 
-    const numAmount = Number(amount);
-    if (isNaN(numAmount) || numAmount < 1) {
-      return NextResponse.json(
-        { error: 'O valor mínimo para presentear é de R$ 1,00.' },
-        { status: 400 }
-      );
-    }
+    const numAmount = cleanGiftItemId ? 0 : Math.round(Number(amount) * 100) / 100;
 
     // Verifica se o evento existe
     const event = await prisma.event.findUnique({
-      where: { id: eventId },
+      where: { id: cleanEventId },
       include: { user: true },
     });
 
@@ -79,10 +148,10 @@ export async function POST(req: NextRequest) {
     // Se o sorteio estiver ativo, exige identificação mínima (nome + e-mail ou WhatsApp)
     const isRaffleActive = Boolean(event.raffleEnabled && !event.raffleDrawnAt);
     if (isRaffleActive) {
-      const trimmedName = payerName?.trim() || '';
+      const trimmedName = parsedName.value;
       const hasValidName =
         trimmedName.length >= 2 && trimmedName.toLowerCase() !== 'convidado anônimo';
-      const cleanPhoneDigits = cleanDigits(payerPhone);
+      const cleanPhoneDigits = cleanDigits(parsedPhone.value);
       const hasValidContact =
         (trimmedEmail !== '' && isValidEmail(trimmedEmail)) || cleanPhoneDigits.length >= 10;
 
@@ -103,11 +172,11 @@ export async function POST(req: NextRequest) {
     let giftTitle = 'Presente em Dinheiro';
     let basePresentAmount = numAmount;
     let validGiftId: string | null = null;
-    if (giftItemId) {
+    if (cleanGiftItemId) {
       const gift = await prisma.giftItem.findUnique({
-        where: { id: giftItemId },
+        where: { id: cleanGiftItemId },
       });
-      if (!gift || gift.eventId !== eventId || !gift.active) {
+      if (!gift || gift.eventId !== cleanEventId || !gift.active) {
         return NextResponse.json({ error: 'Presente indisponível.' }, { status: 400 });
       }
       giftTitle = gift.title;
@@ -126,7 +195,7 @@ export async function POST(req: NextRequest) {
     // 1. Cria a Order no banco de dados com status PENDING
     const order = await prisma.order.create({
       data: {
-        eventId,
+        eventId: cleanEventId,
         giftItemId: validGiftId,
         amount: feeCalc.chargeAmount,
         netAmount: feeCalc.parentsNetAmount,
@@ -136,9 +205,9 @@ export async function POST(req: NextRequest) {
         feePayer: feeCalc.feePayer,
         payerName: resolvedPayerName,
         payerEmail: resolvedPayerEmail,
-        payerPhone: payerPhone?.trim() || null,
+        payerPhone: parsedPhone.value || null,
         payerCpf: digitsCpf || null,
-        payerMessage: payerMessage?.trim() || null,
+        payerMessage: parsedMessage.value || null,
         pollGuess: allowPollGuess && (pollGuess === 'BOY' || pollGuess === 'GIRL') ? pollGuess : null,
         paymentMethod: 'PIX',
         status: 'PENDING',
@@ -146,34 +215,30 @@ export async function POST(req: NextRequest) {
     });
 
     // 2. Gera o Pix no Mercado Pago com Split Oficial via application_fee
-    const pixData = await createPixPayment({
-      orderId: order.id,
-      eventId: event.id,
-      amount: feeCalc.chargeAmount,
-      description: `${giftTitle} - ${event.parentsNames}`,
-      payerEmail: order.payerEmail,
-      payerName: order.payerName,
-      payerCpf: digitsCpf || null,
-      sellerAccessToken: event.mpAccessToken || null,
-      sellerRefreshToken: event.mpRefreshToken || null,
-      applicationFee: feeCalc.platformFee,
-    });
+    let pixData;
+    try {
+      pixData = await createPixPayment({
+        orderId: order.id,
+        eventId: event.id,
+        amount: feeCalc.chargeAmount,
+        description: `${giftTitle} - ${event.parentsNames}`,
+        payerEmail: order.payerEmail,
+        payerName: order.payerName,
+        payerCpf: digitsCpf || null,
+        sellerAccessToken: event.mpAccessToken || null,
+        sellerRefreshToken: event.mpRefreshToken || null,
+        applicationFee: feeCalc.platformFee,
+      });
+    } catch (mpErr) {
+      await rejectOrder(order.id);
+      throw mpErr;
+    }
 
-    // 3. Atualiza o pedido com o ID da transação e integridade contábil do split efetivo
+    // 3. Atualiza o pedido com o ID da transação
     await prisma.order.update({
       where: { id: order.id },
       data: {
         mpPaymentId: pixData.id,
-        ...(!pixData.splitApplied
-          ? {
-              platformFee: 0,
-              feeAmount: feeCalc.gatewayFee,
-              netAmount: Math.max(
-                0,
-                Math.round((feeCalc.chargeAmount - feeCalc.gatewayFee) * 100) / 100
-              ),
-            }
-          : {}),
       },
     });
 

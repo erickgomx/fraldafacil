@@ -13,6 +13,14 @@ const isProd = process.env.NODE_ENV === 'production';
 
 // Em desenvolvimento (localhost), não forçamos HTTPS (upgrade-insecure-requests)
 // e liberamos conexões WebSocket (ws: wss:) para o Hot Reload do Next.js funcionar suavemente.
+//
+// Nota sobre 'unsafe-inline' em script-src:
+// Como a CSP é definida estaticamente em next.config.mjs (sem nonce dinâmico por requisição),
+// o Next.js 14 App Router injeta scripts inline de hidratação (`self.__next_f.push(...)`)
+// além do script estático de tema em `app/layout.tsx`. Em CSP Level 2/3, incluir um hash
+// `'sha256-...'` junto com `'unsafe-inline'` faz navegadores modernos ignorarem `'unsafe-inline'`
+// e quebrarem a hidratação do App Router. Para remover `'unsafe-inline'` no futuro, migre a
+// emissão da CSP para `middleware.ts` com `nonce` criptográfico por requisição.
 const cspDirectives = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://sdk.mercadopago.com https://http2.mlstatic.com https://secure.mlstatic.com https://*.mercadopago.com https://*.mercadolibre.com ${isProd ? '' : "'unsafe-eval'"}`,
@@ -25,7 +33,7 @@ const cspDirectives = [
   "base-uri 'self'",
   "form-action 'self' https://auth.mercadopago.com.br",
   "frame-ancestors 'none'",
-  ...(isProd ? ['block-all-mixed-content', 'upgrade-insecure-requests'] : []),
+  ...(isProd ? ['upgrade-insecure-requests'] : []),
 ];
 
 const cspHeader = cspDirectives.join('; ').replace(/\s{2,}/g, ' ').trim();
@@ -50,6 +58,10 @@ const baseHeaders = [
   {
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=()',
+  },
+  {
+    key: 'Cross-Origin-Opener-Policy',
+    value: 'same-origin-allow-popups',
   },
 ];
 

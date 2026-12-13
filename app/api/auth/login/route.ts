@@ -1,18 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { comparePassword, signJwt, AUTH_COOKIE_NAME, sanitizeEventPayload } from '@/lib/auth';
+import {
+  comparePassword,
+  signJwt,
+  AUTH_COOKIE_NAME,
+  sanitizeEventPayload,
+  isPasswordWithinBcryptLimit,
+} from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
+
+// Hash bcrypt válido (10 rounds) usado para mitigar timing attack quando o e-mail não existe
+const DUMMY_PASSWORD_HASH = '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { email, password } = body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return NextResponse.json(
         { error: 'Por favor, informe e-mail e senha.' },
         { status: 400 }
+      );
+    }
+
+    if (!isPasswordWithinBcryptLimit(password)) {
+      return NextResponse.json(
+        { error: 'E-mail ou senha inválidos.' },
+        { status: 401 }
       );
     }
 
@@ -29,6 +45,8 @@ export async function POST(req: NextRequest) {
     });
 
     if (!user) {
+      // Executa comparação bcrypt dummy para equalizar tempo de resposta contra enumeração
+      await comparePassword(password, DUMMY_PASSWORD_HASH);
       return NextResponse.json(
         { error: 'E-mail ou senha inválidos.' },
         { status: 401 }

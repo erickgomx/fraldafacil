@@ -1,22 +1,22 @@
 # ==============================================================================
 # PRODUCTION DOCKERFILE - HARDENED MULTI-STAGE
 # Standards: CIS Docker Benchmark v1.6.0, NIST SP 800-190, OWASP ASVS v4.0.3
-# Base: Node 20 Alpine (Minimal Attack Surface)
+# Base: Node 20.18 Alpine (Pinned Version, Minimal Attack Surface)
 # ==============================================================================
 
-# Stage 1: Dependências de Build
-FROM node:20-alpine AS deps
+# Stage 1: Dependências de Build (inclui devDependencies para next build)
+FROM node:20.18-alpine AS deps
 RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-COPY prisma ./prisma/
+COPY prisma/schema.prisma ./prisma/schema.prisma
 
-RUN npm ci --omit=dev --ignore-scripts && \
+RUN npm ci --ignore-scripts && \
     npx prisma generate
 
-# Stage 2: Compilação da Aplicação
-FROM node:20-alpine AS builder
+# Stage 2: Compilação da Aplicação e Poda de devDependencies
+FROM node:20.18-alpine AS builder
 RUN apk add --no-cache openssl
 WORKDIR /app
 
@@ -26,10 +26,11 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-RUN npm run build
+RUN npm run build && \
+    npm prune --omit=dev
 
 # Stage 3: Runtime de Produção Não-Privilegiado (CIS Benchmark 4.1)
-FROM node:20-alpine AS runner
+FROM node:20.18-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -42,12 +43,16 @@ RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs && \
     apk add --no-cache openssl curl
 
-# Copia artefatos mínimos necessários
+# Copia artefatos mínimos necessários como root:root (read-only para o usuário runtime)
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/prisma ./prisma
-COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
+COPY --from=builder /app/prisma/schema.prisma ./prisma/schema.prisma
 COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/.next ./.next
+
+# Concede escrita apenas ao diretório de cache do Next.js
+RUN mkdir -p /app/.next/cache && \
+    chown -R nextjs:nodejs /app/.next/cache
 
 USER nextjs
 

@@ -8,7 +8,9 @@ import {
   isValidCpf,
   isValidEmail,
   isValidEventType,
+  isValidOrderAmount,
   parseEventDateInput,
+  parseOptionalString,
   sanitizeSlug,
   validateSlug,
 } from '../lib/validation';
@@ -80,5 +82,27 @@ describe('validation helpers', () => {
 
     assert.equal(parseEventDateInput('2026-02-30'), null);
     assert.equal(parseEventDateInput(''), null);
+  });
+
+  it('valida valores monetários finitos dentro do limite de checkout (R$ 1 a R$ 50.000)', () => {
+    assert.equal(isValidOrderAmount(1), true);
+    assert.equal(isValidOrderAmount(50.5), true);
+    assert.equal(isValidOrderAmount('50000'), true);
+    assert.equal(isValidOrderAmount(0.99), false);
+    assert.equal(isValidOrderAmount(50000.01), false);
+    assert.equal(isValidOrderAmount(Infinity), false);
+    assert.equal(isValidOrderAmount(-Infinity), false);
+    assert.equal(isValidOrderAmount(NaN), false);
+    assert.equal(isValidOrderAmount(''), false);
+    assert.equal(isValidOrderAmount({}), false);
+  });
+
+  it('valida tipo e limite de comprimento em parseOptionalString', () => {
+    assert.deepEqual(parseOptionalString(undefined, 10), { valid: true, value: '' });
+    assert.deepEqual(parseOptionalString(null, 10), { valid: true, value: '' });
+    assert.deepEqual(parseOptionalString('  Ana  ', 10), { valid: true, value: 'Ana' });
+    assert.deepEqual(parseOptionalString(12345, 10), { valid: false, error: 'type' });
+    assert.deepEqual(parseOptionalString(['a'], 10), { valid: false, error: 'type' });
+    assert.deepEqual(parseOptionalString('a'.repeat(11), 10), { valid: false, error: 'length' });
   });
 });

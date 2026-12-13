@@ -25,9 +25,9 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    // 1. Validação Criptográfica do State (Assinado via JWT com expiração de 15 min)
+    // 1. Validação Criptográfica do State (Assinado via JWT com purpose='oauth_state' e expiração de 15 min)
     const parsedState = verifyOAuthState(state);
-    if (!parsedState) {
+    if (!parsedState || parsedState.purpose !== 'oauth_state') {
       console.error('State inválido ou expirado no callback OAuth.');
       return NextResponse.redirect(
         new URL('/painel/configuracoes?error=invalid_or_expired_state', appUrl)
@@ -79,7 +79,10 @@ export async function GET(req: NextRequest) {
     const tokenData = await tokenRes.json();
 
     if (!tokenRes.ok || !tokenData.access_token) {
-      console.error('Erro na troca do token Mercado Pago:', tokenData);
+      console.error('Erro na troca do token Mercado Pago:', {
+        status: tokenRes.status,
+        error: tokenData?.error || 'unknown_error',
+      });
       return NextResponse.redirect(
         new URL('/painel/configuracoes?error=token_exchange', appUrl)
       );

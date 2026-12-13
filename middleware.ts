@@ -29,8 +29,34 @@ interface RateLimitRecord {
   resetTime: number;
 }
 
-// Armazenamento em memória para Rate Limiting na borda (Edge / Node runtime)
+// Armazenamento em memória para Rate Limiting na borda (Edge / Node runtime) com teto anti-OOM
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
 const rateLimits = new Map<string, RateLimitRecord>();
+
+// Segredos/placeholders proibidos em produção no Edge Middleware (fail-closed)
+const FORBIDDEN_EDGE_SECRETS = new Set([
+  'super-secret-fralda-facil-jwt-token-change-in-production',
+  'fralda-facil-secret-key-123456',
+  'change-me',
+  'secret',
+  'fralda-facil-prod-fallback-secret-key-32chars!',
+  'fralda-facil-dev-secret-key-must-be-changed-in-prod-32chars!',
+  'gere_um_segredo_criptografico_forte_com_openssl_rand_hex_32',
+  'gere_um_segredo_jwt_exclusivo_com_openssl_rand_hex_32',
+  'gere_uma_chave_setup_exclusiva_com_openssl_rand_hex_32',
+  'gere_uma_chave_aes_exclusiva_com_openssl_rand_hex_32',
+]);
+
+function getEdgeJwtSecret(): string | null {
+  const secret = process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === 'production') {
+    if (!secret || secret.length < 32 || FORBIDDEN_EDGE_SECRETS.has(secret)) {
+      return null;
+    }
+    return secret;
+  }
+  return secret || 'fralda-facil-dev-secret-key-must-be-changed-in-prod-32chars!';
+}
 
 // Limpeza periódica de entradas antigas a cada 5 minutos para evitar vazamento de memória
 setInterval(() => {
@@ -44,23 +70,39 @@ setInterval(() => {
 
 /**
  * Extrai o endereço IP real e autêntico do cliente que originou a requisição.
- * Evita ataques de falsificação de IP (IP Spoofing) priorizando headers de proxy confiáveis.
+ * Prioriza req.ip e só confia em headers de borda (x-vercel-ip / cf-connecting-ip)
+ * quando executando explicitamente atrás dessa infraestrutura.
  */
 function getClientIp(req: NextRequest): string {
-  // 1. Headers autoritativos de borda da infraestrutura (Vercel, Cloudflare, Next.js nativo)
-  const edgeIp = req.ip || req.headers.get('x-vercel-ip') || req.headers.get('cf-connecting-ip');
-  if (edgeIp && edgeIp.trim() !== '') {
-    return edgeIp.trim();
+  // 1. IP nativo fornecido pelo runtime de borda (compatível com Next.js 14 e 15)
+  const nativeIp = (req as NextRequest & { ip?: string }).ip;
+  if (nativeIp && nativeIp.trim() !== '') {
+    return nativeIp.trim();
   }
 
-  // 2. Header x-real-ip injetado por proxy reverso local seguro
+  // 2. Header autoritativo da Vercel apenas quando em ambiente Vercel
+  if (process.env.VERCEL === '1') {
+    const vercelIp = req.headers.get('x-vercel-ip');
+    if (vercelIp && vercelIp.trim() !== '') {
+      return vercelIp.trim();
+    }
+  }
+
+  // 3. Header da Cloudflare apenas quando explicitamente habilitado atrás de CF
+  if (process.env.TRUST_CLOUDFLARE_PROXY === 'true') {
+    const cfIp = req.headers.get('cf-connecting-ip');
+    if (cfIp && cfIp.trim() !== '') {
+      return cfIp.trim();
+    }
+  }
+
+  // 4. Header x-real-ip injetado pelo proxy reverso local (ex.: Nginx $remote_addr)
   const realIp = req.headers.get('x-real-ip');
   if (realIp && realIp.trim() !== '') {
     return realIp.trim();
   }
 
-  // 3. x-forwarded-for: seleciona o ÚLTIMO IP da cadeia (anexado pelo proxy de borda mais próximo),
-  // impedindo spoofing do primeiro IP que pode ser manipulado pelo cliente HTTP.
+  // 5. x-forwarded-for: seleciona o ÚLTIMO IP da cadeia (anexado pelo proxy mais próximo)
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) {
     const hops = forwarded.split(',').map((h) => h.trim()).filter(Boolean);
@@ -73,12 +115,32 @@ function getClientIp(req: NextRequest): string {
 }
 
 /**
- * Algoritmo clássico de Janela Fixa (Fixed Window) em memória RAM para limitação de taxa.
+ * Algoritmo clássico de Janela Fixa (Fixed Window) em memória RAM para limitação de taxa,
+ * com evicção automática ao atingir MAX_RATE_LIMIT_ENTRIES para prevenir OOM.
  */
 function checkInMemoryRateLimit(key: string, limit: number, windowSeconds: number): boolean {
   const now = Date.now();
   const windowMs = windowSeconds * 1000;
-  const record = rateLimits.get(key) || { count: 0, resetTime: now + windowMs };
+  let record = rateLimits.get(key);
+
+  if (!record) {
+    if (rateLimits.size >= MAX_RATE_LIMIT_ENTRIES) {
+      // Remove primeiro entradas expiradas
+      rateLimits.forEach((entry, entryKey) => {
+        if (now > entry.resetTime) {
+          rateLimits.delete(entryKey);
+        }
+      });
+      // Se ainda estiver no teto, remove a entrada mais antiga (FIFO)
+      if (rateLimits.size >= MAX_RATE_LIMIT_ENTRIES) {
+        const oldestKey = rateLimits.keys().next().value;
+        if (oldestKey !== undefined) {
+          rateLimits.delete(oldestKey);
+        }
+      }
+    }
+    record = { count: 0, resetTime: now + windowMs };
+  }
 
   // Se a janela de tempo anterior expirou, reseta o contador
   if (now > record.resetTime) {
@@ -151,12 +213,13 @@ function base64UrlToUint8Array(str: string): Uint8Array {
 
 /**
  * Validação criptográfica do JWT na borda (Edge-safe via Web Crypto API nativa).
- * Não depende de módulos do Node e roda tanto no Edge quanto no Node runtime.
+ * Exige assinatura HMAC-SHA256 válida, exp numérico não expirado e purpose === 'session'.
  */
 async function verifyEdgeJwt(
   token: string,
-  secretStr: string
-): Promise<{ userId: string; role?: string } | null> {
+  secretStr: string | null
+): Promise<{ userId: string; role?: string; purpose?: string } | null> {
+  if (!secretStr) return null;
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
@@ -180,8 +243,13 @@ async function verifyEdgeJwt(
     const payloadJson = atob(payloadB64.replace(/-/g, '+').replace(/_/g, '/'));
     const payload = JSON.parse(payloadJson);
 
-    // Valida expiração do token
-    if (payload.exp && Date.now() >= payload.exp * 1000) {
+    // Exige expiração numérica e valida se não expirou
+    if (typeof payload.exp !== 'number' || Date.now() >= payload.exp * 1000) {
+      return null;
+    }
+
+    // Impede confusão de tipo com tokens OAuth ou de reset de senha
+    if (payload.purpose !== 'session' || typeof payload.userId !== 'string' || payload.userId.length === 0) {
       return null;
     }
 
@@ -191,13 +259,94 @@ async function verifyEdgeJwt(
   }
 }
 
+const MUTATIVE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+
+/**
+ * Valida proteção CSRF baseada em Same-Origin (Origin / Referer / Sec-Fetch-Site)
+ * para requisições mutativas em /api/*.
+ */
+function isValidCsrfOrigin(req: NextRequest): boolean {
+  const path = req.nextUrl.pathname;
+  if (!path.startsWith('/api/') || !MUTATIVE_METHODS.has(req.method)) {
+    return true;
+  }
+
+  // Rotas máquina-a-máquina isentas de validação de origem de navegador
+  if (
+    path.startsWith('/api/webhooks/') ||
+    path.startsWith('/api/cron/') ||
+    path === '/api/keep-alive'
+  ) {
+    return true;
+  }
+
+  // Coleta hosts permitidos da própria aplicação
+  const allowedHosts = new Set<string>();
+  const hostHeader = req.headers.get('host');
+  if (hostHeader) allowedHosts.add(hostHeader.trim().toLowerCase());
+  const fwdHost = req.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  if (fwdHost) allowedHosts.add(fwdHost.toLowerCase());
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (appUrl) {
+    try {
+      allowedHosts.add(new URL(appUrl).host.toLowerCase());
+    } catch {
+      // ignora NEXT_PUBLIC_APP_URL inválida
+    }
+  }
+
+  // Bloqueia requisições cross-site ou de subdomínios distintos sinalizadas pelo navegador
+  const secFetchSite = req.headers.get('sec-fetch-site');
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+    return false;
+  }
+
+  const origin = req.headers.get('origin');
+  const referer = req.headers.get('referer');
+
+  if (origin) {
+    try {
+      const originHost = new URL(origin).host.toLowerCase();
+      return allowedHosts.has(originHost);
+    } catch {
+      return false;
+    }
+  }
+
+  if (referer) {
+    try {
+      const refererHost = new URL(referer).host.toLowerCase();
+      return allowedHosts.has(refererHost);
+    } catch {
+      return false;
+    }
+  }
+
+  // Se houver cookie de sessão autenticado em requisição mutativa sem Origin nem Referer, bloqueia
+  const hasSessionCookie = Boolean(req.cookies.get('auth_token')?.value);
+  if (hasSessionCookie && secFetchSite !== 'same-origin') {
+    return false;
+  }
+
+  // Rotas públicas sem sessão (ex.: chamadas server-to-server ou clientes sem Origin) permitidas
+  return true;
+}
+
 /**
  * Função interceptadora principal do Middleware do Next.js.
  */
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
   const ip = getClientIp(req);
-  const jwtSecret = process.env.JWT_SECRET || 'fralda-facil-dev-secret-key-must-be-changed-in-prod-32chars!';
+  const jwtSecret = getEdgeJwtSecret();
+
+  // 0. Proteção CSRF (Origin/Referer/Sec-Fetch-Site) em endpoints mutativos /api/*
+  if (!isValidCsrfOrigin(req)) {
+    return new NextResponse(
+      JSON.stringify({ error: 'Origem da requisição não autorizada.' }),
+      { status: 403, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
 
   // 1. Anti-Carding: Limita tentativas no endpoint de cartão de crédito (máximo 5 por minuto por IP)
   if (path === '/api/orders/card' && req.method === 'POST') {
@@ -352,6 +501,76 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  // 8b. Proteção contra scraping excessivo no placar do bolão (máximo 60 GET/min por IP)
+  if (path === '/api/poll' && req.method === 'GET') {
+    const allowed = await checkRateLimit(`poll_get_${ip}`, 60, 60);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({ error: 'Muitas consultas ao bolão. Aguarde um instante.' }),
+        {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+        }
+      );
+    }
+  }
+
+  // 8c. Proteção contra força bruta de senha na exclusão de conta (máximo 5 por minuto por IP)
+  if (path === '/api/auth/account' && req.method === 'DELETE') {
+    const allowed = await checkRateLimit(`account_del_${ip}`, 5, 60);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({ error: 'Muitas tentativas. Aguarde 60 segundos antes de tentar novamente.' }),
+        {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+        }
+      );
+    }
+  }
+
+  // 8d. Rate limit de proteção contra flood em Webhooks do Mercado Pago (máximo 120 por minuto por IP)
+  if (path === '/api/webhooks/mercadopago' && req.method === 'POST') {
+    const allowed = await checkRateLimit(`webhook_mp_${ip}`, 120, 60);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({ error: 'Rate limit de webhook excedido.' }),
+        {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+        }
+      );
+    }
+  }
+
+  // 8e. Proteção contra abuso de upload/remoção de capa (máximo 10 por minuto por IP)
+  if (path === '/api/events/cover' && (req.method === 'POST' || req.method === 'DELETE')) {
+    const allowed = await checkRateLimit(`events_cover_${ip}`, 10, 60);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({ error: 'Muitas operações de capa em sequência. Aguarde um minuto.' }),
+        {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+        }
+      );
+    }
+  }
+
+  // 8f. Rate limit geral nas APIs de gestão de eventos (máximo 60 por minuto por IP)
+  if ((path === '/api/events' || path.startsWith('/api/events/')) && path !== '/api/events/cover') {
+    const allowed = await checkRateLimit(`events_api_${ip}`, 60, 60);
+    if (!allowed) {
+      return new NextResponse(
+        JSON.stringify({ error: 'Muitas requisições de evento. Aguarde um instante.' }),
+        {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+        }
+      );
+    }
+  }
+
   // 9. Proteção Criptográfica de Rota Administrativa (Borda / Edge Level)
   if (path.startsWith('/admin')) {
     const token = req.cookies.get('auth_token')?.value;
@@ -413,15 +632,7 @@ export async function middleware(req: NextRequest) {
 // Configuração das rotas que o Middleware deve interceptar
 export const config = {
   matcher: [
-    '/api/orders/card',
-    '/api/orders',
-    '/api/orders/:path*',
-    '/api/auth/login',
-    '/api/auth/register',
-    '/api/auth/forgot-password',
-    '/api/auth/reset-password',
-    '/api/poll',
+    '/api/:path*',
     '/admin/:path*',
-    '/api/admin/:path*',
   ],
 };

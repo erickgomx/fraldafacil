@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { approveOrder, refundOrChargebackOrder, rejectOrder } from '@/lib/orders';
 import { fetchMpPaymentStatus } from '@/lib/mercadopago';
+import { MAX_ID_LENGTH, validateWebhookPaymentForOrder } from '@/lib/validation';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -22,11 +23,21 @@ setInterval(() => {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { orderId: string } }
+  { params }: { params: Promise<{ orderId: string }> }
 ) {
   try {
-    const { orderId } = params;
-    const isForced = req.nextUrl.searchParams.get('force') === 'true';
+    const { orderId } = await params;
+    if (!orderId || typeof orderId !== 'string' || orderId.length > MAX_ID_LENGTH) {
+      return NextResponse.json(
+        { error: 'Pedido não encontrado.' },
+        {
+          status: 404,
+          headers: {
+            'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+          },
+        }
+      );
+    }
 
     const order = await prisma.order.findUnique({
       where: { id: orderId },
@@ -51,11 +62,11 @@ export async function GET(
 
     let currentStatus = order.status;
 
-    // Se ainda estiver PENDING, consulta status ativo no Mercado Pago (sem cache)
+    // Se ainda estiver PENDING, consulta status ativo no Mercado Pago respeitando o throttle mínimo
     if (currentStatus === 'PENDING') {
       const now = Date.now();
       const lastCheck = lastMpCheckMap.get(order.id) || 0;
-      const shouldCheckMp = isForced || now - lastCheck >= 2500;
+      const shouldCheckMp = now - lastCheck >= 2500;
 
       if (shouldCheckMp) {
         lastMpCheckMap.set(order.id, now);
@@ -70,26 +81,44 @@ export async function GET(
         });
 
         if (paymentInfo) {
-          if (paymentInfo.id && !order.mpPaymentId) {
-            await prisma.order.update({
-              where: { id: order.id },
-              data: { mpPaymentId: String(paymentInfo.id) },
-            });
-          }
-
           const mpStatus = String(paymentInfo.status || '').toLowerCase();
-          if (mpStatus === 'approved') {
-            await approveOrder(order.id);
-            currentStatus = 'APPROVED';
-          } else if (mpStatus === 'rejected' || mpStatus === 'cancelled') {
-            await rejectOrder(order.id);
-            currentStatus = 'REJECTED';
-          } else if (mpStatus === 'refunded') {
-            await refundOrChargebackOrder(order.id, 'REFUNDED');
-            currentStatus = 'REFUNDED';
-          } else if (mpStatus === 'charged_back') {
-            await refundOrChargebackOrder(order.id, 'CHARGED_BACK');
-            currentStatus = 'CHARGED_BACK';
+          const validation = validateWebhookPaymentForOrder({
+            order: {
+              id: order.id,
+              eventId: order.eventId,
+              amount: order.amount,
+              mpPaymentId: order.mpPaymentId,
+            },
+            sellerEventId: order.eventId,
+            cleanPaymentId: paymentInfo.id || order.mpPaymentId || '',
+            payment: {
+              transactionAmount: paymentInfo.transactionAmount,
+              currencyId: paymentInfo.currencyId,
+            },
+            requireAmountAndCurrency: mpStatus === 'approved',
+          });
+
+          if (validation.valid) {
+            if (paymentInfo.id && !order.mpPaymentId) {
+              await prisma.order.update({
+                where: { id: order.id },
+                data: { mpPaymentId: String(paymentInfo.id) },
+              });
+            }
+
+            if (mpStatus === 'approved') {
+              await approveOrder(order.id);
+              currentStatus = 'APPROVED';
+            } else if (mpStatus === 'rejected' || mpStatus === 'cancelled') {
+              await rejectOrder(order.id);
+              currentStatus = 'REJECTED';
+            } else if (mpStatus === 'refunded') {
+              await refundOrChargebackOrder(order.id, 'REFUNDED');
+              currentStatus = 'REFUNDED';
+            } else if (mpStatus === 'charged_back') {
+              await refundOrChargebackOrder(order.id, 'CHARGED_BACK');
+              currentStatus = 'CHARGED_BACK';
+            }
           }
         }
       }

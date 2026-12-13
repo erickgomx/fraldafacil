@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma';
 import {
   deleteCoverFromSupabaseByUrl,
   getSupabaseStorageConfig,
+  stripImageMetadata,
   uploadCoverToSupabase,
   validateImageMagicBytes,
 } from '@/lib/storage';
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            'O armazenamento de fotos ainda não foi configurado no servidor (SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY).',
+            'O armazenamento de fotos está temporariamente indisponível. Tente novamente mais tarde.',
         },
         { status: 503 }
       );
@@ -61,8 +62,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const magic = validateImageMagicBytes(buffer);
+    const rawBuffer = Buffer.from(await file.arrayBuffer());
+    if (rawBuffer.length <= 0 || rawBuffer.length > MAX_COVER_SIZE_BYTES) {
+      return NextResponse.json(
+        { error: 'A imagem deve ter no máximo 3 MB.' },
+        { status: 400 }
+      );
+    }
+
+    const magic = validateImageMagicBytes(rawBuffer);
     if (!magic.valid || !magic.mimeType || !magic.ext) {
       return NextResponse.json(
         { error: 'Formato inválido. Utilize apenas imagens JPG, PNG ou WebP.' },
@@ -70,20 +78,50 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const sanitizedBuffer = stripImageMetadata(rawBuffer, magic.mimeType);
+
     const { publicUrl } = await uploadCoverToSupabase({
       eventId: existing.id,
-      buffer,
+      buffer: sanitizedBuffer,
       contentType: magic.mimeType,
       ext: magic.ext,
     });
 
-    await prisma.event.update({
-      where: { id: existing.id },
-      data: { coverImageUrl: publicUrl },
-    });
+    let previousCoverUrl: string | null = null;
+    try {
+      previousCoverUrl = await prisma.$transaction(async (tx) => {
+        // Serializa uploads concorrentes do mesmo evento para evitar arquivos órfãos no bucket
+        await tx.$queryRaw`SELECT id FROM "Event" WHERE id = ${existing.id} FOR UPDATE`;
 
-    if (existing.coverImageUrl && existing.coverImageUrl !== publicUrl) {
-      await deleteCoverFromSupabaseByUrl(existing.coverImageUrl);
+        const current = await tx.event.findFirst({
+          where: { id: existing.id, userId: session.userId },
+          select: { coverImageUrl: true },
+        });
+
+        if (!current) {
+          throw new Error('EVENT_NOT_FOUND');
+        }
+
+        await tx.event.update({
+          where: { id: existing.id },
+          data: { coverImageUrl: publicUrl },
+        });
+
+        return current.coverImageUrl;
+      });
+    } catch (dbError) {
+      await deleteCoverFromSupabaseByUrl(publicUrl);
+      if (dbError instanceof Error && dbError.message === 'EVENT_NOT_FOUND') {
+        return NextResponse.json(
+          { error: 'Evento não encontrado ou acesso não permitido.' },
+          { status: 404 }
+        );
+      }
+      throw dbError;
+    }
+
+    if (previousCoverUrl && previousCoverUrl !== publicUrl) {
+      await deleteCoverFromSupabaseByUrl(previousCoverUrl);
     }
 
     return NextResponse.json({

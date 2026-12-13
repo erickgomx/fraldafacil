@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AUTH_COOKIE_NAME, comparePassword, getSession } from '@/lib/auth';
+import {
+  AUTH_COOKIE_NAME,
+  comparePassword,
+  getSession,
+  isPasswordWithinBcryptLimit,
+} from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import { deleteCoverFromSupabaseByUrl } from '@/lib/storage';
 
@@ -23,6 +28,13 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json(
         { error: 'Informe sua senha atual para confirmar o encerramento da conta.' },
         { status: 400 }
+      );
+    }
+
+    if (!isPasswordWithinBcryptLimit(password)) {
+      return NextResponse.json(
+        { error: 'Senha incorreta. Não foi possível encerrar a conta.' },
+        { status: 403 }
       );
     }
 

@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { orderId: string } }
+  { params }: { params: Promise<{ orderId: string }> }
 ) {
   try {
     const admin = await getAdminSession();
@@ -16,7 +16,7 @@ export async function POST(
       return NextResponse.json({ error: 'Acesso não autorizado.' }, { status: 401 });
     }
 
-    const { orderId } = params;
+    const { orderId } = await params;
     if (!orderId) {
       return NextResponse.json({ error: 'ID do pedido não fornecido.' }, { status: 400 });
     }

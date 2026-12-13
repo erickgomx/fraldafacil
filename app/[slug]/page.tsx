@@ -20,12 +20,23 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   const event = await prisma.event.findUnique({
-    where: { slug: params.slug },
+    where: { slug },
+    select: {
+      slug: true,
+      parentsNames: true,
+      babyName: true,
+      boyName: true,
+      girlName: true,
+      revealedGender: true,
+      coverImageUrl: true,
+      storyMessage: true,
+    },
   });
 
   if (!event) {
@@ -92,15 +103,50 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PublicEventPage({ params }: Props) {
+  const { slug } = await params;
   const event = await prisma.event.findUnique({
-    where: { slug: params.slug },
-    include: {
+    where: { slug },
+    select: {
+      id: true,
+      slug: true,
+      eventType: true,
+      babyName: true,
+      boyName: true,
+      girlName: true,
+      parentsNames: true,
+      eventDate: true,
+      coverImageUrl: true,
+      storyMessage: true,
+      themeColor: true,
+      revealedGender: true,
+      feePayer: true,
+      mpConnected: true,
+      mpPublicKey: true,
+      raffleEnabled: true,
+      rafflePrize: true,
+      raffleWinnerName: true,
+      raffleWinnerTicket: true,
+      raffleDrawnAt: true,
       items: {
+        where: { active: true },
         orderBy: { price: 'asc' },
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          price: true,
+          imageUrl: true,
+          category: true,
+          active: true,
+        },
       },
       guestMessages: {
         orderBy: { createdAt: 'desc' },
-        include: {
+        select: {
+          id: true,
+          name: true,
+          message: true,
+          createdAt: true,
           order: {
             select: {
               pollGuess: true,
