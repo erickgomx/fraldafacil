@@ -18,6 +18,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import MercadoPagoLogo from '@/components/MercadoPagoLogo';
 import HeroPreviewCard from '@/components/HeroPreviewCard';
+import PanelPreviewShowcase from '@/components/PanelPreviewShowcase';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
 
@@ -213,6 +214,9 @@ export default function HomeClient() {
             </div>
           </div>
         </section>
+
+        {/* 2.5. POR DENTRO DO PAINEL */}
+        <PanelPreviewShowcase />
 
         {/* 3. O QUE VEM NA PÁGINA (GRADE ABERTA 2x2 SEM ABAS) */}
         <section className="py-16 sm:py-24 px-4 sm:px-6 bg-cream-50">

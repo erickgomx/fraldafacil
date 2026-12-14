@@ -18,7 +18,7 @@ const pt = {
     secondaryCta: 'Ver página de exemplo',
     pills: [
       'Grátis para criar',
-      'Convite, RSVP e bolão inclusos',
+      'Convite, confirmação de presença e bolão',
       'Pix direto na sua conta',
     ],
   },
@@ -43,13 +43,13 @@ const pt = {
         step: '01',
         title: 'Crie sua página',
         description:
-          'Coloque os nomes, data, local e escolha seu link. A vitrine já vem pronta.',
+          'Coloque os nomes, data, local e escolha seu link. A lista de presentes já vem pronta.',
       },
       {
         step: '02',
         title: 'Mande no WhatsApp',
         description:
-          'Envie o link ou o convite ilustrado com QR Code. A família confirma presença e presenteia sem baixar app.',
+          'Envie o link ou o convite pronto para mandar no WhatsApp. A família confirma presença e presenteia sem instalar nada.',
       },
       {
         step: '03',
@@ -63,7 +63,7 @@ const pt = {
     eyebrow: 'O que vem na página',
     title: 'Lista de fraldas virtual, bolão de revelação e chá rifa',
     card1: {
-      title: 'Vitrine de fraldas pronta',
+      title: 'Lista de presentes pronta',
       description: 'Tamanhos RN, P, M, G e kits. O convidado pode escolher um ou vários itens na sacola.',
       samples: [
         { title: 'Tam. P', price: 'R$ 55' },
@@ -85,9 +85,49 @@ const pt = {
     },
     card3: {
       title: 'Mural de recados da família',
-      description: 'Confirmação de presença (RSVP), recados da família e controle de agradecimentos no painel.',
+      description: 'Confirmação de presença, recados da família e controle de agradecimentos no painel.',
       author: 'Vovó Cida',
       quote: 'Que venha com muita saúde para iluminar nossa família!',
+    },
+  },
+  panelShowcase: {
+    eyebrow: 'Por dentro do painel',
+    title: 'Tudo simples de acompanhar, direto do celular',
+    subtitle:
+      'Veja como fica o seu painel depois de criar o chá — sem planilhas e sem complicação.',
+    cards: [
+      {
+        badge: 'Presentes e Pix',
+        title: 'Acompanhe cada presente e agradeça em 1 toque',
+        description:
+          'Veja quem presenteou, o valor recebido e envie um agradecimento carinhoso direto no WhatsApp.',
+      },
+      {
+        badge: 'Quem vai',
+        title: 'Lista de presença sempre atualizada',
+        description:
+          'Saiba exatamente quantos adultos e crianças confirmaram presença, sem precisar anotar em caderno.',
+      },
+      {
+        badge: 'Convite pronto',
+        title: 'Baixe o convite ilustrado para mandar no WhatsApp',
+        description:
+          'Seu convite já fica pronto com o nome do bebê, data e link do chá — é só salvar e enviar para a família.',
+      },
+    ],
+    mock: {
+      totalLabel: 'Total recebido',
+      giftsCount: '14 presentes',
+      guest1: 'Tia Camila',
+      gift1: 'Pacote Mega M · R$ 85',
+      whatsappBtn: 'Agradecer no WhatsApp',
+      confirmedCount: '28 confirmados',
+      rsvpGuest1: 'Vovó Cida e Vovô João',
+      rsvpDetail1: '2 adultos',
+      rsvpStatus: 'Confirmado',
+      inviteTitle: 'Chá da Helena',
+      inviteSub: 'Sáb, 18 Out · 15h',
+      downloadBtn: 'Baixar convite',
     },
   },
   calculator: {
@@ -107,7 +147,7 @@ const pt = {
     eyebrow: 'Taxas transparentes',
     title: 'Grátis para criar sua lista no Pix. Pague só quando receber.',
     subtitle:
-      'Sem mensalidade. Aplicamos 4,99% + tarifa do Mercado Pago (0,99% Pix ou 3,99% cartão).',
+      'Sem mensalidade. Cobramos 4,99% + taxa do Mercado Pago (0,99% no Pix ou 3,99% no cartão).',
     freePrice: 'R$ 0',
     freeLabel: 'para criar e usar',
     guestTitle: 'Repassar ao convidado',
@@ -115,9 +155,9 @@ const pt = {
     guestPix: 'Pix: convidado paga R$ 106,04 → você recebe R$ 100,00',
     guestCard: 'Cartão: convidado paga R$ 109,35 → você recebe R$ 100,00',
     parentsTitle: 'Ou os pais assumem',
-    parentsPix: 'Pix: de R$ 100,00 → você recebe R$ 94,02 líquidos',
-    parentsCard: 'Cartão: de R$ 100,00 → você recebe R$ 91,02 líquidos',
-    securityLine: 'Pagamentos processados direto para sua conta via',
+    parentsPix: 'Pix: de R$ 100,00 → cai R$ 94,02 na sua conta',
+    parentsCard: 'Cartão: de R$ 100,00 → cai R$ 91,02 na sua conta',
+    securityLine: 'O dinheiro vai direto para sua conta com segurança pelo',
     footnote: 'Você escolhe quem assume a taxa a qualquer momento nas configurações.',
   },
   faq: {
@@ -126,11 +166,11 @@ const pt = {
     items: [
       {
         q: 'Os convidados enviam fraldas físicas ou o valor?',
-        a: 'Eles escolhem pacotes na sua vitrine virtual e você recebe o valor em dinheiro via Mercado Pago para comprar a marca e o tamanho certos.',
+        a: 'Eles escolhem os pacotes na sua lista de presentes e você recebe o valor no Mercado Pago para comprar a marca e o tamanho certos.',
       },
       {
-        q: 'Os convidados precisam baixar aplicativo ou criar conta?',
-        a: 'Não. Eles abrem o link direto no navegador do celular e pagam por Pix ou cartão usando o próprio banco.',
+        q: 'Os convidados precisam instalar alguma coisa ou criar conta?',
+        a: 'Não! Eles abrem o link direto no celular, sem instalar nada, e pagam no Pix ou cartão pelo próprio banco.',
       },
       {
         q: 'Preciso ter conta no Mercado Pago?',
@@ -230,7 +270,7 @@ const en: LandingDict = {
     secondaryCta: 'See example page',
     pills: [
       'Free to create',
-      'Invite, RSVP & poll included',
+      'Invite, guest list & attendance included',
       'Direct account payouts',
     ],
   },
@@ -255,13 +295,13 @@ const en: LandingDict = {
         step: '01',
         title: 'Create your page',
         description:
-          'Add names, date, location, and choose your link. The gift showcase comes ready.',
+          'Add names, date, location, and choose your link. Your gift list comes ready.',
       },
       {
         step: '02',
         title: 'Share on WhatsApp',
         description:
-          'Share the link or illustrated QR invite. Guests confirm attendance and send gifts with no app needed.',
+          'Share the link or ready-to-send WhatsApp invite. Guests confirm attendance and send gifts without installing anything.',
       },
       {
         step: '03',
@@ -275,7 +315,7 @@ const en: LandingDict = {
     eyebrow: 'Included features',
     title: 'Everything ready to delight your guests.',
     card1: {
-      title: 'Ready diaper showcase',
+      title: 'Ready diaper gift list',
       description: 'Sizes NB, S, M, L, and kits. Guests can pick one or multiple items in the bag.',
       samples: [
         { title: 'Size P', price: 'R$ 55' },
@@ -297,9 +337,49 @@ const en: LandingDict = {
     },
     card3: {
       title: 'Family guestbook wall',
-      description: 'RSVP attendance, family messages, and thank-you tracking right in your dashboard.',
+      description: 'Guest list & attendance, family messages, and thank-you tracking right in your dashboard.',
       author: 'Grandma Cida',
       quote: 'Wishing endless health to brighten our whole family!',
+    },
+  },
+  panelShowcase: {
+    eyebrow: 'Inside your dashboard',
+    title: 'Everything easy to follow, right from your phone',
+    subtitle:
+      'See how your dashboard looks after creating your shower — no spreadsheets, no hassle.',
+    cards: [
+      {
+        badge: 'Gifts & Pix',
+        title: 'Track every gift and say thanks in 1 tap',
+        description:
+          'See who sent a gift, how much you received, and send a warm thank-you right on WhatsApp.',
+      },
+      {
+        badge: 'Guest list',
+        title: 'Attendance list always up to date',
+        description:
+          'Know exactly how many adults and kids are coming, without keeping track on paper.',
+      },
+      {
+        badge: 'Ready invite',
+        title: 'Download your illustrated WhatsApp invite',
+        description:
+          'Your invite is ready with baby’s name, date, and shower link — just save and share with family.',
+      },
+    ],
+    mock: {
+      totalLabel: 'Total received',
+      giftsCount: '14 gifts',
+      guest1: 'Aunt Camila',
+      gift1: 'Mega Pack M · R$ 85',
+      whatsappBtn: 'Thank on WhatsApp',
+      confirmedCount: '28 confirmed',
+      rsvpGuest1: 'Grandma Cida & Grandpa João',
+      rsvpDetail1: '2 adults',
+      rsvpStatus: 'Confirmed',
+      inviteTitle: 'Helena’s Shower',
+      inviteSub: 'Sat, Oct 18 · 3pm',
+      downloadBtn: 'Download invite',
     },
   },
   calculator: {
@@ -319,7 +399,7 @@ const en: LandingDict = {
     eyebrow: 'Transparent pricing',
     title: 'Free to create. Only pay when you receive.',
     subtitle:
-      'No monthly fee. We apply 4.99% + Mercado Pago processing (0.99% Pix or 3.99% card).',
+      'No monthly fee. Just 4.99% + Mercado Pago fee (0.99% Pix or 3.99% card).',
     freePrice: 'R$ 0',
     freeLabel: 'to create & share',
     guestTitle: 'Pass fees to guest',
@@ -327,9 +407,9 @@ const en: LandingDict = {
     guestPix: 'Pix: guest pays R$ 106.04 → you receive R$ 100.00',
     guestCard: 'Card: guest pays R$ 109.35 → you receive R$ 100.00',
     parentsTitle: 'Or parents cover fees',
-    parentsPix: 'Pix: out of R$ 100.00 → you receive R$ 94.02 net',
-    parentsCard: 'Card: out of R$ 100.00 → you receive R$ 91.02 net',
-    securityLine: 'Payments processed directly into your account via',
+    parentsPix: 'Pix: out of R$ 100.00 → you get R$ 94.02 in your account',
+    parentsCard: 'Card: out of R$ 100.00 → you get R$ 91.02 in your account',
+    securityLine: 'Money goes straight to your account safely via',
     footnote: 'Switch who covers fees anytime in your dashboard settings.',
   },
   faq: {
@@ -341,8 +421,8 @@ const en: LandingDict = {
         a: 'They pick diaper packs on your page and you receive the cash equivalent via Mercado Pago to buy the right brand and size.',
       },
       {
-        q: 'Do guests need to download an app or sign up?',
-        a: 'No. They open the link right in their mobile browser and pay via Pix or card through their own bank.',
+        q: 'Do guests need to install anything or create an account?',
+        a: 'No! They open the link right on their phone without installing anything and pay via Pix or card through their own bank.',
       },
       {
         q: 'Do I need a Mercado Pago account?',
@@ -441,7 +521,7 @@ const es: LandingDict = {
     secondaryCta: 'Ver página de ejemplo',
     pills: [
       'Gratis para crear',
-      'Invitación, RSVP y quiniela incluidos',
+      'Invitación, confirmación de asistencia y porra',
       'Pix directo a tu cuenta',
     ],
   },
@@ -466,13 +546,13 @@ const es: LandingDict = {
         step: '01',
         title: 'Crea tu página',
         description:
-          'Agrega los nombres, fecha, lugar y elige tu enlace. La vitrina ya viene lista.',
+          'Agrega los nombres, fecha, lugar y elige tu enlace. La lista de regalos ya viene lista.',
       },
       {
         step: '02',
         title: 'Envía por WhatsApp',
         description:
-          'Envía el enlace o la invitación ilustrada con QR. La familia confirma asistencia y regala sin bajar apps.',
+          'Envía el enlace o la invitación lista para WhatsApp. La familia confirma asistencia y regala sin instalar nada.',
       },
       {
         step: '03',
@@ -486,7 +566,7 @@ const es: LandingDict = {
     eyebrow: 'Qué incluye la página',
     title: 'Todo listo para encantar a tus invitados.',
     card1: {
-      title: 'Vitrina de pañales lista',
+      title: 'Lista de regalos lista',
       description: 'Tallas RN, P, M, G y kits. Los invitados pueden elegir uno o varios artículos en la bolsa.',
       samples: [
         { title: 'Talla P', price: 'R$ 55' },
@@ -508,9 +588,49 @@ const es: LandingDict = {
     },
     card3: {
       title: 'Muro de mensajes familiar',
-      description: 'Confirmación de asistencia (RSVP), mensajes de la familia y control de agradecimientos en el panel.',
+      description: 'Confirmación de asistencia, mensajes de la familia y control de agradecimientos en el panel.',
       author: 'Abuela Cida',
       quote: '¡Que venga con mucha salud para iluminar nuestra familia!',
+    },
+  },
+  panelShowcase: {
+    eyebrow: 'Por dentro del panel',
+    title: 'Todo fácil de seguir, directo desde tu celular',
+    subtitle:
+      'Mira cómo se ve tu panel después de crear el shower — sin hojas de cálculo y sin complicaciones.',
+    cards: [
+      {
+        badge: 'Regalos y Pix',
+        title: 'Sigue cada regalo y agradece en 1 toque',
+        description:
+          'Mira quién regaló, el monto recibido y envía un agradecimiento cariñoso directo por WhatsApp.',
+      },
+      {
+        badge: 'Quién asiste',
+        title: 'Lista de asistencia siempre al día',
+        description:
+          'Sabe exactamente cuántos adultos y niños confirmaron asistencia, sin anotar nada en papel.',
+      },
+      {
+        badge: 'Invitación lista',
+        title: 'Descarga la invitación ilustrada para WhatsApp',
+        description:
+          'Tu invitación ya queda lista con el nombre del bebé, fecha y enlace — solo guarda y comparte con tu familia.',
+      },
+    ],
+    mock: {
+      totalLabel: 'Total recibido',
+      giftsCount: '14 regalos',
+      guest1: 'Tía Camila',
+      gift1: 'Pack Mega M · R$ 85',
+      whatsappBtn: 'Agradecer por WhatsApp',
+      confirmedCount: '28 confirmados',
+      rsvpGuest1: 'Abuela Cida y Abuelo João',
+      rsvpDetail1: '2 adultos',
+      rsvpStatus: 'Confirmado',
+      inviteTitle: 'Shower de Helena',
+      inviteSub: 'Sáb, 18 Oct · 15h',
+      downloadBtn: 'Descargar invitación',
     },
   },
   calculator: {
@@ -527,10 +647,10 @@ const es: LandingDict = {
     cta: 'Crear mi lista gratis',
   },
   fees: {
-    eyebrow: 'Tarifas transparentes',
+    eyebrow: 'Costos transparentes',
     title: 'Gratis para crear. Solo pagas cuando recibes.',
     subtitle:
-      'Sin mensualidad. Aplicamos 4,99% + tarifa de Mercado Pago (0,99% Pix o 3,99% tarjeta).',
+      'Sin mensualidad. Cobramos 4,99% + costo de Mercado Pago (0,99% Pix o 3,99% tarjeta).',
     freePrice: 'R$ 0',
     freeLabel: 'para crear y usar',
     guestTitle: 'Trasladar al invitado',
@@ -538,10 +658,10 @@ const es: LandingDict = {
     guestPix: 'Pix: invitado paga R$ 106,04 → recibes R$ 100,00',
     guestCard: 'Tarjeta: invitado paga R$ 109,35 → recibes R$ 100,00',
     parentsTitle: 'O los padres asumen',
-    parentsPix: 'Pix: de R$ 100,00 → recibes R$ 94,02 netos',
-    parentsCard: 'Tarjeta: de R$ 100,00 → recibes R$ 91,02 netos',
-    securityLine: 'Pagos procesados directo a tu cuenta vía',
-    footnote: 'Eliges quién asume la tarifa en cualquier momento desde Configuración.',
+    parentsPix: 'Pix: de R$ 100,00 → llegan R$ 94,02 a tu cuenta',
+    parentsCard: 'Tarjeta: de R$ 100,00 → llegan R$ 91,02 a tu cuenta',
+    securityLine: 'El dinero llega directo a tu cuenta con seguridad por',
+    footnote: 'Eliges quién cubre el costo en cualquier momento desde Configuración.',
   },
   faq: {
     eyebrow: 'Dudas comunes',
@@ -549,11 +669,11 @@ const es: LandingDict = {
     items: [
       {
         q: '¿Los invitados envían pañales físicos o el dinero?',
-        a: 'Eligen paquetes en tu vitrina virtual y tú recibes el monto equivalente vía Mercado Pago para comprar la marca y talla exactas.',
+        a: 'Eligen paquetes en tu lista de regalos y tú recibes el monto en Mercado Pago para comprar la marca y talla exactas.',
       },
       {
-        q: '¿Mis invitados necesitan descargar una app o registrarse?',
-        a: 'No. Abren el enlace directo desde su navegador móvil y pagan por Pix o tarjeta desde su banco.',
+        q: '¿Mis invitados necesitan instalar algo o crear cuenta?',
+        a: '¡No! Abren el enlace directo en su celular sin instalar nada y pagan por Pix o tarjeta desde su banco.',
       },
       {
         q: '¿Necesito cuenta en Mercado Pago?',
