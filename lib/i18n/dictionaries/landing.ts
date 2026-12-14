@@ -18,7 +18,7 @@ const pt = {
     secondaryCta: 'Ver página de exemplo',
     pills: [
       'Grátis para criar',
-      'Bolão e sorteio inclusos',
+      'Convite, RSVP e bolão inclusos',
       'Pix direto na sua conta',
     ],
   },
@@ -43,13 +43,13 @@ const pt = {
         step: '01',
         title: 'Crie sua página',
         description:
-          'Coloque o nome dos pais, a data e escolha seu link. A vitrine já vem pronta.',
+          'Coloque os nomes, data, local e escolha seu link. A vitrine já vem pronta.',
       },
       {
         step: '02',
         title: 'Mande no WhatsApp',
         description:
-          'A família abre pelo celular sem baixar app, vota no bolão e envia o presente.',
+          'Envie o link ou o convite ilustrado com QR Code. A família confirma presença e presenteia sem baixar app.',
       },
       {
         step: '03',
@@ -64,7 +64,7 @@ const pt = {
     title: 'Lista de fraldas virtual, bolão de revelação e chá rifa',
     card1: {
       title: 'Vitrine de fraldas pronta',
-      description: 'Tamanhos RN, P, M, G e kits com valores fáceis de ajustar.',
+      description: 'Tamanhos RN, P, M, G e kits. O convidado pode escolher um ou vários itens na sacola.',
       samples: [
         { title: 'Tam. P', price: 'R$ 55' },
         { title: 'Tam. M', price: 'R$ 85' },
@@ -79,13 +79,13 @@ const pt = {
     },
     cardRaffle: {
       title: 'Sorteio opcional (Chá Rifa)',
-      description: 'Cada presente gera 1 Número da Sorte automático para você sortear.',
+      description: 'Cada presente gera 1 Número da Sorte automático, com consulta direto na página.',
       prizeLabel: 'Prêmio exemplo: Vale-Presente R$ 200',
       ticketSample: 'Nº #027',
     },
     card3: {
       title: 'Mural de recados da família',
-      description: 'As mensagens ficam salvas para agradecer no WhatsApp ou baixar em PDF.',
+      description: 'Confirmação de presença (RSVP), recados da família e controle de agradecimentos no painel.',
       author: 'Vovó Cida',
       quote: 'Que venha com muita saúde para iluminar nossa família!',
     },
@@ -230,7 +230,7 @@ const en: LandingDict = {
     secondaryCta: 'See example page',
     pills: [
       'Free to create',
-      'Poll and raffle included',
+      'Invite, RSVP & poll included',
       'Direct account payouts',
     ],
   },
@@ -255,13 +255,13 @@ const en: LandingDict = {
         step: '01',
         title: 'Create your page',
         description:
-          'Enter the parents’ names, due date, and pick your link. Your storefront is ready right away.',
+          'Add names, date, location, and choose your link. The gift showcase comes ready.',
       },
       {
         step: '02',
         title: 'Share on WhatsApp',
         description:
-          'Family opens it on their phone browser with no app required, votes in the poll, and sends a gift.',
+          'Share the link or illustrated QR invite. Guests confirm attendance and send gifts with no app needed.',
       },
       {
         step: '03',
@@ -276,7 +276,7 @@ const en: LandingDict = {
     title: 'Everything ready to delight your guests.',
     card1: {
       title: 'Ready diaper showcase',
-      description: 'Newborn, P, M, G sizes and care kits with easy-to-edit values.',
+      description: 'Sizes NB, S, M, L, and kits. Guests can pick one or multiple items in the bag.',
       samples: [
         { title: 'Size P', price: 'R$ 55' },
         { title: 'Size M', price: 'R$ 85' },
@@ -291,13 +291,13 @@ const en: LandingDict = {
     },
     cardRaffle: {
       title: 'Optional prize raffle',
-      description: 'Each confirmed gift generates 1 automatic Lucky Number to draw.',
+      description: 'Every gift generates 1 automatic Lucky Number, with instant lookup on the page.',
       prizeLabel: 'Sample prize: R$ 200 Gift Card',
       ticketSample: 'No. #027',
     },
     card3: {
       title: 'Family guestbook wall',
-      description: 'Wishes stay saved for WhatsApp thank-yous and full PDF export.',
+      description: 'RSVP attendance, family messages, and thank-you tracking right in your dashboard.',
       author: 'Grandma Cida',
       quote: 'Wishing endless health to brighten our whole family!',
     },
@@ -441,7 +441,7 @@ const es: LandingDict = {
     secondaryCta: 'Ver página de ejemplo',
     pills: [
       'Gratis para crear',
-      'Porra y sorteo incluidos',
+      'Invitación, RSVP y quiniela incluidos',
       'Pix directo a tu cuenta',
     ],
   },
@@ -466,13 +466,13 @@ const es: LandingDict = {
         step: '01',
         title: 'Crea tu página',
         description:
-          'Agrega el nombre de los padres, la fecha y elige tu enlace. La vitrina ya viene lista.',
+          'Agrega los nombres, fecha, lugar y elige tu enlace. La vitrina ya viene lista.',
       },
       {
         step: '02',
         title: 'Envía por WhatsApp',
         description:
-          'La familia entra desde el celular sin instalar apps, vota en la porra y envía su regalo.',
+          'Envía el enlace o la invitación ilustrada con QR. La familia confirma asistencia y regala sin bajar apps.',
       },
       {
         step: '03',
@@ -487,7 +487,7 @@ const es: LandingDict = {
     title: 'Todo listo para encantar a tus invitados.',
     card1: {
       title: 'Vitrina de pañales lista',
-      description: 'Tallas RN, P, M, G y kits con precios fáciles de editar.',
+      description: 'Tallas RN, P, M, G y kits. Los invitados pueden elegir uno o varios artículos en la bolsa.',
       samples: [
         { title: 'Talla P', price: 'R$ 55' },
         { title: 'Talla M', price: 'R$ 85' },
@@ -502,13 +502,13 @@ const es: LandingDict = {
     },
     cardRaffle: {
       title: 'Sorteo opcional (Baby Rifa)',
-      description: 'Cada regalo genera 1 Número de la Suerte automático para sortear.',
+      description: 'Cada regalo genera 1 Número de la Suerte automático, con consulta directa en la página.',
       prizeLabel: 'Premio ejemplo: Tarjeta de Regalo R$ 200',
       ticketSample: 'N.º #027',
     },
     card3: {
       title: 'Muro de mensajes familiar',
-      description: 'Los recados quedan guardados para agradecer por WhatsApp o exportar a PDF.',
+      description: 'Confirmación de asistencia (RSVP), mensajes de la familia y control de agradecimientos en el panel.',
       author: 'Abuela Cida',
       quote: '¡Que venga con mucha salud para iluminar nuestra familia!',
     },
