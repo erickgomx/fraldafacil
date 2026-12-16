@@ -207,7 +207,7 @@ export function HeroPhoneMockup() {
     <div className="relative max-w-[330px] mx-auto w-full">
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -inset-6 rounded-full bg-gradient-to-tr from-terracotta-light/80 via-butter-light/60 to-sage-light/80 dark:from-terracotta/15 dark:via-transparent dark:to-sage/15 blur-2xl animate-ambient-drift-slow"
+        className="pointer-events-none select-none absolute -inset-6 rounded-full bg-gradient-to-tr from-terracotta-light/80 via-butter-light/60 to-sage-light/80 dark:from-terracotta/15 dark:via-transparent dark:to-sage/15 blur-2xl"
       />
 
       <div
@@ -215,10 +215,7 @@ export function HeroPhoneMockup() {
           simulatedCount === 0 ? 'justify-center sm:justify-between' : 'justify-between'
         }`}
       >
-        <div
-          style={{ animationDelay: '480ms' }}
-          className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#25202B] border border-warm-border dark:border-[#3F3847] px-3 py-1.5 shadow-subtle text-xs font-semibold text-charcoal-800 dark:text-stone-100 animate-hero-pop"
-        >
+        <div className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#25202B] border border-warm-border dark:border-[#3F3847] px-3 py-1.5 shadow-subtle text-xs font-semibold text-charcoal-800 dark:text-stone-100">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-sage opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-sage" />
@@ -346,11 +343,10 @@ export function HeroPhoneMockup() {
 
           {activeTab === 'gifts' ? (
             <div key="gifts" className="space-y-2 animate-step-enter">
-              {gifts.slice(0, 2).map((gift, idx) => (
+              {gifts.slice(0, 2).map((gift) => (
                 <div
                   key={gift.id}
-                  style={{ animationDelay: `${560 + idx * 100}ms` }}
-                  className="rounded-2xl bg-white dark:bg-[#25202B] border border-warm-border dark:border-[#3A3342] p-2.5 flex items-center gap-2.5 shadow-subtle animate-hero-rise"
+                  className="rounded-2xl bg-white dark:bg-[#25202B] border border-warm-border dark:border-[#3A3342] p-2.5 flex items-center gap-2.5 shadow-subtle"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -571,9 +567,6 @@ export function HeroPhoneMockup() {
       >
         <div
           key={`${toastIndex}-${currentToast.title}`}
-          style={{
-            animationDelay: simulatedCount === 0 && toastIndex === 0 ? '680ms' : '0ms',
-          }}
           className="flex items-start gap-2.5 animate-toast-enter"
         >
           <span

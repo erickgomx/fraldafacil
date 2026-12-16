@@ -17,32 +17,26 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden pt-5 sm:pt-12 pb-12 sm:pb-24 px-4 sm:px-6 bg-gradient-to-b from-cream-50 via-cream-50 to-cream-100/50 dark:from-[#151318] dark:via-[#151318] dark:to-[#1C1920]">
-      {/* Atmosfera luminosa sutil na paleta original */}
+      {/* Atmosfera luminosa sutil na paleta original (estática para 60fps no scroll) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-terracotta-light/70 dark:bg-terracotta/10 blur-3xl animate-ambient-drift"
+        className="pointer-events-none select-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-terracotta-light/70 dark:bg-terracotta/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute top-16 -right-24 w-[460px] h-[460px] rounded-full bg-sage-light/75 dark:bg-sage/10 blur-3xl animate-ambient-drift-slow"
+        className="pointer-events-none select-none absolute top-16 -right-24 w-[460px] h-[460px] rounded-full bg-sage-light/75 dark:bg-sage/10 blur-3xl"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Coluna Esquerda */}
         <div className="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-6">
-          <div
-            className="inline-flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 animate-hero-rise"
-            style={{ animationDelay: '80ms' }}
-          >
+          <div className="inline-flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
             <span className="font-hand text-xl sm:text-[1.8rem] text-terracotta font-semibold leading-none">
               {h.handNote}
             </span>
           </div>
 
-          <h1
-            className="t-display !text-[2rem] sm:!text-5xl lg:!text-[3.35rem] !leading-[1.08] animate-hero-rise"
-            style={{ animationDelay: '160ms' }}
-          >
+          <h1 className="t-display !text-[2rem] sm:!text-5xl lg:!text-[3.35rem] !leading-[1.08]">
             {h.titlePrefix}{' '}
             <span className="italic text-terracotta relative inline-block whitespace-nowrap">
               <span>{h.titleHighlight}</span>
@@ -59,24 +53,21 @@ export function HeroSection() {
                   strokeOpacity="0.55"
                   strokeWidth="3.5"
                   strokeLinecap="round"
+                  style={{ animationDelay: '1.25s' }}
                   className="animate-hero-underline"
                 />
               </svg>
             </span>
           </h1>
 
-          <p
-            className="t-lead !text-[15px] sm:!text-lg max-w-xl mx-auto lg:mx-0 animate-hero-rise"
-            style={{ animationDelay: '280ms' }}
-          >
+          <p className="t-lead !text-[15px] sm:!text-lg max-w-xl mx-auto lg:mx-0">
             {h.subtitle}
           </p>
 
           <div className="pt-0.5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4">
             <Link
               href="/cadastro"
-              style={{ animationDelay: '380ms' }}
-              className="w-full sm:w-auto btn btn-lg btn-primary btn-sheen min-h-[50px] shadow-[0_12px_28px_-8px_rgba(232,122,100,0.45)] active:scale-[0.98] transition-transform group animate-hero-pop"
+              className="w-full sm:w-auto btn btn-lg btn-primary btn-sheen min-h-[50px] shadow-[0_12px_28px_-8px_rgba(232,122,100,0.45)] active:scale-[0.98] transition-transform group"
             >
               <span>{h.primaryCta}</span>
               <ArrowRight
@@ -87,24 +78,19 @@ export function HeroSection() {
 
             <Link
               href="/demo"
-              style={{ animationDelay: '460ms' }}
-              className="w-full sm:w-auto btn btn-lg btn-secondary min-h-[46px] active:scale-[0.98] transition-transform animate-hero-pop"
+              className="w-full sm:w-auto btn btn-lg btn-secondary min-h-[46px] active:scale-[0.98] transition-transform"
             >
               {h.secondaryCta}
             </Link>
           </div>
 
           {/* Fatos objetivos do produto */}
-          <div
-            className="pt-1 sm:pt-2 max-w-lg mx-auto lg:mx-0 animate-hero-rise"
-            style={{ animationDelay: '520ms' }}
-          >
+          <div className="pt-1 sm:pt-2 max-w-lg mx-auto lg:mx-0">
             <div className="rounded-2xl bg-white/85 dark:bg-[#201D24] border border-warm-border/80 dark:border-[#322C38] grid grid-cols-3 divide-x divide-warm-border/70 dark:divide-[#322C38] shadow-subtle sm:bg-transparent sm:dark:bg-transparent sm:border-0 sm:shadow-none sm:divide-x-0 sm:gap-3">
-              {h.facts.map((fact, idx) => (
+              {h.facts.map((fact) => (
                 <div
                   key={fact.value}
-                  style={{ animationDelay: `${560 + idx * 80}ms` }}
-                  className="px-2 py-2.5 text-center sm:text-left sm:rounded-2xl sm:bg-white/85 sm:dark:bg-[#201D24] sm:border sm:border-warm-border/80 sm:dark:border-[#322C38] sm:px-3 sm:py-2.5 sm:shadow-subtle animate-hero-pop"
+                  className="px-2 py-2.5 text-center sm:text-left sm:rounded-2xl sm:bg-white/85 sm:dark:bg-[#201D24] sm:border sm:border-warm-border/80 sm:dark:border-[#322C38] sm:px-3 sm:py-2.5 sm:shadow-subtle"
                 >
                   <span className="font-serif text-base sm:text-xl font-bold text-charcoal-900 tabular-nums block leading-tight">
                     {fact.value}
@@ -118,10 +104,7 @@ export function HeroSection() {
           </div>
 
           {/* Checklist de confiança + selo Mercado Pago */}
-          <div
-            className="space-y-2.5 pt-0.5 sm:pt-1 animate-hero-rise"
-            style={{ animationDelay: '660ms' }}
-          >
+          <div className="space-y-2.5 pt-0.5 sm:pt-1">
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-2">
               {h.pills.map((pill) => (
                 <div
@@ -147,10 +130,7 @@ export function HeroSection() {
         </div>
 
         {/* Coluna Direita */}
-        <div
-          className="lg:col-span-6 animate-hero-phone"
-          style={{ animationDelay: '320ms' }}
-        >
+        <div className="lg:col-span-6">
           <HeroPhoneMockup />
         </div>
       </div>

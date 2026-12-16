@@ -23,6 +23,7 @@ export interface BrandLoaderProps {
   className?: string; // Classes CSS adicionais
   minDurationMs?: number; // Tempo mínimo de permanência para evitar flicker visual (padrão 500ms)
   visible?: boolean; // Controle explícito de visibilidade booleana
+  showBrandName?: boolean; // Exibe o texto "Fralda.Online" abaixo da logo
 }
 
 export default function BrandLoader({
@@ -30,6 +31,7 @@ export default function BrandLoader({
   className = '',
   minDurationMs = 500,
   visible,
+  showBrandName = true,
 }: BrandLoaderProps) {
   // Se 'visible' não for fornecido, opera como uncontrolled (ex: em loading.tsx)
   const isControlled = typeof visible === 'boolean';
@@ -63,15 +65,15 @@ export default function BrandLoader({
     };
   }, [visible, minDurationMs, isControlled]);
 
-  // Conteúdo visual animado com framer-motion (pulsação suave e halo de luz dourada)
+  // Conteúdo visual animado com framer-motion (pulsação suave e halo de luz)
   const loaderBody = (
     <motion.div
       key="brand-loader-content"
       initial={{ opacity: 0, scale: 0.86 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.88, transition: { duration: 0.24, ease: 'easeInOut' } }}
+      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.24, ease: 'easeInOut' } }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative flex items-center justify-center select-none ${className}`}
+      className={`relative flex flex-col items-center justify-center gap-3.5 sm:gap-4 select-none ${className}`}
     >
       <motion.div
         animate={{
@@ -120,6 +122,19 @@ export default function BrandLoader({
           />
         </div>
       </motion.div>
+
+      {showBrandName && (
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className={`font-serif font-bold tracking-tight text-charcoal-900 dark:text-stone-100 ${
+            fullScreen ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
+          }`}
+        >
+          Fralda<span className="text-terracotta">.Online</span>
+        </motion.p>
+      )}
     </motion.div>
   );
 
@@ -144,7 +159,7 @@ export default function BrandLoader({
             key="brand-loader-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.24 } }}
+            exit={{ opacity: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-cream-50/95 dark:bg-[#141216]/95 backdrop-blur-sm"
           >
             {loaderBody}

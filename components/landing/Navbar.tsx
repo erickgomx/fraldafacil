@@ -41,7 +41,7 @@ export function Navbar() {
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream-50/90 backdrop-blur-md border-b border-warm-border/60 animate-hero-nav">
+    <header className="sticky top-0 z-50 bg-cream-50/90 backdrop-blur-md border-b border-warm-border/60">
       <div className="max-w-[74rem] mx-auto px-3.5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2.5">
         <Link
           href="/"

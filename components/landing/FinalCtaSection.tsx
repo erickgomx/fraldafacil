@@ -20,7 +20,7 @@ export function FinalCtaSection() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-terracotta/15 blur-3xl animate-ambient-drift"
+            className="pointer-events-none select-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-terracotta/15 blur-3xl"
           />
 
           <div className="relative z-10">
