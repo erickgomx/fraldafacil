@@ -248,6 +248,283 @@ const pt = {
     floatingSubtitle: 'Crie sua página e receba via Pix em menos de 2 minutos.',
     floatingCta: 'Criar Página',
   },
+  home: {
+    navbar: {
+      logoAria: 'Fralda Online — Página inicial',
+      navAria: 'Navegação principal',
+      mobileNavAria: 'Menu móvel',
+      openMenuAria: 'Abrir menu de navegação',
+      closeMenuAria: 'Fechar menu de navegação',
+      anchors: {
+        howItWorks: 'Como funciona',
+        whyDigital: 'Por que digital?',
+        realLists: 'Listas reais',
+        pricing: 'Preço (Grátis)',
+        faq: 'Dúvidas',
+      },
+      login: 'Entrar',
+      createFree: 'Criar Lista Grátis',
+    },
+    hero: {
+      handNote: 'para curtir a espera sem estresse',
+      titlePrefix: 'O chá de fraldas digital onde você recebe o valor',
+      titleHighlight: 'direto no Pix.',
+      subtitle:
+        'Crie sua lista personalizada em 2 minutos, compartilhe no WhatsApp e receba os presentes em dinheiro — sem estocar pacotes que o bebê vai perder em semanas.',
+      primaryCta: 'Criar minha lista grátis',
+      secondaryCta: 'Ver lista de exemplo',
+      facts: [
+        { value: '2 min', label: 'para criar e compartilhar' },
+        { value: 'R$ 0', label: 'de mensalidade' },
+        { value: 'Pix', label: 'direto no Mercado Pago' },
+      ],
+      pills: [
+        '100% gratuito para começar',
+        'Pix direto na sua conta',
+        'Convidados não baixam nada',
+      ],
+      paymentsSafeVia: 'Pagamentos seguros via',
+    },
+    phoneMockup: {
+      simulateBadge: 'Simule como convidado',
+      reset: 'Resetar',
+      coverAlt: 'Léo e Marina esperando o bebê',
+      showerTitle: 'Chá do Léo & Marina',
+      raisedSummary: '{pct}% arrecadado',
+      ofWord: 'de',
+      tabListAria: 'Visualizar recursos da página do chá',
+      tabGifts: 'Lista de Fraldas',
+      tabPoll: 'Bolão & Recados',
+      giftButton: 'Presentear',
+      gifts: [
+        'Fralda Pampers Confort Sec G',
+        'Kit Lenços Umedecidos',
+        'Kit Hora do Banho',
+      ],
+      pollTitle: 'Bolão do Bebê · toque para votar',
+      votesCount: '{count} votos',
+      teamBoy: 'Menino',
+      teamGirl: 'Menina',
+      guestbookQuote:
+        'Que venha com muita saúde para encher a casa de alegria!',
+      guestbookLabel: 'Mural da família',
+      guestbookAuthor: 'Vovó Cida',
+      dialogAria: 'Simular presente: {title}',
+      closeDialogAria: 'Fechar simulação',
+      giftSentTitle: 'Presente enviado via Pix!',
+      giftSentSubtitle: 'Total da lista atualizado em tempo real.',
+      backToList: 'Voltar à lista',
+      qrAria: 'QR Code Pix ilustrativo',
+      pixInstantBadge: 'Pix instantâneo • Léo & Marina',
+      simulateGiftCta: 'Simular presente',
+      simulatedToastTitle: 'Você simulou {title}',
+      simulatedToastMsg: '+ {price} direto no Pix',
+      initialToasts: [
+        {
+          title: 'Tiago acabou de enviar 2x Fralda M',
+          msg: '"Que venha com muita saúde!"',
+        },
+        {
+          title: 'Tia Helena presenteou Kit Banho',
+          msg: '"Muitas bênçãos pro bebê!"',
+        },
+        {
+          title: 'Mariana enviou Cota Fralda G via Pix',
+          msg: '"Parabéns ao casal!"',
+        },
+      ],
+    },
+    benefits: {
+      eyebrow: 'Por que escolher o digital',
+      title: 'Por que o Chá Digital é muito melhor que o tradicional?',
+      sizeOnDemand: 'Tam. M sob demanda',
+      usefulBadge: '100% útil',
+      pixFastBadge: 'Pix 10s',
+      noAppNote: 'Sem aplicativo e sem frete caro para parentes distantes',
+      quoteText: 'Que venha com muita saúde para iluminar nossa família!',
+      quoteAuthor: 'Vovó Cida',
+      cards: [
+        {
+          title: 'Zero desperdício',
+          description:
+            'O bebê cresce rápido. Com o Pix, você compra o tamanho exato na hora que precisar.',
+        },
+        {
+          title: 'Prático para quem mora longe',
+          description:
+            'Avós, tios e amigos de qualquer lugar presenteiam pelo WhatsApp em 10 segundos.',
+        },
+        {
+          title: 'Mural de carinho',
+          description:
+            'Receba recados emocionantes junto com cada presente e guarde de lembrança.',
+        },
+      ],
+    },
+    comparison: {
+      eyebrow: 'Comparativo real',
+      title: 'Menos trabalho e zero fralda sobrando no armário',
+      subtitle:
+        'Veja na prática por que famílias trocam o chá tradicional pela lista digital.',
+      traditionalTitle: 'Chá Tradicional Físico',
+      traditionalPoints: [
+        'Pacotes P e RN sobrando fechados porque o bebê cresceu rápido',
+        'Convidados de outras cidades ficam de fora ou pagam frete caro',
+        'Difícil controlar quem deu o quê e agradecer todo mundo',
+        'Gasto alto com salão, decoração e logística de entrega',
+      ],
+      recommendedBadge: 'Recomendado',
+      digitalTitle: 'Chá Digital na Fralda Online',
+      digitalPoints: [
+        'Dinheiro direto no Pix para comprar o tamanho e a marca certos sob demanda',
+        'Qualquer pessoa presenteia pelo WhatsApp em segundos, de qualquer lugar',
+        'Painel automático com histórico de presentes, RSVP e mural de recados',
+        'Criação 100% gratuita e online em 2 minutos, sem precisar de festa presencial',
+      ],
+      formatsTitle: 'Formatos prontos para o seu momento',
+      formatsDemoCta: 'Ver lista de exemplo interativa',
+      formatCards: [
+        {
+          title: 'Chá de Fraldas Online',
+          description: 'Lista de fraldas por tamanho convertida direto no Pix.',
+        },
+        {
+          title: 'Chá Revelação com Bolão',
+          description: 'Palpites divertidos dos convidados com presentes via Pix.',
+        },
+        {
+          title: 'Chá Rifa com Sorteio',
+          description: 'Cartela digital com escolha de números e sorteio integrado.',
+        },
+      ],
+    },
+    howItWorks: {
+      eyebrow: 'Simples assim',
+      title: 'Pronto em 3 passos simples',
+      subtitle:
+        'Sem planilhas, sem complicação e sem pedir para ninguém baixar aplicativo.',
+      steps: [
+        {
+          title: 'Personalize sua página',
+          description:
+            'Escolha a foto de capa, o nome do bebê, a meta e os itens da lista.',
+          chip: 'Capa + Meta + Lista pronta',
+        },
+        {
+          title: 'Compartilhe um único link',
+          description:
+            'Envie no grupo da família, no Instagram ou junto com o convite digital no WhatsApp.',
+          chip: 'fralda.online/seu-cha',
+        },
+        {
+          title: 'Acompanhe e receba no Pix',
+          description:
+            'Veja os recados chegando em tempo real e receba o valor diretamente na sua conta.',
+          chip: 'Mercado Pago',
+        },
+      ],
+      cta: 'Criar minha lista grátis',
+    },
+    calculatorGuideLink: 'Abrir guia completo da calculadora de fraldas',
+    trustFees: {
+      freePrice: 'R$ 0',
+      freeLabel: 'para criar e usar',
+      eyebrow: 'Preço & Transparência',
+      title: 'Grátis para criar. Você só paga se receber presentes.',
+      subtitle:
+        'Sem mensalidade. Cobramos 4,99% + taxa do Mercado Pago (0,99% no Pix ou 3,99% no cartão).',
+      pillars: [
+        {
+          title: 'Grátis para criar',
+          description:
+            'R$ 0 para montar, personalizar sua página e compartilhar no WhatsApp, sem mensalidade.',
+        },
+        {
+          title: 'Checkout seguro via Pix',
+          description:
+            'Pix ou cartão processados com segurança pelo Mercado Pago, direto para a sua conta.',
+        },
+        {
+          title: 'Controle total no painel',
+          description:
+            'Escolha quem cobre a taxa e acompanhe cada centavo e recado em tempo real.',
+        },
+      ],
+      simEyebrow: 'Simule quanto cai na sua conta',
+      simTitle: 'Escolha o valor do presente e quem assume a taxa',
+      feePayerAria: 'Quem assume as taxas',
+      guestPays: 'Convidado assume',
+      parentsPay: 'Pais assumem',
+      giftValueLabel: 'Valor do presente:',
+      pixTitle: 'Pagamento via Pix',
+      pixBadge: '4,99% + 0,99% MP',
+      cardTitle: 'Cartão de Crédito',
+      cardBadge: '4,99% + 3,99% MP',
+      guestPaysLabel: 'Convidado paga',
+      youReceiveLabel: 'Você recebe líquido',
+      securityLine: 'O dinheiro vai direto para sua conta com segurança pelo',
+      footnote:
+        'Você escolhe quem assume a taxa a qualquer momento nas configurações do painel.',
+    },
+    faq: {
+      eyebrow: 'Dúvidas frequentes',
+      title: 'Tudo o que você precisa saber',
+      subtitle: 'Respostas diretas para você montar sua lista com tranquilidade.',
+      items: [
+        {
+          q: 'Preciso pagar alguma coisa para criar minha lista?',
+          a: 'Não! Criar, personalizar sua página com fotos e compartilhar o link com os convidados é 100% gratuito (R$ 0) e sem mensalidade. Só existe taxa quando um presente é confirmado (4,99% da plataforma + 0,99% no Pix ou 3,99% no cartão do Mercado Pago), e no painel vocês escolhem se ela é repassada ao convidado ou assumida pelos pais.',
+        },
+        {
+          q: 'Como e quando o dinheiro dos presentes cai na minha conta?',
+          a: 'Os pagamentos são processados diretamente pelo Mercado Pago via Pix ou cartão de crédito. O valor cai direto na conta Mercado Pago conectada pelos pais, sem precisar acumular saldo mínimo nem aguardar liberação manual nossa.',
+        },
+        {
+          q: 'Funciona para Chá Revelação ou Chá de Bebê tradicional?',
+          a: 'Sim! Além do Chá de Fraldas Online, você pode configurar sua página como Chá Revelação (com bolão de palpites divertido para os convidados votarem) ou Chá Rifa, tudo no mesmo lugar e com mural de recados.',
+        },
+        {
+          q: 'Os convidados precisam criar conta ou baixar algum aplicativo?',
+          a: 'De jeito nenhum. Basta abrir o link que vocês enviaram no WhatsApp, escolher o pacote de fraldas ou cota desejada, escrever um recado carinhoso e concluir pelo Pix ou cartão em poucos segundos — direto no navegador do celular.',
+        },
+        {
+          q: 'Posso personalizar os itens e valores das fraldas?',
+          a: 'Sim, totalmente. Você pode usar nossa lista pronta como ponto de partida ou editar nomes, tamanhos (RN, P, M, G, XG), valores e fotos dos itens, além de personalizar a meta do chá e a mensagem de boas-vindas.',
+        },
+        {
+          q: 'É indelicado pedir o valor em dinheiro no Pix?',
+          a: 'Pelo contrário! Em vez de mandar uma chave Pix fria no grupo da família, o convidado entra em uma página acolhedora com a foto de vocês, escolhe "pacotes de fraldas" com fotos de forma lúdica e deixa uma mensagem afetuosa no mural — mantendo todo o carinho do chá tradicional com muito mais praticidade.',
+        },
+      ],
+    },
+    finalCta: {
+      handNote: 'leva só 2 minutinhos',
+      title: 'Monte seu chá de fraldas digital em menos de 2 minutos.',
+      subtitle:
+        'Comece gratuitamente agora mesmo, receba os presentes via Pix direto na sua conta e guarde para sempre as mensagens de carinho no mural.',
+      primaryCta: 'Criar minha lista grátis',
+      secondaryCta: 'Ver lista de exemplo',
+    },
+    footer: {
+      description:
+        'Chá de fraldas, chá revelação e chá rifa online com recebimento em dinheiro direto via Pix.',
+      paymentsVia: 'Pagamentos via',
+      navTitle: 'Navegação',
+      toolsTitle: 'Ferramentas & Formatos',
+      legalTitle: 'Transparência & Suporte',
+      toolLinks: [
+        'Ver lista de exemplo',
+        'Chá de Fraldas Online',
+        'Chá Revelação Online',
+        'Chá Rifa Online',
+        'Calculadora de Fraldas',
+      ],
+      terms: 'Termos de Uso',
+      privacy: 'Política de Privacidade',
+      copyright: '© {year} Fralda Online — Todos os direitos reservados.',
+      madeWithCare: 'Feito com carinho para famílias no Brasil.',
+    },
+  },
 };
 
 export type LandingDict = typeof pt;
@@ -501,6 +778,283 @@ const en: LandingDict = {
     floatingSubtitle: 'Create your page and receive via Pix in under 2 minutes.',
     floatingCta: 'Create Page',
   },
+  home: {
+    navbar: {
+      logoAria: 'Fralda Online — Home',
+      navAria: 'Main navigation',
+      mobileNavAria: 'Mobile menu',
+      openMenuAria: 'Open navigation menu',
+      closeMenuAria: 'Close navigation menu',
+      anchors: {
+        howItWorks: 'How it works',
+        whyDigital: 'Why digital?',
+        realLists: 'Formats',
+        pricing: 'Pricing (Free)',
+        faq: 'FAQ',
+      },
+      login: 'Sign in',
+      createFree: 'Create Free List',
+    },
+    hero: {
+      handNote: 'enjoy the wait without the stress',
+      titlePrefix: 'The digital baby shower where you receive gifts',
+      titleHighlight: 'straight via Pix.',
+      subtitle:
+        'Create your custom registry in 2 minutes, share on WhatsApp, and receive cash gifts — without stockpiling diaper packs your baby will outgrow in weeks.',
+      primaryCta: 'Create my free list',
+      secondaryCta: 'See example list',
+      facts: [
+        { value: '2 min', label: 'to create and share' },
+        { value: 'R$ 0', label: 'monthly fee' },
+        { value: 'Pix', label: 'direct to Mercado Pago' },
+      ],
+      pills: [
+        '100% free to get started',
+        'Direct Pix payouts to your account',
+        'No app download for guests',
+      ],
+      paymentsSafeVia: 'Secure payments via',
+    },
+    phoneMockup: {
+      simulateBadge: 'Try as a guest',
+      reset: 'Reset',
+      coverAlt: 'Léo and Marina expecting their baby',
+      showerTitle: 'Léo & Marina’s Shower',
+      raisedSummary: '{pct}% raised',
+      ofWord: 'of',
+      tabListAria: 'Preview shower page features',
+      tabGifts: 'Diaper List',
+      tabPoll: 'Poll & Notes',
+      giftButton: 'Send Gift',
+      gifts: [
+        'Pampers Confort Sec Size G',
+        'Baby Wipes Bundle',
+        'Bath Time Kit',
+      ],
+      pollTitle: 'Baby Poll · tap to vote',
+      votesCount: '{count} votes',
+      teamBoy: 'Boy',
+      teamGirl: 'Girl',
+      guestbookQuote:
+        'Wishing endless health to fill your home with joy!',
+      guestbookLabel: 'Family guestbook',
+      guestbookAuthor: 'Grandma Cida',
+      dialogAria: 'Simulate gift: {title}',
+      closeDialogAria: 'Close simulation',
+      giftSentTitle: 'Gift sent via Pix!',
+      giftSentSubtitle: 'Registry total updated in real time.',
+      backToList: 'Back to list',
+      qrAria: 'Illustrative Pix QR Code',
+      pixInstantBadge: 'Instant Pix • Léo & Marina',
+      simulateGiftCta: 'Simulate gift',
+      simulatedToastTitle: 'You simulated {title}',
+      simulatedToastMsg: '+ {price} straight via Pix',
+      initialToasts: [
+        {
+          title: 'Tiago just sent 2x Diapers M',
+          msg: '"Wishing baby lots of health!"',
+        },
+        {
+          title: 'Aunt Helena gifted Bath Kit',
+          msg: '"So many blessings for baby!"',
+        },
+        {
+          title: 'Mariana sent Diaper G Share via Pix',
+          msg: '"Congratulations to you both!"',
+        },
+      ],
+    },
+    benefits: {
+      eyebrow: 'Why go digital',
+      title: 'Why is a Digital Shower so much better than a traditional one?',
+      sizeOnDemand: 'Size M on demand',
+      usefulBadge: '100% useful',
+      pixFastBadge: 'Pix 10s',
+      noAppNote: 'No app and no expensive shipping for distant relatives',
+      quoteText: 'Wishing endless health to brighten our whole family!',
+      quoteAuthor: 'Grandma Cida',
+      cards: [
+        {
+          title: 'Zero waste',
+          description:
+            'Babies grow fast. With Pix, you buy the exact size right when your baby needs it.',
+        },
+        {
+          title: 'Easy for distant loved ones',
+          description:
+            'Grandparents, aunts, and friends anywhere can send a gift via WhatsApp in 10 seconds.',
+        },
+        {
+          title: 'Warm guestbook wall',
+          description:
+            'Receive heartfelt notes along with every gift and keep them as a lasting memory.',
+        },
+      ],
+    },
+    comparison: {
+      eyebrow: 'Side-by-side comparison',
+      title: 'Less work and zero unused diapers piling up',
+      subtitle:
+        'See why families choose an online registry over a traditional physical diaper shower.',
+      traditionalTitle: 'Traditional Physical Shower',
+      traditionalPoints: [
+        'Newborn and S packs left unopened because baby outgrew them quickly',
+        'Out-of-town guests miss out or pay steep shipping costs',
+        'Hard to track who gave what and thank everyone properly',
+        'High expenses on venue, decor, and delivery logistics',
+      ],
+      recommendedBadge: 'Recommended',
+      digitalTitle: 'Digital Shower on Fralda Online',
+      digitalPoints: [
+        'Cash straight via Pix to buy the exact brand and size on demand',
+        'Anyone can send a gift via WhatsApp in seconds from anywhere',
+        'Automatic dashboard with gift history, RSVP, and guestbook wall',
+        '100% free online setup in 2 minutes with no in-person party required',
+      ],
+      formatsTitle: 'Ready formats for your celebration',
+      formatsDemoCta: 'See interactive example list',
+      formatCards: [
+        {
+          title: 'Online Diaper Shower',
+          description: 'Diaper registry by size converted straight into Pix.',
+        },
+        {
+          title: 'Gender Reveal & Poll',
+          description: 'Fun Boy or Girl guest guesses paired with Pix gifts.',
+        },
+        {
+          title: 'Online Baby Raffle',
+          description: 'Digital raffle board with automatic lucky numbers.',
+        },
+      ],
+    },
+    howItWorks: {
+      eyebrow: 'Simple as that',
+      title: 'Ready in 3 simple steps',
+      subtitle:
+        'No spreadsheets, no hassle, and no need for anyone to download an app.',
+      steps: [
+        {
+          title: 'Customize your page',
+          description:
+            'Add your cover photo, baby name, goal, and customize your gift items.',
+          chip: 'Cover + Goal + Ready list',
+        },
+        {
+          title: 'Share a single link',
+          description:
+            'Send it to the family group chat, Instagram, or with your digital WhatsApp invite.',
+          chip: 'fralda.online/your-shower',
+        },
+        {
+          title: 'Track and receive via Pix',
+          description:
+            'Watch heartfelt messages arrive in real time and receive funds directly in your account.',
+          chip: 'Mercado Pago',
+        },
+      ],
+      cta: 'Create my free list',
+    },
+    calculatorGuideLink: 'Open complete diaper calculator guide',
+    trustFees: {
+      freePrice: 'R$ 0',
+      freeLabel: 'to create & use',
+      eyebrow: 'Pricing & Transparency',
+      title: 'Free to create. You only pay when you receive gifts.',
+      subtitle:
+        'No monthly fee. We charge 4.99% + Mercado Pago fee (0.99% Pix or 3.99% card).',
+      pillars: [
+        {
+          title: 'Free to create',
+          description:
+            'R$ 0 to set up, customize your page, and share on WhatsApp with zero monthly fees.',
+        },
+        {
+          title: 'Secure Pix checkout',
+          description:
+            'Pix or credit card processed securely by Mercado Pago straight to your account.',
+        },
+        {
+          title: 'Full dashboard control',
+          description:
+            'Choose who covers processing fees and track every gift and message in real time.',
+        },
+      ],
+      simEyebrow: 'Simulate your net payout',
+      simTitle: 'Pick a gift amount and who covers the fee',
+      feePayerAria: 'Who covers processing fees',
+      guestPays: 'Guest covers fee',
+      parentsPay: 'Parents cover fee',
+      giftValueLabel: 'Gift amount:',
+      pixTitle: 'Pix Payment',
+      pixBadge: '4.99% + 0.99% MP',
+      cardTitle: 'Credit Card',
+      cardBadge: '4.99% + 3.99% MP',
+      guestPaysLabel: 'Guest pays',
+      youReceiveLabel: 'You receive net',
+      securityLine: 'Funds settle straight into your account safely via',
+      footnote:
+        'Switch who covers the fee anytime inside your dashboard settings.',
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Everything you need to know',
+      subtitle: 'Straightforward answers so you can build your registry with peace of mind.',
+      items: [
+        {
+          q: 'Do I need to pay anything to create my registry?',
+          a: 'No! Creating, customizing your page with photos, and sharing the link with guests is 100% free (R$ 0) with no monthly fees. Fees apply only when a gift is confirmed (4.99% platform fee + 0.99% Pix or 3.99% card from Mercado Pago), and you choose in settings whether guests or parents cover it.',
+        },
+        {
+          q: 'How and when does gift money reach my account?',
+          a: 'Payments are processed directly through Mercado Pago via Pix or credit card. Funds go straight into the Mercado Pago account connected by the parents, with no minimum balance or manual payout hold.',
+        },
+        {
+          q: 'Does it work for Gender Reveal or traditional Baby Showers?',
+          a: 'Yes! Besides an Online Diaper Shower, you can set up your page as a Gender Reveal (with a fun Boy or Girl guessing poll) or Baby Raffle, all in one place with a guestbook wall.',
+        },
+        {
+          q: 'Do guests need to create an account or install an app?',
+          a: 'Not at all. They just tap the link you shared on WhatsApp, choose a diaper pack or cash gift, write a warm note, and pay via Pix or card in seconds right from their mobile browser.',
+        },
+        {
+          q: 'Can I customize the diaper items and prices?',
+          a: 'Yes, completely. You can start from our ready-made list or edit titles, sizes (NB, S, M, L, XL), prices, and photos, as well as your shower goal and welcome story.',
+        },
+        {
+          q: 'Is it awkward to ask for cash via Pix?',
+          a: 'Quite the opposite! Instead of dropping a cold Pix key in the family chat, guests visit a warm page featuring your photo, pick illustrated "diaper packs," and leave a heartfelt message on the wall — keeping all the charm of a traditional shower with far more convenience.',
+        },
+      ],
+    },
+    finalCta: {
+      handNote: 'takes just 2 minutes',
+      title: 'Launch your digital diaper shower in under 2 minutes.',
+      subtitle:
+        'Get started for free today, receive gifts via Pix directly in your account, and treasure every loving message on your wall.',
+      primaryCta: 'Create my free list',
+      secondaryCta: 'See example list',
+    },
+    footer: {
+      description:
+        'Online diaper shower, gender reveal, and baby raffle with direct cash payouts via Pix.',
+      paymentsVia: 'Payments via',
+      navTitle: 'Navigation',
+      toolsTitle: 'Tools & Formats',
+      legalTitle: 'Transparency & Support',
+      toolLinks: [
+        'See example list',
+        'Online Diaper Shower',
+        'Online Gender Reveal',
+        'Online Baby Raffle',
+        'Diaper Calculator',
+      ],
+      terms: 'Terms of Use',
+      privacy: 'Privacy Policy',
+      copyright: '© {year} Fralda Online — All rights reserved.',
+      madeWithCare: 'Made with care for families in Brazil.',
+    },
+  },
 };
 
 const es: LandingDict = {
@@ -751,6 +1305,283 @@ const es: LandingDict = {
     floatingTitle: '¿Listos para su propio Baby Shower?',
     floatingSubtitle: 'Crea tu página y cobra vía Pix en menos de 2 minutos.',
     floatingCta: 'Crear Página',
+  },
+  home: {
+    navbar: {
+      logoAria: 'Fralda Online — Inicio',
+      navAria: 'Navegación principal',
+      mobileNavAria: 'Menú móvil',
+      openMenuAria: 'Abrir menú de navegación',
+      closeMenuAria: 'Cerrar menú de navegación',
+      anchors: {
+        howItWorks: 'Cómo funciona',
+        whyDigital: '¿Por qué digital?',
+        realLists: 'Formatos',
+        pricing: 'Precio (Gratis)',
+        faq: 'Dudas',
+      },
+      login: 'Entrar',
+      createFree: 'Crear Lista Gratis',
+    },
+    hero: {
+      handNote: 'disfruta la espera sin estrés',
+      titlePrefix: 'El baby shower digital donde recibes el valor',
+      titleHighlight: 'directo por Pix.',
+      subtitle:
+        'Crea tu lista personalizada en 2 minutos, compártela por WhatsApp y recibe los regalos en dinero — sin acumular paquetes que el bebé dejará en semanas.',
+      primaryCta: 'Crear mi lista gratis',
+      secondaryCta: 'Ver lista de ejemplo',
+      facts: [
+        { value: '2 min', label: 'para crear y compartir' },
+        { value: 'R$ 0', label: 'de mensualidad' },
+        { value: 'Pix', label: 'directo en Mercado Pago' },
+      ],
+      pills: [
+        '100% gratis para empezar',
+        'Pix directo a tu cuenta',
+        'Sin descargar apps',
+      ],
+      paymentsSafeVia: 'Pagos seguros vía',
+    },
+    phoneMockup: {
+      simulateBadge: 'Prueba como invitado',
+      reset: 'Reiniciar',
+      coverAlt: 'Léo y Marina esperando a su bebé',
+      showerTitle: 'Shower de Léo & Marina',
+      raisedSummary: '{pct}% recaudado',
+      ofWord: 'de',
+      tabListAria: 'Ver funciones de la página del evento',
+      tabGifts: 'Lista de Pañales',
+      tabPoll: 'Porra y Mensajes',
+      giftButton: 'Regalar',
+      gifts: [
+        'Pañal Pampers Confort Sec G',
+        'Kit Toallitas Húmedas',
+        'Kit Hora del Baño',
+      ],
+      pollTitle: 'Porra del Bebé · toca para votar',
+      votesCount: '{count} votos',
+      teamBoy: 'Niño',
+      teamGirl: 'Niña',
+      guestbookQuote:
+        '¡Que venga con mucha salud para llenar la casa de alegría!',
+      guestbookLabel: 'Muro familiar',
+      guestbookAuthor: 'Abuela Cida',
+      dialogAria: 'Simular regalo: {title}',
+      closeDialogAria: 'Cerrar simulación',
+      giftSentTitle: '¡Regalo enviado vía Pix!',
+      giftSentSubtitle: 'Total de la lista actualizado en tiempo real.',
+      backToList: 'Volver a la lista',
+      qrAria: 'Código QR Pix ilustrativo',
+      pixInstantBadge: 'Pix instantáneo • Léo & Marina',
+      simulateGiftCta: 'Simular regalo',
+      simulatedToastTitle: 'Simulaste {title}',
+      simulatedToastMsg: '+ {price} directo por Pix',
+      initialToasts: [
+        {
+          title: 'Tiago acaba de enviar 2x Pañal M',
+          msg: '"¡Que venga con mucha salud!"',
+        },
+        {
+          title: 'Tía Helena regaló Kit Baño',
+          msg: '"¡Muchas bendiciones para el bebé!"',
+        },
+        {
+          title: 'Mariana envió Cuota Pañal G por Pix',
+          msg: '"¡Felicidades a los papás!"',
+        },
+      ],
+    },
+    benefits: {
+      eyebrow: 'Por qué elegir lo digital',
+      title: '¿Por qué el Shower Digital es mucho mejor que el tradicional?',
+      sizeOnDemand: 'Talla M bajo demanda',
+      usefulBadge: '100% útil',
+      pixFastBadge: 'Pix 10s',
+      noAppNote: 'Sin aplicación y sin envíos costosos para familiares lejanos',
+      quoteText: '¡Que venga con mucha salud para iluminar nuestra familia!',
+      quoteAuthor: 'Abuela Cida',
+      cards: [
+        {
+          title: 'Cero desperdicio',
+          description:
+            'El bebé crece rápido. Con Pix, compras la talla exacta justo cuando la necesites.',
+        },
+        {
+          title: 'Práctico para quienes viven lejos',
+          description:
+            'Abuelos, tíos y amigos de cualquier lugar regalan por WhatsApp en 10 segundos.',
+        },
+        {
+          title: 'Muro de cariño',
+          description:
+            'Recibe mensajes emotivos junto con cada regalo y guárdalos de recuerdo.',
+        },
+      ],
+    },
+    comparison: {
+      eyebrow: 'Comparativa real',
+      title: 'Menos trabajo y cero pañales sobrando en el armario',
+      subtitle:
+        'Mira en la práctica por qué las familias prefieren la lista digital frente al evento físico.',
+      traditionalTitle: 'Baby Shower Tradicional Físico',
+      traditionalPoints: [
+        'Paquetes RN y P sin abrir porque el bebé creció rápido',
+        'Invitados de otras ciudades se quedan fuera o pagan envío caro',
+        'Difícil controlar quién regaló qué y agradecer a todos',
+        'Gasto alto en salón, decoración y logística de entrega',
+      ],
+      recommendedBadge: 'Recomendado',
+      digitalTitle: 'Shower Digital en Fralda Online',
+      digitalPoints: [
+        'Dinero directo por Pix para comprar la talla y marca correctas bajo demanda',
+        'Cualquier persona regala por WhatsApp en segundos desde donde esté',
+        'Panel automático con historial de regalos, asistencia y muro de mensajes',
+        'Creación 100% gratis y online en 2 minutos, sin fiesta presencial obligatoria',
+      ],
+      formatsTitle: 'Formatos listos para tu momento',
+      formatsDemoCta: 'Ver lista de ejemplo interactiva',
+      formatCards: [
+        {
+          title: 'Baby Shower Online',
+          description: 'Lista de pañales por talla convertida directo a Pix.',
+        },
+        {
+          title: 'Revelación con Porra',
+          description: 'Apuestas divertidas de Niño o Niña con regalos vía Pix.',
+        },
+        {
+          title: 'Baby Rifa con Sorteo',
+          description: 'Cartilla digital con elección de números y sorteo integrado.',
+        },
+      ],
+    },
+    howItWorks: {
+      eyebrow: 'Así de simple',
+      title: 'Listo en 3 pasos simples',
+      subtitle:
+        'Sin hojas de cálculo, sin complicaciones y sin pedir a nadie que instale apps.',
+      steps: [
+        {
+          title: 'Personaliza tu página',
+          description:
+            'Elige la foto de portada, el nombre del bebé, la meta y los artículos de la lista.',
+          chip: 'Portada + Meta + Lista lista',
+        },
+        {
+          title: 'Comparte un solo enlace',
+          description:
+            'Envíalo al grupo familiar, en Instagram o junto con tu invitación digital por WhatsApp.',
+          chip: 'fralda.online/tu-shower',
+        },
+        {
+          title: 'Sigue y recibe por Pix',
+          description:
+            'Mira los mensajes llegando en tiempo real y recibe el saldo directo en tu cuenta.',
+          chip: 'Mercado Pago',
+        },
+      ],
+      cta: 'Crear mi lista gratis',
+    },
+    calculatorGuideLink: 'Abrir guía completa de la calculadora de pañales',
+    trustFees: {
+      freePrice: 'R$ 0',
+      freeLabel: 'para crear y usar',
+      eyebrow: 'Precio y Transparencia',
+      title: 'Gratis para crear. Solo pagas si recibes regalos.',
+      subtitle:
+        'Sin mensualidad. Cobramos 4,99% + tarifa de Mercado Pago (0,99% Pix o 3,99% tarjeta).',
+      pillars: [
+        {
+          title: 'Gratis para crear',
+          description:
+            'R$ 0 para armar, personalizar tu página y compartir por WhatsApp, sin mensualidad.',
+        },
+        {
+          title: 'Pago seguro vía Pix',
+          description:
+            'Pix o tarjeta procesados con seguridad por Mercado Pago, directo a tu cuenta.',
+        },
+        {
+          title: 'Control total en el panel',
+          description:
+            'Elige quién cubre la comisión y sigue cada centavo y mensaje en tiempo real.',
+        },
+      ],
+      simEyebrow: 'Simula cuánto llega a tu cuenta',
+      simTitle: 'Elige el monto del regalo y quién asume la comisión',
+      feePayerAria: 'Quién asume las comisiones',
+      guestPays: 'Asume el invitado',
+      parentsPay: 'Asumen los padres',
+      giftValueLabel: 'Monto del regalo:',
+      pixTitle: 'Pago vía Pix',
+      pixBadge: '4,99% + 0,99% MP',
+      cardTitle: 'Tarjeta de Crédito',
+      cardBadge: '4,99% + 3,99% MP',
+      guestPaysLabel: 'Invitado paga',
+      youReceiveLabel: 'Recibes neto',
+      securityLine: 'El dinero llega directo a tu cuenta con seguridad por',
+      footnote:
+        'Puedes cambiar quién cubre la comisión en cualquier momento desde Configuración.',
+    },
+    faq: {
+      eyebrow: 'Dudas frecuentes',
+      title: 'Todo lo que necesitas saber',
+      subtitle: 'Respuestas directas para armar tu lista con total tranquilidad.',
+      items: [
+        {
+          q: '¿Debo pagar algo para crear mi lista?',
+          a: '¡No! Crear, personalizar tu página con fotos y compartir el enlace con tus invitados es 100% gratis (R$ 0) y sin mensualidad. Solo aplica comisión cuando se confirma un regalo (4,99% de la plataforma + 0,99% Pix o 3,99% tarjeta de Mercado Pago), y en el panel eliges si la asume el invitado o los padres.',
+        },
+        {
+          q: '¿Cómo y cuándo llega el dinero de los regalos a mi cuenta?',
+          a: 'Los pagos se procesan directamente por Mercado Pago vía Pix o tarjeta de crédito. El monto cae directo a la cuenta de Mercado Pago conectada por los padres, sin saldo mínimo ni esperas de liberación manual.',
+        },
+        {
+          q: '¿Sirve para Revelación de Género o Baby Shower tradicional?',
+          a: '¡Sí! Además de Baby Shower Online, puedes configurar tu página como Revelación (con porra interactiva Niño o Niña) o Baby Rifa, todo en el mismo lugar y con muro de mensajes.',
+        },
+        {
+          q: '¿Los invitados necesitan crear cuenta o descargar una app?',
+          a: 'Para nada. Solo abren el enlace que enviaste por WhatsApp, eligen el paquete de pañales o aporte, escriben un mensaje cariñoso y pagan por Pix o tarjeta en segundos desde su navegador móvil.',
+        },
+        {
+          q: '¿Puedo personalizar los artículos y precios de los pañales?',
+          a: 'Sí, totalmente. Puedes usar nuestra lista pronta como base o editar nombres, tallas (RN, P, M, G, XG), valores y fotos, además de ajustar la meta y el mensaje de bienvenida.',
+        },
+        {
+          q: '¿Es incómodo pedir el monto en dinero por Pix?',
+          a: '¡Al contrario! En lugar de mandar una clave fría en el chat familiar, el invitado entra a una página cálida con tu foto, elige "paquetes de pañales" ilustrados y deja un mensaje afectuoso en el muro, conservando toda la calidez con mucha más practicidad.',
+        },
+      ],
+    },
+    finalCta: {
+      handNote: 'toma solo 2 minutos',
+      title: 'Arma tu baby shower digital en menos de 2 minutos.',
+      subtitle:
+        'Empieza gratis ahora mismo, recibe los regalos por Pix directo en tu cuenta y guarda para siempre los mensajes de cariño en el muro.',
+      primaryCta: 'Crear mi lista gratis',
+      secondaryCta: 'Ver lista de ejemplo',
+    },
+    footer: {
+      description:
+        'Baby shower, revelación de género y baby rifa online con cobro en dinero directo vía Pix.',
+      paymentsVia: 'Pagos vía',
+      navTitle: 'Navegación',
+      toolsTitle: 'Herramientas y Formatos',
+      legalTitle: 'Transparencia y Soporte',
+      toolLinks: [
+        'Ver lista de ejemplo',
+        'Baby Shower Online',
+        'Revelación Online',
+        'Baby Rifa Online',
+        'Calculadora de Pañales',
+      ],
+      terms: 'Términos de Uso',
+      privacy: 'Política de Privacidad',
+      copyright: '© {year} Fralda Online — Todos los derechos reservados.',
+      madeWithCare: 'Hecho con cariño para familias en Brasil.',
+    },
   },
 };
 

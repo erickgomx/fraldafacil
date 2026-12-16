@@ -3,6 +3,7 @@
 import { Check, Download, MessageCircle, Users } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
+import Reveal from '@/components/landing/Reveal';
 
 function MiniWindowFrame({
   badge,
@@ -34,19 +35,22 @@ export default function PanelPreviewShowcase() {
   const { cards, mock } = dict;
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 bg-cream-50 border-b border-warm-border/60">
+    <section className="py-12 sm:py-20 px-4 sm:px-6 bg-cream-50 border-b border-warm-border/60">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta block mb-2">
-            {dict.eyebrow}
-          </span>
-          <h2 className="t-h2 mb-2.5">{dict.title}</h2>
-          <p className="t-lead">{dict.subtitle}</p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-xl mx-auto mb-8 sm:mb-12">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta block mb-2">
+              {dict.eyebrow}
+            </span>
+            <h2 className="t-h2 mb-2.5">{dict.title}</h2>
+            <p className="t-lead">{dict.subtitle}</p>
+          </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {/* Card 1: Presentes no Pix */}
-          <article className="rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-5 flex flex-col justify-between gap-5">
+          <Reveal delayMs={0} className="h-full">
+            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
             <MiniWindowFrame badge={cards[0].badge}>
               <div className="space-y-3">
                 <div className="rounded-xl bg-white dark:bg-[#25202B] border border-warm-border/70 dark:border-[#3A3342] p-3 flex items-center justify-between gap-2">
@@ -86,10 +90,12 @@ export default function PanelPreviewShowcase() {
               <h3 className="t-h3 mb-1.5">{cards[0].title}</h3>
               <p className="t-body text-sm">{cards[0].description}</p>
             </div>
-          </article>
+            </article>
+          </Reveal>
 
           {/* Card 2: Quem vai ao chá */}
-          <article className="rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-5 flex flex-col justify-between gap-5">
+          <Reveal delayMs={100} className="h-full">
+            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
             <MiniWindowFrame badge={cards[1].badge}>
               <div className="space-y-2.5">
                 <div className="rounded-xl bg-white dark:bg-[#25202B] border border-warm-border/70 dark:border-[#3A3342] px-3 py-2.5 flex items-center justify-between gap-2">
@@ -136,10 +142,12 @@ export default function PanelPreviewShowcase() {
               <h3 className="t-h3 mb-1.5">{cards[1].title}</h3>
               <p className="t-body text-sm">{cards[1].description}</p>
             </div>
-          </article>
+            </article>
+          </Reveal>
 
           {/* Card 3: Convite pronto */}
-          <article className="rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-5 flex flex-col justify-between gap-5">
+          <Reveal delayMs={200} className="h-full">
+            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
             <MiniWindowFrame badge={cards[2].badge}>
               <div className="flex items-center gap-3.5">
                 <div className="w-20 aspect-[9/16] rounded-xl overflow-hidden border border-warm-border dark:border-[#3A3342] bg-[#FAF6F0] shrink-0 shadow-subtle">
@@ -174,7 +182,8 @@ export default function PanelPreviewShowcase() {
               <h3 className="t-h3 mb-1.5">{cards[2].title}</h3>
               <p className="t-body text-sm">{cards[2].description}</p>
             </div>
-          </article>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>

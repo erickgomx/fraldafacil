@@ -88,6 +88,14 @@ const config: Config = {
           "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
           "50%": { transform: "translate3d(18px,-14px,0) scale(1.06)" },
         },
+        "fade-in-up": {
+          from: { opacity: "0", transform: "translateY(14px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "progress-fill": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
       },
       animation: {
         "fade-in": "fade-in 0.25s ease-out both",
@@ -96,6 +104,8 @@ const config: Config = {
         float: "float 4s ease-in-out infinite",
         "pulse-ring": "pulse-ring 2.4s cubic-bezier(0.22,1,0.36,1) infinite",
         drift: "drift 14s ease-in-out infinite",
+        "fade-in-up": "fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "progress-fill": "progress-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
       boxShadow: {
         subtle: "0 1px 3px 0 rgba(43, 38, 48, 0.04), 0 1px 2px -1px rgba(43, 38, 48, 0.04)",

@@ -38,7 +38,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               <span className="w-8 h-8 rounded-full bg-cream-100 dark:bg-[#28242D] text-terracotta dark:text-[#F49D8B] flex items-center justify-center shrink-0">
                 <ChevronDown
                   aria-hidden="true"
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-4 h-4 transition-transform duration-300 ease-out ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -48,12 +48,16 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className={`px-6 pb-5 t-body border-t border-warm-border/40 pt-3 ${
-                isOpen ? 'block' : 'hidden'
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               }`}
             >
-              {item.a}
+              <div className="overflow-hidden">
+                <div className="px-6 pb-5 t-body border-t border-warm-border/40 pt-3">
+                  {item.a}
+                </div>
+              </div>
             </div>
           </div>
         );

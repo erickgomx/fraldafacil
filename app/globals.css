@@ -882,3 +882,302 @@ html.dark .btn-secondary:hover, html.dark .btn-ghost:hover { background-color: #
 html.dark .btn-ghost { color: #ECE6EE; }
 html.dark .btn-primary { background-color: #E87A64; color: #FFFFFF; }
 html.dark .btn-primary:hover { background-color: #D6634D; }
+
+/* =========================================================
+   SCROLL SUAVE E ANIMAÇÕES LEVES DA LANDING
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html.dark .bg-terracotta-light,
+html.dark .bg-terracotta-light\/70,
+html.dark .bg-terracotta-light\/80 {
+  background-color: rgba(232, 122, 100, 0.16) !important;
+}
+
+@keyframes landing-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(14px, -12px, 0) scale(1.06);
+  }
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes value-pop {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawer-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cta-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  30%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes hero-nav-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-phone-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-underline-draw {
+  from {
+    stroke-dashoffset: 220;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: landing-fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: landing-progress-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-ambient-drift-slow {
+  animation: ambient-drift 22s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+}
+
+.animate-phone-float {
+  animation: phone-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-toast-enter {
+  animation: toast-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-value-pop {
+  display: inline-block;
+  animation: value-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-down {
+  animation: drawer-down 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-step-enter {
+  animation: step-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-nav {
+  animation: hero-nav-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise {
+  animation: hero-rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-pop {
+  animation: hero-pop-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-phone {
+  animation: hero-phone-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-underline {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: hero-underline-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -30%;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: cta-sheen 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.btn-sheen:hover::after {
+  animation-duration: 1.4s;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale {
+  transform: translate3d(0, 14px, 0) scale(0.97);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-progress-fill,
+  .animate-ambient-drift,
+  .animate-ambient-drift-slow,
+  .animate-phone-float,
+  .animate-toast-enter,
+  .animate-value-pop,
+  .animate-drawer-down,
+  .animate-step-enter,
+  .animate-hero-nav,
+  .animate-hero-rise,
+  .animate-hero-pop,
+  .animate-hero-phone,
+  .animate-hero-underline,
+  .btn-sheen::after,
+  .reveal-base,
+  .reveal-scale,
+  .reveal-visible {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .btn-sheen::after {
+    display: none !important;
+  }
+}
