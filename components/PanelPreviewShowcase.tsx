@@ -50,7 +50,7 @@ export default function PanelPreviewShowcase() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {/* Card 1: Presentes no Pix */}
           <Reveal delayMs={0} className="h-full">
-            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
+            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 -rotate-[0.7deg] hover:rotate-0 hover:-translate-y-1">
             <MiniWindowFrame badge={cards[0].badge}>
               <div className="space-y-3">
                 <div className="rounded-xl bg-white dark:bg-[#25202B] border border-warm-border/70 dark:border-[#3A3342] p-3 flex items-center justify-between gap-2">
@@ -95,7 +95,7 @@ export default function PanelPreviewShowcase() {
 
           {/* Card 2: Quem vai ao chá */}
           <Reveal delayMs={100} className="h-full">
-            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
+            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 rotate-[0.7deg] hover:rotate-0 hover:-translate-y-1">
             <MiniWindowFrame badge={cards[1].badge}>
               <div className="space-y-2.5">
                 <div className="rounded-xl bg-white dark:bg-[#25202B] border border-warm-border/70 dark:border-[#3A3342] px-3 py-2.5 flex items-center justify-between gap-2">
@@ -147,7 +147,7 @@ export default function PanelPreviewShowcase() {
 
           {/* Card 3: Convite pronto */}
           <Reveal delayMs={200} className="h-full">
-            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
+            <article className="h-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#201D24] border border-warm-border dark:border-[#322C38] shadow-subtle p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 transition-transform duration-300 -rotate-[0.7deg] hover:rotate-0 hover:-translate-y-1">
             <MiniWindowFrame badge={cards[2].badge}>
               <div className="flex items-center gap-3.5">
                 <div className="w-20 aspect-[9/16] rounded-xl overflow-hidden border border-warm-border dark:border-[#3A3342] bg-[#FAF6F0] shrink-0 shadow-subtle">

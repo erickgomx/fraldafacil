@@ -43,12 +43,20 @@ export function HowItWorksSection() {
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
             {hw.steps.map((step, idx) => (
               <Reveal key={STEP_NUMBERS[idx]} delayMs={idx * 100} className="h-full">
-                <article className="h-full bg-white border border-warm-border rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-subtle flex flex-col justify-between gap-3.5 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
+                <article
+                  className={`h-full bg-white border border-warm-border rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-subtle flex flex-col justify-between gap-3.5 sm:gap-5 transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 ${
+                    idx === 0
+                      ? '-rotate-[0.8deg]'
+                      : idx === 1
+                        ? 'rotate-[0.8deg]'
+                        : '-rotate-[0.8deg]'
+                  }`}
+                >
                   <div>
                     <div className="flex items-center gap-3 sm:block mb-2 sm:mb-0">
                       <span
                         className={`inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-terracotta-light border border-warm-border/70 font-serif text-lg sm:text-xl font-semibold text-terracotta tabular-nums shrink-0 sm:mb-4 ${
-                          idx === 0 ? '-rotate-3' : idx === 1 ? 'rotate-2' : '-rotate-2'
+                          idx === 0 ? '-rotate-6' : idx === 1 ? 'rotate-3' : '-rotate-3'
                         }`}
                       >
                         {STEP_NUMBERS[idx]}

@@ -40,7 +40,7 @@ export function BenefitsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-12">
           {/* Card 1: Zero desperdício */}
           <Reveal delayMs={0} className="h-full">
-            <article className="h-full bg-sage-light border border-warm-border rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-subtle transition-transform duration-300 md:-rotate-1 hover:rotate-0 hover:-translate-y-1.5">
+            <article className="h-full bg-sage-light border border-warm-border rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-subtle transition-transform duration-300 -rotate-1 sm:-rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1.5">
               <div className="rounded-2xl bg-white/90 dark:bg-[#201D24] border border-warm-border p-3.5 sm:p-4 space-y-3">
                 <div className="grid grid-cols-4 gap-1.5">
                   {SIZES_PREVIEW.map((size) => (
@@ -71,7 +71,7 @@ export function BenefitsSection() {
 
           {/* Card 2: Prático para quem mora longe */}
           <Reveal delayMs={90} className="h-full">
-            <article className="h-full bg-terracotta-light border border-warm-border rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-subtle transition-transform duration-300 md:rotate-[0.6deg] hover:rotate-0 hover:-translate-y-1.5">
+            <article className="h-full bg-terracotta-light border border-warm-border rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-subtle transition-transform duration-300 rotate-1 sm:rotate-[1.2deg] hover:rotate-0 hover:-translate-y-1.5">
               <div className="rounded-2xl bg-white/90 dark:bg-[#201D24] border border-warm-border p-3.5 sm:p-4 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-charcoal-800 truncate">
@@ -97,7 +97,7 @@ export function BenefitsSection() {
 
           {/* Card 3: Mural de carinho */}
           <Reveal delayMs={180} className="h-full">
-            <article className="h-full bg-butter-light border border-warm-border rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-subtle transition-transform duration-300 md:rotate-1 hover:rotate-0 hover:-translate-y-1.5">
+            <article className="h-full bg-butter-light border border-warm-border rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-subtle transition-transform duration-300 -rotate-[0.8deg] sm:rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1.5">
               <div className="rounded-2xl bg-white/90 dark:bg-[#201D24] border border-warm-border p-3.5 sm:p-4 space-y-2.5">
                 <p className="text-xs text-charcoal-700 italic leading-relaxed">
                   &ldquo;{b.quoteText}&rdquo;

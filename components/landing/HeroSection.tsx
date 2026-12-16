@@ -41,7 +41,7 @@ export function HeroSection() {
       <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Coluna Esquerda */}
         <div className="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-6">
-          <div className="inline-flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 -rotate-1">
+          <div className="inline-flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 -rotate-2">
             <span className="font-hand text-xl sm:text-[1.8rem] text-terracotta font-semibold leading-none">
               {h.handNote}
             </span>
@@ -53,16 +53,16 @@ export function HeroSection() {
               <span>{h.titleHighlight}</span>
               <svg
                 aria-hidden="true"
-                viewBox="0 0 210 14"
+                viewBox="0 0 220 18"
                 fill="none"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute left-0 -bottom-1 sm:-bottom-1.5 w-full h-2.5 sm:h-3 text-terracotta"
+                className="pointer-events-none absolute left-0 -bottom-2 sm:-bottom-2.5 w-full h-3.5 sm:h-4 text-terracotta"
               >
                 <path
-                  d="M3 10.5C52 3.5 142 2.5 207 8.5"
+                  d="M4 14C62 4 156 3.5 216 11.5"
                   stroke="currentColor"
-                  strokeOpacity="0.55"
-                  strokeWidth="3.5"
+                  strokeOpacity="0.72"
+                  strokeWidth="3"
                   strokeLinecap="round"
                   style={{ animationDelay: '1.25s' }}
                   className="animate-hero-underline"
