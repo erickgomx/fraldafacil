@@ -56,7 +56,8 @@ export function HeroSection() {
                 viewBox="0 0 220 18"
                 fill="none"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute left-0 -bottom-2 sm:-bottom-2.5 w-full h-3.5 sm:h-4 text-terracotta"
+                style={{ backgroundColor: 'transparent' }}
+                className="pointer-events-none absolute left-0 -bottom-2 sm:-bottom-2.5 w-full h-3.5 sm:h-4 text-terracotta bg-transparent mix-blend-multiply dark:mix-blend-normal"
               >
                 <path
                   d="M4 14C62 4 156 3.5 216 11.5"
