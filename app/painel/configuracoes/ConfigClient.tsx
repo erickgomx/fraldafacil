@@ -16,8 +16,11 @@ import {
   Lock,
   Zap,
   Sparkles,
+  MapPin,
+  ExternalLink,
 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import LocationPickerModal, { buildGoogleMapsAppUrl } from '@/components/LocationPickerModal';
 import { useI18n } from '@/components/LanguageProvider';
 import { painelDict } from '@/lib/i18n/dictionaries/painel';
 import { commonDict } from '@/lib/i18n/dictionaries/common';
@@ -159,6 +162,14 @@ export default function ConfigClient({ event }: ConfigClientProps) {
   const [eventTime, setEventTime] = useState(event.eventTime || '');
   const [eventLocation, setEventLocation] = useState(event.eventLocation || '');
   const [eventLocationUrl, setEventLocationUrl] = useState(event.eventLocationUrl || '');
+  const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [showCustomLocationUrl, setShowCustomLocationUrl] = useState(
+    Boolean(
+      event.eventLocationUrl &&
+        !event.eventLocationUrl.includes('google.com/maps') &&
+        !event.eventLocationUrl.includes('maps.google.com')
+    )
+  );
   const [diaperGoal, setDiaperGoal] = useState(
     event.diaperGoal !== null && event.diaperGoal !== undefined ? String(event.diaperGoal) : ''
   );
@@ -811,29 +822,86 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-3">
                 <div>
                   <label className="field-label">Local / Endereço (opcional)</label>
-                  <input
-                    type="text"
-                    value={eventLocation}
-                    onChange={(e) => setEventLocation(e.target.value)}
-                    placeholder="Ex: Salão de Festas ou Online"
-                    className="field-input"
-                  />
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      value={eventLocation}
+                      onChange={(e) => setEventLocation(e.target.value)}
+                      placeholder="Ex: Salão de Festas ou Rua Augusta, 1500"
+                      className="field-input flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setIsLocationModalOpen(true)}
+                      className="btn btn-md btn-secondary shrink-0 px-4"
+                    >
+                      <MapPin className="w-4 h-4 text-terracotta" />
+                      <span>Selecionar no mapa</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="field-label">Link do Google Maps ou Live (opcional)</label>
-                  <input
-                    type="url"
-                    value={eventLocationUrl}
-                    onChange={(e) => setEventLocationUrl(e.target.value)}
-                    placeholder="https://maps.google.com/..."
-                    className="field-input"
-                  />
+                <div className="rounded-xl bg-cream-50/80 dark:bg-[#25202B] border border-warm-border/70 dark:border-[#3A3342] p-3 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-charcoal-800 dark:text-stone-200">
+                      {eventLocationUrl
+                        ? 'Localização vinculada para abrir no app do Maps'
+                        : eventLocation.trim()
+                          ? 'Os convidados poderão abrir o endereço no app do Maps'
+                          : 'Use o mapa gratuito para marcar o ponto exato do evento'}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(eventLocationUrl || eventLocation.trim()) && (
+                      <a
+                        href={eventLocationUrl || buildGoogleMapsAppUrl(eventLocation.trim())}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#201D25] border border-warm-border dark:border-[#3F3848] px-3 py-1.5 text-xs font-semibold text-terracotta hover:bg-cream-100 transition"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Abrir no Maps</span>
+                      </a>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setShowCustomLocationUrl((prev) => !prev)}
+                      className="text-xs font-medium text-charcoal-500 hover:text-charcoal-900 underline underline-offset-2 cursor-pointer"
+                    >
+                      {showCustomLocationUrl ? 'Ocultar link de Live' : 'É evento online / Live?'}
+                    </button>
+                  </div>
                 </div>
+
+                {showCustomLocationUrl && (
+                  <div>
+                    <label className="field-label">Link da Live / Transmissão (opcional)</label>
+                    <input
+                      type="url"
+                      value={eventLocationUrl}
+                      onChange={(e) => setEventLocationUrl(e.target.value)}
+                      placeholder="https://meet.google.com/... ou https://youtube.com/..."
+                      className="field-input"
+                    />
+                  </div>
+                )}
               </div>
+
+              <LocationPickerModal
+                isOpen={isLocationModalOpen}
+                initialQuery={eventLocation}
+                onClose={() => setIsLocationModalOpen(false)}
+                onSelect={({ address, mapsUrl }) => {
+                  setEventLocation(address);
+                  setEventLocationUrl(mapsUrl);
+                  setShowCustomLocationUrl(false);
+                }}
+              />
 
               <div>
                 <label className="field-label">Meta de pacotes de fralda (opcional)</label>

@@ -308,23 +308,19 @@ export default function BabyHero({
                 </span>
               )}
               {eventLocation && (
-                eventLocationUrl ? (
-                  <a
-                    href={eventLocationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-warm-border text-xs font-medium text-charcoal-700 hover:text-charcoal-900 hover:border-charcoal-400 transition shadow-subtle"
-                  >
-                    <MapPin className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span>{eventLocation}</span>
-                    <ExternalLink className="w-3 h-3 text-charcoal-400 shrink-0" />
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-warm-border text-xs font-medium text-charcoal-700 shadow-subtle">
-                    <MapPin className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span>{eventLocation}</span>
-                  </span>
-                )
+                <a
+                  href={
+                    eventLocationUrl ||
+                    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventLocation)}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-warm-border text-xs font-medium text-charcoal-700 hover:text-charcoal-900 hover:border-charcoal-400 transition shadow-subtle"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-terracotta shrink-0" />
+                  <span>{eventLocation}</span>
+                  <ExternalLink className="w-3 h-3 text-charcoal-400 shrink-0" />
+                </a>
               )}
             </div>
           )}

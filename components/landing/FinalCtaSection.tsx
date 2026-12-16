@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
 import Reveal from '@/components/landing/Reveal';
+import { CloudDoodle, HandHeartDoodle, HandStarDoodle } from '@/components/landing/PlayfulDoodles';
 
 export function FinalCtaSection() {
   const { locale } = useI18n();
@@ -22,9 +23,12 @@ export function FinalCtaSection() {
             aria-hidden="true"
             className="pointer-events-none select-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-terracotta/15 blur-3xl"
           />
+          <CloudDoodle className="absolute top-4 left-4 w-20 sm:w-24 text-white opacity-20 -rotate-6" />
+          <HandStarDoodle className="absolute top-6 right-6 w-6 sm:w-7 text-[#FDE199] opacity-60 rotate-12" />
+          <HandHeartDoodle className="hidden sm:block absolute bottom-6 left-10 w-7 text-[#F49D8B] opacity-55 -rotate-12" />
 
           <div className="relative z-10">
-            <span className="font-hand text-2xl sm:text-3xl text-[#F49D8B] font-semibold block mb-2">
+            <span className="font-hand text-2xl sm:text-3xl text-[#F49D8B] font-semibold inline-block -rotate-1 mb-2">
               {cta.handNote}
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl leading-[1.12] tracking-[-0.02em] text-white max-w-xl mx-auto mb-3">

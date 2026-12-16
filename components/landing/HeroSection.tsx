@@ -6,6 +6,11 @@ import MercadoPagoLogo from '@/components/MercadoPagoLogo';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
 import { HeroPhoneMockup } from './HeroPhoneMockup';
+import {
+  CloudDoodle,
+  HandHeartDoodle,
+  HandStarDoodle,
+} from './PlayfulDoodles';
 
 /**
  * Seção Hero editorial na paleta Nuvem & Enxoval com profundidade suave,
@@ -27,10 +32,16 @@ export function HeroSection() {
         className="pointer-events-none select-none absolute top-16 -right-24 w-[460px] h-[460px] rounded-full bg-sage-light/75 dark:bg-sage/10 blur-3xl"
       />
 
+      {/* Desenhos artesanais sutis no fundo */}
+      <CloudDoodle className="absolute top-6 left-2 sm:left-10 w-24 sm:w-32 text-dusty-blue opacity-45 dark:opacity-20 -rotate-6" />
+      <HandStarDoodle className="absolute top-20 right-5 sm:right-14 w-6 sm:w-8 text-amber-400 opacity-70 dark:opacity-40 rotate-12" />
+      <HandHeartDoodle className="hidden sm:block absolute bottom-12 left-10 w-8 text-dusty-rose opacity-55 dark:opacity-30 -rotate-12" />
+      <CloudDoodle className="hidden lg:block absolute bottom-8 right-12 w-28 text-sage opacity-40 dark:opacity-20 rotate-3" />
+
       <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Coluna Esquerda */}
         <div className="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-6">
-          <div className="inline-flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+          <div className="inline-flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 -rotate-1">
             <span className="font-hand text-xl sm:text-[1.8rem] text-terracotta font-semibold leading-none">
               {h.handNote}
             </span>
@@ -38,14 +49,14 @@ export function HeroSection() {
 
           <h1 className="t-display !text-[2rem] sm:!text-5xl lg:!text-[3.35rem] !leading-[1.08]">
             {h.titlePrefix}{' '}
-            <span className="italic text-terracotta relative inline-block whitespace-nowrap">
+            <span className="font-hand not-italic font-bold text-[1.18em] leading-[0.95] tracking-normal text-terracotta relative inline-block whitespace-nowrap">
               <span>{h.titleHighlight}</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 210 14"
                 fill="none"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute left-0 -bottom-1.5 sm:-bottom-2 w-full h-2.5 sm:h-3 text-terracotta"
+                className="pointer-events-none absolute left-0 -bottom-1 sm:-bottom-1.5 w-full h-2.5 sm:h-3 text-terracotta"
               >
                 <path
                   d="M3 10.5C52 3.5 142 2.5 207 8.5"

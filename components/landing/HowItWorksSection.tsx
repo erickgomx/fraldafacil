@@ -7,6 +7,7 @@ import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
 import SectionHeader from '@/components/landing/SectionHeader';
 import Reveal from '@/components/landing/Reveal';
+import { BuntingDoodle, HandHeartDoodle } from '@/components/landing/PlayfulDoodles';
 
 const STEP_NUMBERS = ['01', '02', '03'] as const;
 
@@ -17,9 +18,12 @@ export function HowItWorksSection() {
   return (
     <section
       id="como-funciona"
-      className="bg-cream-100 border-y border-warm-border/70 py-12 sm:py-24 px-4 sm:px-6 scroll-mt-20"
+      className="relative overflow-hidden bg-cream-100 border-y border-warm-border/70 py-12 sm:py-24 px-4 sm:px-6 scroll-mt-20"
     >
-      <div className="max-w-5xl mx-auto">
+      <BuntingDoodle className="mx-auto w-56 sm:w-72 opacity-80 dark:opacity-45 -mt-6 mb-2 sm:-mt-12 sm:mb-4" />
+      <HandHeartDoodle className="hidden sm:block absolute bottom-10 right-10 w-8 text-dusty-rose opacity-50 dark:opacity-30 rotate-12" />
+
+      <div className="relative z-10 max-w-5xl mx-auto">
         <Reveal>
           <SectionHeader
             align="center"
@@ -42,7 +46,11 @@ export function HowItWorksSection() {
                 <article className="h-full bg-white border border-warm-border rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-subtle flex flex-col justify-between gap-3.5 sm:gap-5 transition-transform duration-300 hover:-translate-y-1">
                   <div>
                     <div className="flex items-center gap-3 sm:block mb-2 sm:mb-0">
-                      <span className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-terracotta-light border border-warm-border/70 font-serif text-lg sm:text-xl font-semibold text-terracotta tabular-nums shrink-0 sm:mb-4">
+                      <span
+                        className={`inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-terracotta-light border border-warm-border/70 font-serif text-lg sm:text-xl font-semibold text-terracotta tabular-nums shrink-0 sm:mb-4 ${
+                          idx === 0 ? '-rotate-3' : idx === 1 ? 'rotate-2' : '-rotate-2'
+                        }`}
+                      >
                         {STEP_NUMBERS[idx]}
                       </span>
                       <h3 className="t-h3 sm:mb-2">{step.title}</h3>

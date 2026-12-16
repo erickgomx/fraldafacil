@@ -4,6 +4,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Heart, RotateCcw, Signal, Wifi, X } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
+import {
+  HandHeartDoodle,
+  HandStarDoodle,
+  RattleDoodle,
+  SafetyPinDoodle,
+} from './PlayfulDoodles';
 
 interface MockupGiftItem {
   readonly id: string;
@@ -209,6 +215,12 @@ export function HeroPhoneMockup() {
         aria-hidden="true"
         className="pointer-events-none select-none absolute -inset-6 rounded-full bg-gradient-to-tr from-terracotta-light/80 via-butter-light/60 to-sage-light/80 dark:from-terracotta/15 dark:via-transparent dark:to-sage/15 blur-2xl"
       />
+
+      {/* Elementos artesanais orbitando o celular */}
+      <RattleDoodle className="hidden sm:block absolute -left-14 top-28 w-16 h-16 -rotate-12 opacity-90 dark:opacity-75 z-20" />
+      <SafetyPinDoodle className="hidden sm:block absolute -right-14 top-20 w-16 h-16 rotate-12 opacity-90 dark:opacity-75 z-20" />
+      <HandHeartDoodle className="absolute -left-3 sm:-left-10 top-10 w-6 sm:w-7 text-dusty-rose opacity-75 -rotate-12 z-20" />
+      <HandStarDoodle className="absolute -right-2 sm:-right-8 bottom-28 w-6 sm:w-7 text-amber-400 opacity-80 rotate-12 z-20" />
 
       <div
         className={`relative z-20 flex items-center gap-2 mb-3 px-1 ${

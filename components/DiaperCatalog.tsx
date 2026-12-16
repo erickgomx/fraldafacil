@@ -2,7 +2,7 @@
 
 import { forwardRef, useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, type Variants } from 'framer-motion';
-import { ArrowUpRight, Heart, ShoppingBag, Plus, Minus, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Heart, ShoppingBag, Plus, Minus } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { eventDict } from '@/lib/i18n/dictionaries/event';
 import { localizeGiftContent } from '@/lib/default-gifts';
@@ -282,7 +282,7 @@ const GiftCard = forwardRef<
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         {isMostPopular && (
           <span className="badge absolute top-3 left-3 bg-terracotta text-white border border-terracotta/80 shadow-subtle inline-flex items-center gap-1">
-            <Sparkles className="w-3 h-3" />
+            <Heart className="w-3 h-3 fill-current" aria-hidden="true" />
             <span>Mais escolhido</span>
           </span>
         )}
@@ -301,7 +301,7 @@ const GiftCard = forwardRef<
           </p>
         </div>
 
-        <div className="mt-5 pt-3.5 border-t border-warm-border/60 flex items-center justify-between gap-2">
+        <div className="mt-5 pt-3.5 border-t border-warm-border/60 flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
           <div className="shrink-0">
             <span className="t-caption block">
               {suggestedValueLabel}
@@ -311,10 +311,10 @@ const GiftCard = forwardRef<
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 ml-auto max-w-full">
             {onAddToCart && (
               cartQuantity > 0 && onUpdateCartQty ? (
-                <div className="inline-flex items-center rounded-lg border border-charcoal-900 bg-cream-100 overflow-hidden h-8">
+                <div className="inline-flex items-center rounded-lg border border-charcoal-900 bg-cream-100 overflow-hidden h-8 shrink-0">
                   <button
                     type="button"
                     onClick={() => onUpdateCartQty(-1)}
@@ -340,10 +340,10 @@ const GiftCard = forwardRef<
                   type="button"
                   onClick={onAddToCart}
                   whileTap={{ scale: 0.96 }}
-                  className="btn btn-sm btn-secondary px-2.5 text-xs"
+                  className="btn btn-sm btn-secondary !px-2.5 text-xs shrink-0"
                   title="Adicionar à sacola"
                 >
-                  <ShoppingBag className="w-3.5 h-3.5 text-charcoal-600" />
+                  <ShoppingBag className="w-3.5 h-3.5 text-charcoal-600 shrink-0" />
                   <span>+ Sacola</span>
                 </motion.button>
               )
@@ -352,10 +352,10 @@ const GiftCard = forwardRef<
             <motion.button
               onClick={onClick}
               whileTap={{ scale: 0.96 }}
-              className="btn btn-sm btn-primary relative overflow-hidden"
+              className="btn btn-sm btn-primary !px-3.5 relative overflow-hidden shrink-0"
             >
               <span>{giftButtonLabel}</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </motion.button>
           </div>
         </div>
