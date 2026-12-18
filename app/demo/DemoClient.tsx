@@ -32,7 +32,6 @@ export default function DemoClient() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalGuess, setModalGuess] = useState<'BOY' | 'GIRL' | null>(null);
   const [revealedGender, setRevealedGender] = useState<string | null>(null);
-  const [demoRaffleDrawn, setDemoRaffleDrawn] = useState(false);
   const [customMessages, setCustomMessages] = useState<GuestMessageData[]>([]);
   const [boyVotes, setBoyVotes] = useState(38);
   const [girlVotes, setGirlVotes] = useState(24);
@@ -161,25 +160,11 @@ export default function DemoClient() {
               {dict.revealGirl}
             </button>
 
-            <button
-              type="button"
-              onClick={handleSimulateRaffleDraw}
-              className={`py-1 px-2.5 rounded-lg text-xs font-medium transition inline-flex items-center gap-1 ${
-                demoRaffleDrawn
-                  ? 'bg-terracotta text-white'
-                  : 'bg-cream-100 text-terracotta border border-terracotta/30 hover:bg-terracotta/10'
-              }`}
-            >
-              <Ticket className="w-3 h-3" />
-              <span>{demoRaffleDrawn ? dict.raffleDrawnBadge : dict.drawRaffle}</span>
-            </button>
-
-            {(revealedGender || demoRaffleDrawn) && (
+            {revealedGender && (
               <button
                 type="button"
                 onClick={() => {
                   handleToggleReveal(null);
-                  setDemoRaffleDrawn(false);
                 }}
                 className="py-1 px-2 rounded-lg text-xs font-medium text-charcoal-500 hover:text-charcoal-800 flex items-center gap-1"
                 title={dict.resetTitle}
@@ -212,51 +197,6 @@ export default function DemoClient() {
         onOpenPixModalWithGuess={handleOpenWithGuessOnly}
       />
 
-      <section className="max-w-3xl mx-auto px-6 mt-8">
-        {demoRaffleDrawn ? (
-          <div className="card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
-                <Trophy className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-xs font-semibold text-terracotta block">
-                  {publicDict.raffleDrawnEyebrow}
-                </span>
-                <p className="t-h3">
-                  {t(publicDict.raffleWinnerCongratulation, { winner: dict.raffleWinnerName })}
-                </p>
-                <p className="t-body">
-                  {t(publicDict.rafflePrizePrefix, { prize: dict.rafflePrize })}
-                </p>
-              </div>
-            </div>
-            <span className="badge px-3.5 py-1.5 bg-charcoal-900 text-white tabular-nums shrink-0">
-              Nº #012
-            </span>
-          </div>
-        ) : (
-          <div className="card p-5 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-cream-100 border border-warm-border text-terracotta flex items-center justify-center shrink-0">
-              <Ticket className="w-5 h-5" />
-            </div>
-            <div className="text-left">
-              <span className="text-xs font-semibold text-terracotta block">
-                {publicDict.raffleActiveEyebrow}
-              </span>
-              <p className="t-body">
-                {publicDict.raffleActiveBefore}{' '}
-                <strong className="font-semibold text-charcoal-900">
-                  {publicDict.raffleActiveHighlight}
-                </strong>{' '}
-                {publicDict.raffleActiveWithPrize}{' '}
-                <strong className="font-semibold text-charcoal-900">{dict.rafflePrize}</strong>.
-              </p>
-            </div>
-          </div>
-        )}
-      </section>
-
       <DiaperCatalog
         items={demoGifts}
         onSelectGift={(gift) => handleOpenGiftModal(gift)}
@@ -278,9 +218,7 @@ export default function DemoClient() {
         isDemo={true}
         eventType="REVELACAO"
         revealedGender={revealedGender}
-        raffleEnabled={true}
-        rafflePrize={dict.rafflePrize}
-        raffleDrawnAt={demoRaffleDrawn ? 'demo-drawn' : null}
+        raffleEnabled={false}
         onPaymentSuccess={() => {
           const messageText =
             revealedGender === 'GIRL'

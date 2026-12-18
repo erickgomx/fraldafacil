@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     template: '%s | Fralda Online',
   },
   description:
-    'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix, bolão e chá rifa. Comece agora!',
+    'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix e bolão de palpites. Comece agora!',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },

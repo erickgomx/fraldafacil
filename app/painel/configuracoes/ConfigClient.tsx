@@ -1209,13 +1209,15 @@ export default function ConfigClient({ event }: ConfigClientProps) {
               </button>
             </div>
           </section>
+          )}
         </div>
       )}
 
       {/* ABA 3: SORTEIO E CONTA */}
       {activeTab === 'extras' && (
         <div className="space-y-6">
-          {/* Sorteio */}
+          {/* Sorteio (desativado) */}
+          {false && (
           <section className="card p-5 sm:p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -1279,6 +1281,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
               </button>
             </div>
           </section>
+          )}
 
           {/* Excluir conta */}
           <section className="card p-5 sm:p-6 space-y-4">

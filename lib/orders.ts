@@ -87,7 +87,7 @@ export async function approveOrder(orderId: string): Promise<boolean> {
         select: { raffleEnabled: true, raffleDrawnAt: true },
       });
 
-      if (event?.raffleEnabled && !event.raffleDrawnAt) {
+      if (false && event?.raffleEnabled && !event.raffleDrawnAt) {
         const agg = await tx.order.aggregate({
           where: { eventId: order.eventId, raffleTicketNumber: { not: null } },
           _max: { raffleTicketNumber: true },

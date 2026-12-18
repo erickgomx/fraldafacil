@@ -17,7 +17,7 @@ import { Footer } from '@/components/landing/Footer';
 
 const HOME_TITLE = 'Chá de Fraldas Online e Revelação com Pix | Fralda Online';
 const HOME_DESCRIPTION =
-  'Crie grátis seu chá de fraldas digital, chá revelação ou chá rifa em 2 minutos. Compartilhe no WhatsApp e receba os presentes em dinheiro direto no Pix via Mercado Pago.';
+  'Crie grátis seu chá de fraldas digital ou chá revelação em 2 minutos. Compartilhe no WhatsApp e receba os presentes em dinheiro direto no Pix via Mercado Pago.';
 
 export const metadata: Metadata = {
   title: {

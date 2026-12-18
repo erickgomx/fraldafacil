@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
     }
 
     const clientId = process.env.MERCADO_PAGO_CLIENT_ID || process.env.NEXT_PUBLIC_MP_CLIENT_ID;
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').trim().replace(/\/$/, '');
     const redirectUri = `${appUrl}/api/auth/mercadopago/callback`;
 
     // Se as credenciais ainda não estiverem configuradas no ambiente, reporta erro operacional claro

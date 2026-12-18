@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Check, Gift, Heart, Ticket, X } from 'lucide-react';
+import { ArrowRight, Check, Gift, Heart, X } from 'lucide-react';
 import { useI18n } from '@/components/LanguageProvider';
 import { landingDict } from '@/lib/i18n/dictionaries/landing';
 import SectionHeader from '@/components/landing/SectionHeader';
@@ -10,7 +10,6 @@ import Reveal from '@/components/landing/Reveal';
 const FORMAT_META = [
   { href: '/cha-de-fraldas-online', badgeBg: 'bg-sage-light text-sage', Icon: Gift },
   { href: '/cha-revelacao-online', badgeBg: 'bg-dusty-rose-light text-dusty-rose', Icon: Heart },
-  { href: '/cha-rifa-online', badgeBg: 'bg-butter-light text-amber-700', Icon: Ticket },
 ] as const;
 
 export function ComparisonSection() {

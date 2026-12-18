@@ -291,34 +291,6 @@ export default function HomeClient() {
                 </Link>
               </div>
 
-              {/* Sorteio opcional */}
-              <div className="rounded-3xl bg-white border border-warm-border shadow-subtle p-6 sm:p-7 flex flex-col justify-between gap-5">
-                <div>
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <Ticket className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-                    <h3 className="t-h3">{dict.pillars.cardRaffle.title}</h3>
-                  </div>
-                  <p className="t-body">{dict.pillars.cardRaffle.description}</p>
-                </div>
-
-                <div className="rounded-2xl bg-cream-50 border border-dashed border-terracotta/40 px-4 py-3.5 flex items-center justify-between gap-3">
-                  <span className="text-xs sm:text-sm font-semibold text-charcoal-800">
-                    {dict.pillars.cardRaffle.prizeLabel}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold tabular-nums shrink-0">
-                    {dict.pillars.cardRaffle.ticketSample}
-                  </span>
-                </div>
-
-                <Link
-                  href="/cha-rifa-online"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-terracotta hover:text-terracotta-dark transition group"
-                >
-                  <span>Veja como fazer chá rifa online</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                </Link>
-              </div>
-
               {/* Mural de recados com assinatura manuscrita */}
               <div className="rounded-3xl bg-white border border-warm-border shadow-subtle p-6 sm:p-7 flex flex-col justify-between gap-5">
                 <div>
@@ -482,12 +454,6 @@ export default function HomeClient() {
               className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
             >
               Chá Revelação Online
-            </Link>
-            <Link
-              href="/cha-rifa-online"
-              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
-            >
-              Chá Rifa Online
             </Link>
             <Link
               href="/calculadora-de-fraldas"

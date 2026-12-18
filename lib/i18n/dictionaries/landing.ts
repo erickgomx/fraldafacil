@@ -177,8 +177,8 @@ const pt = {
         a: 'Sim. Para segurança bancária, os pagamentos caem direto na sua conta Mercado Pago — você pode criar uma de graça durante a configuração.',
       },
       {
-        q: 'Serve para Chá Revelação e Sorteio (Chá Rifa)?',
-        a: 'Sim. Você pode ativar o Bolão Menino ou Menina e o sorteio com Número da Sorte automático direto no painel.',
+        q: 'Serve para Chá Revelação também?',
+        a: 'Sim. Você pode ativar o Bolão Menino ou Menina direto no painel.',
       },
       {
         q: 'Tem mensalidade ou custo para publicar a lista?',
@@ -392,10 +392,6 @@ const pt = {
           title: 'Chá Revelação com Bolão',
           description: 'Palpites divertidos dos convidados com presentes via Pix.',
         },
-        {
-          title: 'Chá Rifa com Sorteio',
-          description: 'Cartela digital com escolha de números e sorteio integrado.',
-        },
       ],
     },
     howItWorks: {
@@ -481,7 +477,7 @@ const pt = {
         },
         {
           q: 'Funciona para Chá Revelação ou Chá de Bebê tradicional?',
-          a: 'Sim! Além do Chá de Fraldas Online, você pode configurar sua página como Chá Revelação (com bolão de palpites divertido para os convidados votarem) ou Chá Rifa, tudo no mesmo lugar e com mural de recados.',
+          a: 'Sim! Além do Chá de Fraldas Online, você pode configurar sua página como Chá Revelação (com bolão de palpites divertido para os convidados votarem), tudo no mesmo lugar e com mural de recados.',
         },
         {
           q: 'Os convidados precisam criar conta ou baixar algum aplicativo?',
@@ -507,7 +503,7 @@ const pt = {
     },
     footer: {
       description:
-        'Chá de fraldas, chá revelação e chá rifa online com recebimento em dinheiro direto via Pix.',
+        'Chá de fraldas e chá revelação online com recebimento em dinheiro direto via Pix.',
       paymentsVia: 'Pagamentos via',
       navTitle: 'Navegação',
       toolsTitle: 'Ferramentas & Formatos',
@@ -516,7 +512,6 @@ const pt = {
         'Ver lista de exemplo',
         'Chá de Fraldas Online',
         'Chá Revelação Online',
-        'Chá Rifa Online',
         'Calculadora de Fraldas',
       ],
       terms: 'Termos de Uso',
@@ -706,8 +701,8 @@ const en: LandingDict = {
         a: 'Yes. For banking safety, funds go straight into your Mercado Pago account — you can open one for free during setup.',
       },
       {
-        q: 'Does it include Gender Reveal Poll and Lucky Raffle?',
-        a: 'Yes. Both the Boy or Girl Poll and automatic Lucky Number raffle can be enabled right from your dashboard.',
+        q: 'Does it include Gender Reveal Poll?',
+        a: 'Yes. The Boy or Girl Poll can be enabled right from your dashboard.',
       },
       {
         q: 'Are there monthly fees to keep the list online?',
@@ -922,10 +917,6 @@ const en: LandingDict = {
           title: 'Gender Reveal & Poll',
           description: 'Fun Boy or Girl guest guesses paired with Pix gifts.',
         },
-        {
-          title: 'Online Baby Raffle',
-          description: 'Digital raffle board with automatic lucky numbers.',
-        },
       ],
     },
     howItWorks: {
@@ -1011,7 +1002,7 @@ const en: LandingDict = {
         },
         {
           q: 'Does it work for Gender Reveal or traditional Baby Showers?',
-          a: 'Yes! Besides an Online Diaper Shower, you can set up your page as a Gender Reveal (with a fun Boy or Girl guessing poll) or Baby Raffle, all in one place with a guestbook wall.',
+          a: 'Yes! Besides an Online Diaper Shower, you can set up your page as a Gender Reveal (with a fun Boy or Girl guessing poll), all in one place with a guestbook wall.',
         },
         {
           q: 'Do guests need to create an account or install an app?',
@@ -1037,7 +1028,7 @@ const en: LandingDict = {
     },
     footer: {
       description:
-        'Online diaper shower, gender reveal, and baby raffle with direct cash payouts via Pix.',
+        'Online diaper shower and gender reveal with direct cash payouts via Pix.',
       paymentsVia: 'Payments via',
       navTitle: 'Navigation',
       toolsTitle: 'Tools & Formats',
@@ -1046,7 +1037,6 @@ const en: LandingDict = {
         'See example list',
         'Online Diaper Shower',
         'Online Gender Reveal',
-        'Online Baby Raffle',
         'Diaper Calculator',
       ],
       terms: 'Terms of Use',
@@ -1234,8 +1224,8 @@ const es: LandingDict = {
         a: 'Sí. Por seguridad bancaria, los cobros van directo a tu cuenta Mercado Pago — puedes abrir una gratis al configurar.',
       },
       {
-        q: '¿Sirve para Revelación y Sorteo (Baby Rifa)?',
-        a: 'Sí. Activas la Porra Niño o Niña y el sorteo con Número de la Suerte automático desde tu panel.',
+        q: '¿Sirve para Revelación también?',
+        a: 'Sí. Activas la Porra Niño o Niña desde tu panel.',
       },
       {
         q: '¿Tiene mensualidad o costo publicar la lista?',
@@ -1450,10 +1440,6 @@ const es: LandingDict = {
           title: 'Revelación con Porra',
           description: 'Apuestas divertidas de Niño o Niña con regalos vía Pix.',
         },
-        {
-          title: 'Baby Rifa con Sorteo',
-          description: 'Cartilla digital con elección de números y sorteo integrado.',
-        },
       ],
     },
     howItWorks: {
@@ -1539,7 +1525,7 @@ const es: LandingDict = {
         },
         {
           q: '¿Sirve para Revelación de Género o Baby Shower tradicional?',
-          a: '¡Sí! Además de Baby Shower Online, puedes configurar tu página como Revelación (con porra interactiva Niño o Niña) o Baby Rifa, todo en el mismo lugar y con muro de mensajes.',
+          a: '¡Sí! Además de Baby Shower Online, puedes configurar tu página como Revelación (con porra interactiva Niño o Niña), todo en el mismo lugar y con muro de mensajes.',
         },
         {
           q: '¿Los invitados necesitan crear cuenta o descargar una app?',
@@ -1565,7 +1551,7 @@ const es: LandingDict = {
     },
     footer: {
       description:
-        'Baby shower, revelación de género y baby rifa online con cobro en dinero directo vía Pix.',
+        'Baby shower y revelación de género online con cobro en dinero directo vía Pix.',
       paymentsVia: 'Pagos vía',
       navTitle: 'Navegación',
       toolsTitle: 'Herramientas y Formatos',
@@ -1574,7 +1560,6 @@ const es: LandingDict = {
         'Ver lista de ejemplo',
         'Baby Shower Online',
         'Revelación Online',
-        'Baby Rifa Online',
         'Calculadora de Pañales',
       ],
       terms: 'Términos de Uso',

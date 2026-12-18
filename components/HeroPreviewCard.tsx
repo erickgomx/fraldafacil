@@ -114,10 +114,6 @@ export default function HeroPreviewCard() {
                 <p className="text-xs font-semibold text-charcoal-900 truncate">
                   {dict.giftTitle}
                 </p>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-terracotta mt-0.5">
-                  <Ticket className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span>{dict.raffleChip}</span>
-                </span>
               </div>
             </div>
 

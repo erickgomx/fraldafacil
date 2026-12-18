@@ -991,7 +991,8 @@ export default function DashboardClient({
         </section>
       )}
 
-      {/* Sorteio entre convidados (sempre visível para deixar claro e permitir ativar em 1 clique) */}
+      {/* Sorteio entre convidados (desativado) */}
+      {false && (
       <section className="card p-5 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
@@ -1117,6 +1118,7 @@ export default function DashboardClient({
           </div>
         )}
       </section>
+      )}
 
       {/* Confirmações de Presença (RSVP) */}
       <section className="card p-5 sm:p-7 space-y-4">

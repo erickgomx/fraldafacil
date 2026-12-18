@@ -91,7 +91,7 @@ export default function PixCheckoutModal({
   const [error, setError] = useState('');
 
   const showPollOption = eventType !== 'FRALDA' && !revealedGender;
-  const isRaffleActive = Boolean(raffleEnabled && !raffleDrawnAt);
+  const isRaffleActive = false;
 
   const [orderId, setOrderId] = useState<string>('');
   const [qrCode, setQrCode] = useState<string>('');

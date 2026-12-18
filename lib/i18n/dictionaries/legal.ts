@@ -101,7 +101,8 @@ const pt = {
     s2GuestsItems: [
       { label: 'Nome do Convidado:', text: 'Exibição no mural de recados e no painel dos pais.' },
       { label: 'E-mail e WhatsApp (opcional):', text: 'Envio de comprovante de confirmação do presente.' },
-      { label: 'CPF:', text: 'Coletado estritamente por exigência regulatória do BACEN para emissão do Pix e antifraude.' },
+      { label: 'CPF:', text: 'Solicitado apenas na etapa de checkout (Pix ou Cartão) quando necessário e processado pelo Mercado Pago para emissão, antifraude e exigência regulatória do BACEN. CPF, telefone e e-mail são anonimizados automaticamente 90 dias após a conclusão do evento.' },
+      { label: 'Recados e Fotos:', text: 'Permanecem armazenados enquanto a página do evento estiver ativa, podendo ser removidos a qualquer momento pelos pais ou na exclusão da página.' },
     ],
     s3Title: 'Proteção Especial a Dados de Crianças (Artigo 14 da LGPD)',
     s3P1Before:
@@ -109,7 +110,7 @@ const pt = {
     s3P1Bold: 'exclusivamente pelos genitores ou responsáveis legais',
     s3P1After:
       ', os quais detêm a legitimidade e o consentimento explícito para compartilhar essas informações festivas com seu círculo de convidados.',
-    s3P2: 'Em nenhuma circunstância utilizamos dados de crianças para fins de marketing direcionado, criação de perfis comerciais ou cessão a terceiros.',
+    s3P2: 'Em nenhuma circunstância utilizamos dados de crianças para fins de marketing direcionado, criação de perfis comerciais ou cessão a terceiros. Recomendamos aos pais evitar publicar informações sensíveis sobre o bebê ou imagens de ultrassom com dados pessoais sem necessidade.',
     s4Title: 'Bases Legais de Tratamento',
     s4Intro: 'Todo tratamento de dados no Fralda Online está fundamentado em uma das hipóteses do Artigo 7º da LGPD:',
     s4Items: [
@@ -136,7 +137,7 @@ const pt = {
       'Revogar o consentimento previamente fornecido.',
       'Obter informações sobre as entidades com as quais seus dados foram compartilhados.',
     ],
-    s6OutroBefore: 'Para exercer qualquer um desses direitos, basta enviar uma mensagem para',
+    s6OutroBefore: 'Você pode corrigir dados ou excluir sua página diretamente pelo painel de configurações, ou enviar uma mensagem para',
     s6OutroAfter: 'informando o e-mail cadastrado.',
     s7Title: 'Segurança da Informação e Cookies',
     s7P1: 'Adotamos medidas técnicas de segurança contínuas, incluindo comunicação via TLS 1.3 / HTTPS forçado, criptografia AES-256 de chaves de integração, assinaturas criptográficas de integridade e controle de taxa de requisições (Rate Limiting).',
@@ -255,7 +256,8 @@ const en: LegalDict = {
     s2GuestsItems: [
       { label: 'Guest Name:', text: 'Displayed on the guestbook wall and parents’ dashboard.' },
       { label: 'Email & WhatsApp (optional):', text: 'Delivery of gift confirmation receipts and raffle numbers.' },
-      { label: 'CPF (Brazilian Tax ID):', text: 'Collected strictly when needed for Central Bank Pix rules and anti-fraud.' },
+      { label: 'CPF (Brazilian Tax ID):', text: 'Requested only at the checkout step (Pix or Card) when needed and processed by Mercado Pago for issuance, anti-fraud, and Central Bank rules. CPF, phone, and email are automatically anonymized 90 days after the event ends.' },
+      { label: 'Messages & Photos:', text: 'Stored while the event page remains active and can be removed at any time by the parents or upon page deletion.' },
     ],
     s3Title: 'Special Protection for Children’s Data (LGPD Art. 14)',
     s3P1Before:
@@ -263,7 +265,7 @@ const en: LegalDict = {
     s3P1Bold: 'exclusively by parents or legal guardians',
     s3P1After:
       ', who hold legal authority and explicit consent to share celebration details with invited guests.',
-    s3P2: 'Under no circumstances do we use children’s data for targeted advertising, profiling, or sale to third parties.',
+    s3P2: 'Under no circumstances do we use children’s data for targeted advertising, profiling, or sale to third parties. We recommend parents avoid publishing sensitive baby information or ultrasound images containing personal data unnecessarily.',
     s4Title: 'Legal Bases for Processing',
     s4Intro: 'All data processing at Fralda Online relies on legal bases under Article 7 of the LGPD:',
     s4Items: [
@@ -290,7 +292,7 @@ const en: LegalDict = {
       'Revoke previously granted consent.',
       'Obtain information about entities with which your data has been shared.',
     ],
-    s6OutroBefore: 'To exercise any of these rights, send an email to',
+    s6OutroBefore: 'You can edit data or delete your page directly from your dashboard settings, or send an email to',
     s6OutroAfter: 'indicating your registered email address.',
     s7Title: 'Information Security & Cookies',
     s7P1: 'We maintain continuous security controls including TLS 1.3 / HTTPS enforcement, AES-256 credential encryption, cryptographic webhook signatures, and distributed Rate Limiting.',
@@ -407,7 +409,8 @@ const es: LegalDict = {
     s2GuestsItems: [
       { label: 'Nombre del Invitado:', text: 'Visible en el muro de mensajes y en el panel de los padres.' },
       { label: 'Correo y WhatsApp (opcional):', text: 'Envío del comprobante y Número de la Suerte.' },
-      { label: 'CPF:', text: 'Recopilado estrictamente cuando es requerido por normas del Banco Central de Brasil para Pix y antifraude.' },
+      { label: 'CPF:', text: 'Solicitado únicamente en la etapa de checkout (Pix o Tarjeta) cuando es necesario y procesado por Mercado Pago para emisión, antifraude y normas del Banco Central. CPF, teléfono y correo se anonimizan automáticamente 90 días después de finalizar el evento.' },
+      { label: 'Mensajes y Fotos:', text: 'Permanecen almacenados mientras la página del evento esté activa y pueden eliminarse en cualquier momento por los padres o al borrar la página.' },
     ],
     s3Title: 'Protección Especial de Datos de Menores (Art. 14 LGPD)',
     s3P1Before:
@@ -415,7 +418,7 @@ const es: LegalDict = {
     s3P1Bold: 'exclusivamente por los padres o tutores legales',
     s3P1After:
       ', quienes poseen la legitimidad para compartir esta información festiva con sus invitados.',
-    s3P2: 'Bajo ninguna circunstancia usamos datos de menores para publicidad dirigida, perfiles comerciales o cesión a terceros.',
+    s3P2: 'Bajo ninguna circunstancia usamos datos de menores para publicidad dirigida, perfiles comerciales o cesión a terceros. Recomendamos a los padres evitar publicar información sensible sobre el bebé o imágenes de ecografías con datos personales sin necesidad.',
     s4Title: 'Bases Legales del Tratamiento',
     s4Intro: 'Todo tratamiento de datos en Fralda Online se fundamenta en el Artículo 7 de la LGPD:',
     s4Items: [
@@ -442,7 +445,7 @@ const es: LegalDict = {
       'Revocar el consentimiento otorgado previamente.',
       'Obtener información sobre entidades con las que se compartieron datos.',
     ],
-    s6OutroBefore: 'Para ejercer cualquiera de estos derechos, escribe a',
+    s6OutroBefore: 'Puedes corregir datos o eliminar tu página directamente desde la configuración del panel, o escribir a',
     s6OutroAfter: 'indicando el correo registrado.',
     s7Title: 'Seguridad de la Información y Cookies',
     s7P1: 'Aplicamos medidas continuas de seguridad: TLS 1.3 / HTTPS obligatorio, cifrado AES-256 de credenciales, firmas HMAC en webhooks y Rate Limiting distribuido.',

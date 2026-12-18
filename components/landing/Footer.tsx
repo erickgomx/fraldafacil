@@ -10,7 +10,6 @@ const TOOL_HREFS = [
   '/demo',
   '/cha-de-fraldas-online',
   '/cha-revelacao-online',
-  '/cha-rifa-online',
   '/calculadora-de-fraldas',
 ] as const;
 

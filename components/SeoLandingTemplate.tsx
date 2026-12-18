@@ -357,12 +357,6 @@ export default function SeoLandingTemplate({
               Chá Revelação Online
             </Link>
             <Link
-              href="/cha-rifa-online"
-              className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
-            >
-              Chá Rifa Online
-            </Link>
-            <Link
               href="/calculadora-de-fraldas"
               className="font-medium text-charcoal-700 hover:text-terracotta transition-colors"
             >
