@@ -279,12 +279,12 @@ export default function SeoLandingTemplate({
             <h2 className="t-h3 text-center mb-8">
               Explore outras formas de organizar seu chá no Fralda Online
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-2xl bg-white border border-warm-border/80 p-5 hover:border-terracotta/50 hover:shadow-subtle transition group flex flex-col justify-between gap-3"
+                  className="sm:last:col-span-2 lg:last:col-span-1 rounded-2xl bg-white border border-warm-border/80 p-5 hover:border-terracotta/50 hover:shadow-subtle transition group flex flex-col justify-between gap-3"
                 >
                   <div>
                     <h3 className="font-serif font-semibold text-base text-charcoal-900 group-hover:text-terracotta transition-colors mb-1">

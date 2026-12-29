@@ -292,13 +292,13 @@ export default function HomeClient() {
               </div>
 
               {/* Mural de recados com assinatura manuscrita */}
-              <div className="rounded-3xl bg-white border border-warm-border shadow-subtle p-6 sm:p-7 flex flex-col justify-between gap-5">
-                <div>
+              <div className="md:col-span-2 rounded-3xl bg-white border border-warm-border shadow-subtle p-6 sm:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5 md:gap-8">
+                <div className="md:max-w-md">
                   <h3 className="t-h3 mb-2">{dict.pillars.card3.title}</h3>
                   <p className="t-body">{dict.pillars.card3.description}</p>
                 </div>
 
-                <div className="rounded-2xl bg-cream-50 border border-warm-border/70 p-4 flex items-center justify-between gap-4">
+                <div className="md:flex-1 md:max-w-lg rounded-2xl bg-cream-50 border border-warm-border/70 p-4 sm:p-5 flex items-center justify-between gap-4">
                   <p className="text-xs sm:text-sm text-charcoal-700 italic leading-relaxed">
                     &ldquo;{dict.pillars.card3.quote}&rdquo;
                   </p>

@@ -108,7 +108,7 @@ export function ComparisonSection() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {FORMAT_META.map(({ href, badgeBg, Icon }, idx) => {
               const card = c.formatCards[idx];
               return (
