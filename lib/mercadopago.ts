@@ -93,7 +93,9 @@ function getNotificationUrl(): string | undefined {
     ) {
       return undefined;
     }
-    return `${parsed.origin}/api/webhooks/mercadopago`;
+    const canonicalOrigin =
+      parsed.hostname === 'fralda.online' ? 'https://www.fralda.online' : parsed.origin;
+    return `${canonicalOrigin}/api/webhooks/mercadopago`;
   } catch {
     return process.env.NODE_ENV === 'production'
       ? 'https://www.fralda.online/api/webhooks/mercadopago'
