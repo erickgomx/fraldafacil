@@ -61,7 +61,7 @@ const pt = {
   },
   pillars: {
     eyebrow: 'O que vem na página',
-    title: 'Lista de fraldas virtual, bolão de revelação e chá rifa',
+    title: 'Lista de fraldas virtual, bolão de revelação e mural de recados',
     card1: {
       title: 'Lista de presentes pronta',
       description: 'Tamanhos RN, P, M, G e kits. O convidado pode escolher um ou vários itens na sacola.',

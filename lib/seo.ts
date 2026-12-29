@@ -68,7 +68,7 @@ export function buildOrganizationSchema() {
     email: 'suporte@fralda.online',
     areaServed: 'BR',
     description:
-      'Plataforma brasileira para criar páginas personalizadas de chá de fraldas, chá revelação e chá rifa online com recebimento em dinheiro via Pix pelo Mercado Pago.',
+      'Plataforma brasileira para criar páginas personalizadas de chá de fraldas e chá revelação online com recebimento em dinheiro via Pix pelo Mercado Pago.',
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -91,7 +91,6 @@ export function buildWebSiteSchema() {
 const DEFAULT_FEATURE_LIST = [
   'Lista de chá de fraldas virtual convertida em dinheiro via Pix',
   'Bolão interativo Menino ou Menina para chá revelação',
-  'Sorteio automático com Número da Sorte para chá rifa',
   'Mural de recados da família com exportação em PDF',
   'Calculadora de fraldas por tamanho e meses',
 ] as const;
@@ -117,7 +116,7 @@ export function buildWebApplicationSchema(overrides: WebApplicationSchemaOverrid
       price: '0',
       priceCurrency: 'BRL',
       description:
-        'Grátis para criar e publicar sua página de chá de fraldas, chá revelação ou chá rifa. Tarifa aplicada apenas sobre presentes confirmados.',
+        'Grátis para criar e publicar sua página de chá de fraldas ou chá revelação. Tarifa aplicada apenas sobre presentes confirmados.',
     },
     featureList: [...(overrides.featureList ?? DEFAULT_FEATURE_LIST)],
     ...(overrides.description ? { description: overrides.description } : {}),

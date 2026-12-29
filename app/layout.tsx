@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Chá de Fraldas Online e Revelação com Pix | Fralda Online',
     description:
-      'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix, bolão e chá rifa. Comece agora!',
+      'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix e bolão de palpites. Comece agora!',
     url: canonicalSiteUrl,
     siteName: 'Fralda Online',
     locale: 'pt_BR',
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Chá de Fraldas Online e Revelação com Pix | Fralda Online',
     description:
-      'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix, bolão e chá rifa. Comece agora!',
+      'Crie grátis seu site de chá de fraldas online ou chá revelação em 2 minutos. Lista de presentes em dinheiro via Pix e bolão de palpites. Comece agora!',
   },
 };
 

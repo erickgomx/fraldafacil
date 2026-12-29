@@ -168,11 +168,6 @@ export default function CalculadoraDeFraldasPage() {
           description: 'Adicione um bolão divertido de Menino ou Menina ao seu evento.',
         },
         {
-          href: '/cha-rifa-online',
-          title: 'Chá Rifa Online',
-          description: 'Aumente a arrecadação sorteando um prêmio com Números da Sorte.',
-        },
-        {
           href: '/demo',
           title: 'Ver Página de Exemplo',
           description: 'Veja como a lista de fraldas aparece para seus convidados no celular.',

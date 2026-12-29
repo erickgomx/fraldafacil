@@ -23,7 +23,7 @@ const pt = {
       'que é o pai, mãe ou responsável legal do bebê/nascituro, possuindo plena capacidade jurídica e legitimidade para:',
     s2List: [
       'Cadastrar o nome do bebê ou opções de nomes prováveis;',
-      'Inserir fotos de ultrassonografia ou registros fotográficos familiares na página do evento;',
+      'Inserir fotos de ultrassonografia ou registros fotográficos familiares na página do evento (evitando expor dados médicos ou pessoais sensíveis);',
       'Compartilhar o link do evento com seus convidados e rede familiar.',
     ],
     s2Outro:
@@ -46,11 +46,11 @@ const pt = {
     s3Options: [
       {
         label: 'Convidado assume (padrão):',
-        text: 'As taxas são somadas ao valor do presente no momento do checkout, e os pais recebem 100% do valor líquido do item.',
+        text: 'As taxas são calculadas com gross-up e somadas ao checkout para que os pais recebam 100% do valor base do presente (ex.: para R$ 100,00, o convidado paga R$ 106,04 no Pix ou R$ 109,35 no Cartão à vista).',
       },
       {
         label: 'Pais assumem:',
-        text: 'O convidado paga o valor exato do presente e as taxas são deduzidas diretamente do montante repassado aos pais.',
+        text: 'O convidado paga o valor exato do presente e as taxas são deduzidas do repasse (ex.: para R$ 100,00, os pais recebem R$ 94,02 no Pix ou R$ 91,02 no Cartão à vista). Em compras parceladas no cartão, eventuais juros de parcelamento são cobrados diretamente pelo Mercado Pago.',
       },
     ],
     s3OutroBefore: 'Os valores são transacionados diretamente por meio da conta oficial do',
@@ -63,6 +63,7 @@ const pt = {
     s4Forbidden: [
       'Criar eventos fictícios ou fraudulentos visando obter vantagens financeiras indevidas.',
       'Utilizar cartões de crédito clonados ou dados bancários de terceiros sem consentimento (carding).',
+      'Utilizar a página para promover rifas, sorteios pagos, jogos de azar ou captação de recursos fora da finalidade comemorativa.',
       'Publicar mensagens ofensivas, difamatórias ou ilegais no mural de recados.',
     ],
     s4Outro:
@@ -201,11 +202,11 @@ const en: LegalDict = {
     s3Options: [
       {
         label: 'Guest covers fees (default):',
-        text: 'Fees are added at checkout so parents receive 100% of the listed gift amount net.',
+        text: 'Fees are added using exact gross-up at checkout so parents receive 100% of the base gift amount (e.g., for R$ 100.00, the guest pays R$ 106.04 via Pix or R$ 109.35 on a 1x card).',
       },
       {
         label: 'Parents cover fees:',
-        text: 'The guest pays the exact gift value and fees are deducted directly from the parents’ payout.',
+        text: 'The guest pays the exact gift value and fees are deducted from the payout (e.g., for R$ 100.00, parents receive R$ 94.02 via Pix or R$ 91.02 on a 1x card). Card installment interest, if applicable, is charged directly by Mercado Pago.',
       },
     ],
     s3OutroBefore: 'Funds are processed directly through the official',
@@ -218,6 +219,7 @@ const en: LegalDict = {
     s4Forbidden: [
       'Create fictitious or fraudulent events to obtain improper financial gain.',
       'Use stolen credit cards or third-party banking credentials without consent (carding).',
+      'Use the page to promote raffles, paid sweepstakes, gambling, or fundraising outside the celebratory purpose.',
       'Post offensive, defamatory, or unlawful content on the guestbook wall.',
     ],
     s4Outro:
@@ -255,7 +257,7 @@ const en: LegalDict = {
     s2GuestsTitle: 'Guests & Payers',
     s2GuestsItems: [
       { label: 'Guest Name:', text: 'Displayed on the guestbook wall and parents’ dashboard.' },
-      { label: 'Email & WhatsApp (optional):', text: 'Delivery of gift confirmation receipts and raffle numbers.' },
+      { label: 'Email & WhatsApp (optional):', text: 'Delivery of gift confirmation receipts.' },
       { label: 'CPF (Brazilian Tax ID):', text: 'Requested only at the checkout step (Pix or Card) when needed and processed by Mercado Pago for issuance, anti-fraud, and Central Bank rules. CPF, phone, and email are automatically anonymized 90 days after the event ends.' },
       { label: 'Messages & Photos:', text: 'Stored while the event page remains active and can be removed at any time by the parents or upon page deletion.' },
     ],
@@ -354,11 +356,11 @@ const es: LegalDict = {
     s3Options: [
       {
         label: 'El invitado asume (predeterminado):',
-        text: 'Las tarifas se suman en el checkout para que los padres reciban el 100% del monto neto.',
+        text: 'Las tarifas se calculan con gross-up y se suman en el checkout para que los padres reciban el 100% del valor base (ej.: para R$ 100,00, el invitado paga R$ 106,04 por Pix o R$ 109,35 en tarjeta al contado).',
       },
       {
         label: 'Los padres asumen:',
-        text: 'El invitado paga el monto exacto del regalo y las tarifas se descuentan directamente del saldo recibido.',
+        text: 'El invitado paga el valor exacto del regalo y las tarifas se descuentan del saldo recibido (ej.: para R$ 100,00, los padres reciben R$ 94,02 por Pix o R$ 91,02 en tarjeta al contado). En cuotas con tarjeta, los posibles intereses los cobra directamente Mercado Pago.',
       },
     ],
     s3OutroBefore: 'Los fondos se procesan directamente a través de la cuenta oficial de',
@@ -371,6 +373,7 @@ const es: LegalDict = {
     s4Forbidden: [
       'Crear eventos ficticios o fraudulentos para obtener beneficios económicos indebidos.',
       'Utilizar tarjetas clonadas o datos bancarios de terceros sin autorización (carding).',
+      'Utilizar la página para promover rifas, sorteos pagos, juegos de azar o recaudación de fondos fuera del propósito festivo.',
       'Publicar mensajes ofensivos, difamatorios o ilegales en el muro de recuerdos.',
     ],
     s4Outro:

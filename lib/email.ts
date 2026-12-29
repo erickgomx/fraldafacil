@@ -487,7 +487,7 @@ export async function sendWelcomeEventEmail({
       </p>
       <ol style="margin: 0 0 22px 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #675F70;">
         <li><strong>Conecte seu Mercado Pago</strong> em Configurações para receber os presentes direto na sua conta.</li>
-        <li><strong>Personalize os presentes</strong> ou ative o <em>Sorteio entre Presenteadores</em> se desejar.</li>
+        <li><strong>Personalize os presentes</strong> e a mensagem de boas-vindas da sua página.</li>
         <li><strong>Compartilhe no WhatsApp</strong> com amigos e familiares.</li>
       </ol>
 

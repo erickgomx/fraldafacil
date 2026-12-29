@@ -1209,11 +1209,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
               </button>
             </div>
           </section>
-          )}
         </div>
       )}
 
-      {/* ABA 3: SORTEIO E CONTA */}
+      {/* ABA 3: CONTA */}
       {activeTab === 'extras' && (
         <div className="space-y-6">
           {/* Sorteio (desativado) */}

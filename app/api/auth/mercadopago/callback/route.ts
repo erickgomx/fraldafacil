@@ -56,9 +56,14 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const clientId = process.env.MERCADO_PAGO_CLIENT_ID || process.env.NEXT_PUBLIC_MP_CLIENT_ID;
-    const clientSecret = process.env.MERCADO_PAGO_CLIENT_SECRET;
-    const redirectUri = `${appUrl}/api/auth/mercadopago/callback`;
+    const clientId = (
+      process.env.MERCADO_PAGO_CLIENT_ID ||
+      process.env.NEXT_PUBLIC_MP_CLIENT_ID ||
+      ''
+    ).trim();
+    const clientSecret = (process.env.MERCADO_PAGO_CLIENT_SECRET || '').trim();
+    const explicitRedirectUri = (process.env.MERCADO_PAGO_REDIRECT_URI || '').trim();
+    const redirectUri = explicitRedirectUri || `${appUrl}/api/auth/mercadopago/callback`;
 
     // Troca o authorization code pelo access token permanente do vendedor
     const tokenRes = await fetch('https://api.mercadopago.com/oauth/token', {

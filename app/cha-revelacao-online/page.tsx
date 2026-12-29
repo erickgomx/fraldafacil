@@ -33,7 +33,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Dá para combinar chá revelação e chá de fraldas na mesma página?',
-    a: 'Sim! A plataforma une o Bolão de Revelação, a vitrine de fraldas no Pix, o mural de recados e até o sorteio opcional (Chá Rifa) em um único link prático para o WhatsApp.',
+    a: 'Sim! A plataforma une o Bolão de Revelação, a vitrine de fraldas no Pix e o mural de recados em um único link prático para o WhatsApp.',
   },
   {
     q: 'Os convidados pagam alguma coisa para votar no bolão?',
@@ -116,11 +116,6 @@ export default function ChaRevelacaoOnlinePage() {
           href: '/cha-de-fraldas-online',
           title: 'Chá de Fraldas Online',
           description: 'Veja como funciona a vitrine de fraldas convertida em Pix.',
-        },
-        {
-          href: '/cha-rifa-online',
-          title: 'Chá Rifa Online',
-          description: 'Premie quem acertar ou participar usando Números da Sorte automáticos.',
         },
         {
           href: '/calculadora-de-fraldas',

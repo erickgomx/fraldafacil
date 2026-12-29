@@ -1108,12 +1108,12 @@ export default function DashboardClient({
                   {dict.raffle.winnerLabel}
                 </span>
                 <strong className="font-sans text-base font-semibold text-charcoal-900">
-                  {raffleWinner.name}
+                  {raffleWinner?.name}
                 </strong>
               </div>
             </div>
             <span className="px-3 py-1.5 rounded-lg bg-charcoal-900 text-white text-xs font-semibold tabular-nums">
-              #{String(raffleWinner.ticketNumber).padStart(3, '0')}
+              #{String(raffleWinner?.ticketNumber ?? 0).padStart(3, '0')}
             </span>
           </div>
         )}

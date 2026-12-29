@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Se o sorteio estiver ativo, exige identificação mínima (nome + e-mail ou WhatsApp)
-    const isRaffleActive = Boolean(event.raffleEnabled && !event.raffleDrawnAt);
+    const isRaffleActive = false;
     if (isRaffleActive) {
       const trimmedName = parsedName.value;
       const hasValidName =

@@ -62,7 +62,7 @@ const COMPARISON_ROWS = [
   {
     aspect: 'Interatividade do evento',
     traditional: 'Apenas entrega presencial dos pacotes',
-    online: 'Inclui Bolão Menino ou Menina e Chá Rifa com Número da Sorte opcional',
+    online: 'Inclui Bolão Menino ou Menina e Mural de Recados da família',
   },
 ] as const;
 
@@ -141,11 +141,6 @@ export default function ChaDeFraldasOnlinePage() {
           href: '/cha-revelacao-online',
           title: 'Chá Revelação Online',
           description: 'Ative o bolão ao vivo Menino ou Menina com placar em tempo real.',
-        },
-        {
-          href: '/cha-rifa-online',
-          title: 'Chá Rifa Online',
-          description: 'Gere Números da Sorte automáticos para sortear prêmios entre os participantes.',
         },
         {
           href: '/calculadora-de-fraldas',

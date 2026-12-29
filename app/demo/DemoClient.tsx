@@ -95,15 +95,6 @@ export default function DemoClient() {
     }
   };
 
-  const handleSimulateRaffleDraw = () => {
-    setDemoRaffleDrawn(true);
-    confetti({
-      particleCount: 90,
-      spread: 70,
-      colors: ['#E87A64', '#5B9BD5', '#E07A9A', '#F5D06B', '#5BB38E'],
-    });
-  };
-
   return (
     <div className="min-h-screen bg-cream-50 text-charcoal-900 pb-24 overflow-x-hidden">
       <div className="sticky top-0 z-50 bg-cream-100 border-b border-warm-border py-2 px-4 sm:px-6">

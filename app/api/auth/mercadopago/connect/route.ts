@@ -30,14 +30,21 @@ export async function GET(req: NextRequest) {
       return NextResponse.redirect(new URL('/painel', req.url));
     }
 
-    const clientId = process.env.MERCADO_PAGO_CLIENT_ID || process.env.NEXT_PUBLIC_MP_CLIENT_ID;
-    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').trim().replace(/\/$/, '');
-    const redirectUri = `${appUrl}/api/auth/mercadopago/callback`;
+    const clientId = (
+      process.env.MERCADO_PAGO_CLIENT_ID ||
+      process.env.NEXT_PUBLIC_MP_CLIENT_ID ||
+      ''
+    ).trim();
+    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000')
+      .trim()
+      .replace(/\/$/, '');
+    const explicitRedirectUri = (process.env.MERCADO_PAGO_REDIRECT_URI || '').trim();
+    const redirectUri = explicitRedirectUri || `${appUrl}/api/auth/mercadopago/callback`;
 
     // Se as credenciais ainda não estiverem configuradas no ambiente, reporta erro operacional claro
-    if (!clientId || clientId.trim() === '') {
+    if (!clientId) {
       return NextResponse.redirect(
-        new URL(`/painel/configuracoes?error=oauth_not_configured`, req.url)
+        new URL(`/painel/configuracoes?error=oauth_not_configured`, appUrl)
       );
     }
 

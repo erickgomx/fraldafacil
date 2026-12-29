@@ -77,30 +77,7 @@ export async function approveOrder(orderId: string): Promise<boolean> {
 
     let assignedTicket: number | null = order.raffleTicketNumber;
 
-    // Atribui 1 Número da Sorte sequencial caso o sorteio esteja ativo e ainda não sorteado
-    if (assignedTicket === null) {
-      // Lock pessimista por evento para serializar a geração sequencial entre aprovações simultâneas
-      await tx.$queryRaw`SELECT id FROM "Event" WHERE id = ${order.eventId} FOR UPDATE`;
-
-      const event = await tx.event.findUnique({
-        where: { id: order.eventId },
-        select: { raffleEnabled: true, raffleDrawnAt: true },
-      });
-
-      if (false && event?.raffleEnabled && !event.raffleDrawnAt) {
-        const agg = await tx.order.aggregate({
-          where: { eventId: order.eventId, raffleTicketNumber: { not: null } },
-          _max: { raffleTicketNumber: true },
-        });
-        const nextTicket = (agg._max.raffleTicketNumber ?? 0) + 1;
-
-        await tx.order.update({
-          where: { id: order.id },
-          data: { raffleTicketNumber: nextTicket },
-        });
-        assignedTicket = nextTicket;
-      }
-    }
+    assignedTicket = null;
 
     let resolvedGiftTitle = order.giftItem?.title || 'Presente em Dinheiro';
     if (order.itemsJson) {
