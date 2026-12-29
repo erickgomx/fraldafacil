@@ -330,10 +330,10 @@ export async function POST(req: NextRequest) {
 
     if (lowerMsg.includes('without key enabled for qr')) {
       friendlyMsg =
-        'A conta do Mercado Pago do organizador ainda não possui uma chave Pix ativa. Cadastre uma chave Pix no app do Mercado Pago e tente novamente.';
+        'O organizador ainda não ativou uma chave Pix na conta do Mercado Pago. Assim que ativar, tente novamente.';
     } else if (lowerMsg.includes('application_fee')) {
       friendlyMsg =
-        'A conta do Mercado Pago deste evento precisa ser reconectada via OAuth nas configurações do painel para processar o pagamento.';
+        'Não foi possível concluir o pagamento para esta conta no momento. Se você for o organizador, conecte uma conta do Mercado Pago diferente nas configurações do painel.';
     }
 
     return NextResponse.json({ error: friendlyMsg }, { status: 500 });
