@@ -417,7 +417,6 @@ export async function createPixPayment(input: CreatePixInput): Promise<PixPaymen
           : {}),
       },
       external_reference: input.orderId,
-      statement_descriptor: 'FRALDAONLINE',
       additional_info: {
         items: [
           {
@@ -429,10 +428,6 @@ export async function createPixPayment(input: CreatePixInput): Promise<PixPaymen
             unit_price: Number(input.amount.toFixed(2)),
           },
         ],
-        payer: {
-          first_name: firstName,
-          last_name: lastName,
-        },
       },
       ...(notificationUrl ? { notification_url: notificationUrl } : {}),
     };
