@@ -148,27 +148,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Se o sorteio estiver ativo, exige identificação mínima (nome + e-mail ou WhatsApp)
-    const isRaffleActive = false;
-    if (isRaffleActive) {
-      const trimmedName = parsedName.value;
-      const hasValidName =
-        trimmedName.length >= 2 && trimmedName.toLowerCase() !== 'convidado anônimo';
-      const cleanPhoneDigits = cleanDigits(parsedPhone.value);
-      const hasValidContact =
-        (trimmedEmail !== '' && isValidEmail(trimmedEmail)) || cleanPhoneDigits.length >= 10;
-
-      if (!hasValidName || !hasValidContact) {
-        return NextResponse.json(
-          {
-            error:
-              'Para concorrer ao sorteio deste chá, informe seu nome e pelo menos um e-mail ou WhatsApp de contato.',
-          },
-          { status: 400 }
-        );
-      }
-    }
-
     const allowPollGuess = event.eventType !== 'FRALDA' && !event.revealedGender;
 
     // Se houver carrinho multi-itens ou giftItemId, valida propriedade e preço no servidor

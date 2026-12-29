@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Check, ExternalLink, Loader2, MapPin, Search, X } from 'lucide-react';
 import type { PlaceSearchResult } from '@/app/api/places/search/route';
+import { useI18n } from '@/components/LanguageProvider';
+import { painelDict } from '@/lib/i18n/dictionaries/painel';
 
 export interface LocationPickerModalProps {
   isOpen: boolean;
@@ -32,6 +34,8 @@ export default function LocationPickerModal({
   onClose,
   onSelect,
 }: LocationPickerModalProps) {
+  const { locale, t } = useI18n();
+  const dict = painelDict[locale].config.locationPicker;
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState<PlaceSearchResult[]>([]);
   const [selected, setSelected] = useState<PlaceSearchResult | null>(null);
@@ -58,7 +62,7 @@ export default function LocationPickerModal({
     const trimmed = searchText.trim();
     if (trimmed.length < 3) {
       setResults([]);
-      setSearchError('Digite pelo menos 3 caracteres (ex: rua, bairro, buffet ou cidade).');
+      setSearchError(dict.errorMinChars);
       return;
     }
 
@@ -68,7 +72,7 @@ export default function LocationPickerModal({
       const res = await fetch(`/api/places/search?q=${encodeURIComponent(trimmed)}`);
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Erro ao buscar endereços.');
+        throw new Error(data.error || dict.errorSearchFallback);
       }
       const list = Array.isArray(data.results) ? (data.results as PlaceSearchResult[]) : [];
       setResults(list);
@@ -76,10 +80,10 @@ export default function LocationPickerModal({
         setSelected(list[0]);
       } else {
         setSelected(null);
-        setSearchError('Nenhum local encontrado. Tente incluir cidade ou bairro.');
+        setSearchError(dict.errorNoResults);
       }
     } catch (err) {
-      setSearchError(err instanceof Error ? err.message : 'Erro ao consultar o mapa.');
+      setSearchError(err instanceof Error ? err.message : dict.errorGeneric);
     } finally {
       setSearching(false);
     }
@@ -91,7 +95,7 @@ export default function LocationPickerModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Selecionar local do evento no mapa"
+      aria-label={dict.dialogAria}
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-charcoal-900/55 backdrop-blur-sm p-0 sm:p-4"
     >
       <div className="w-full sm:max-w-xl bg-white dark:bg-[#201D25] rounded-t-3xl sm:rounded-3xl border border-warm-border dark:border-[#322C39] shadow-elevated overflow-hidden flex flex-col max-h-[90vh]">
@@ -102,10 +106,10 @@ export default function LocationPickerModal({
             </span>
             <div className="min-w-0">
               <h2 className="font-serif text-base sm:text-lg font-semibold text-charcoal-900 dark:text-stone-100 truncate">
-                Selecionar local no mapa
+                {dict.title}
               </h2>
               <p className="text-[11px] text-charcoal-500 dark:text-stone-400">
-                Busca gratuita via OpenStreetMap · Abre no app do Google Maps para os convidados
+                {dict.subtitle}
               </p>
             </div>
           </div>
@@ -113,7 +117,7 @@ export default function LocationPickerModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar seletor de mapa"
+            aria-label={dict.closeAria}
             className="w-9 h-9 rounded-full border border-warm-border dark:border-[#3A3342] text-charcoal-600 dark:text-stone-300 hover:bg-cream-100 dark:hover:bg-[#2E2935] flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -134,7 +138,7 @@ export default function LocationPickerModal({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Ex: Rua Augusta 1500, São Paulo ou nome do salão"
+                placeholder={dict.searchPlaceholder}
                 autoFocus
                 className="field-input pl-9"
               />
@@ -144,7 +148,7 @@ export default function LocationPickerModal({
               disabled={searching}
               className="btn btn-md btn-primary shrink-0 px-4"
             >
-              {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Buscar'}
+              {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : dict.searchButton}
             </button>
           </form>
 
@@ -190,7 +194,7 @@ export default function LocationPickerModal({
             <div className="space-y-2.5">
               <div className="rounded-2xl overflow-hidden border border-warm-border dark:border-[#3A3342] bg-cream-100 h-52 sm:h-60">
                 <iframe
-                  title={`Mapa de ${selected.title}`}
+                  title={t(dict.mapTitle, { place: selected.title })}
                   src={buildOsmEmbedUrl(selected.lat, selected.lon)}
                   className="w-full h-full border-0"
                   loading="lazy"
@@ -199,7 +203,7 @@ export default function LocationPickerModal({
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-600 dark:text-stone-300">
                 <span className="truncate max-w-full sm:max-w-[60%]">
-                  Selecionado: <strong className="text-charcoal-900 dark:text-stone-100">{selected.address}</strong>
+                  {dict.selectedLabel} <strong className="text-charcoal-900 dark:text-stone-100">{selected.address}</strong>
                 </span>
                 <a
                   href={selected.mapsUrl}
@@ -207,7 +211,7 @@ export default function LocationPickerModal({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-terracotta hover:underline"
                 >
-                  <span>Testar no app do Maps</span>
+                  <span>{dict.testInMaps}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -216,7 +220,7 @@ export default function LocationPickerModal({
             <div className="rounded-2xl border border-dashed border-warm-border dark:border-[#3A3342] bg-cream-50/60 dark:bg-[#28242D]/50 p-6 text-center space-y-2">
               <MapPin className="w-6 h-6 text-terracotta mx-auto" />
               <p className="text-xs text-charcoal-600 dark:text-stone-300">
-                Busque o endereço acima para marcar o ponto exato no mapa gratuito e gerar o atalho direto para o app do Google Maps.
+                {dict.emptyHint}
               </p>
               {query.trim().length >= 3 && (
                 <a
@@ -225,7 +229,7 @@ export default function LocationPickerModal({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline pt-1"
                 >
-                  <span>Abrir &ldquo;{query.trim()}&rdquo; direto no Google Maps</span>
+                  <span>{t(dict.openDirectMaps, { query: query.trim() })}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -239,7 +243,7 @@ export default function LocationPickerModal({
             onClick={onClose}
             className="btn btn-md btn-secondary w-full sm:w-auto"
           >
-            Cancelar
+            {dict.cancelButton}
           </button>
           <button
             type="button"
@@ -255,7 +259,7 @@ export default function LocationPickerModal({
             className="btn btn-md btn-primary w-full sm:w-auto"
           >
             <Check className="w-4 h-4" />
-            <span>Usar este local</span>
+            <span>{dict.usePlaceButton}</span>
           </button>
         </div>
       </div>

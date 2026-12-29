@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarCheck, CheckCircle2, Users, Loader2, AlertCircle, XCircle } from 'lucide-react';
 import { formatPhone } from '@/lib/validation';
+import { useI18n } from '@/components/LanguageProvider';
+import { eventDict } from '@/lib/i18n/dictionaries/event';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -13,6 +15,8 @@ interface RsvpSectionProps {
 }
 
 export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps) {
+  const { locale, t } = useI18n();
+  const dict = eventDict[locale].rsvp;
   const [name, setName] = useState('');
   const [status, setStatus] = useState<'CONFIRMED' | 'DECLINED'>('CONFIRMED');
   const [companions, setCompanions] = useState<number>(0);
@@ -29,7 +33,7 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
 
     const trimmedName = name.trim();
     if (trimmedName.length < 2) {
-      setError('Por favor, informe seu nome completo.');
+      setError(dict.errorNameRequired);
       return;
     }
 
@@ -51,12 +55,12 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || 'Não foi possível registrar sua confirmação. Tente novamente.');
+        throw new Error(data.error || dict.errorSubmitFallback);
       }
 
       setSubmitted(status);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erro ao enviar confirmação.');
+      setError(err instanceof Error ? err.message : dict.errorGeneric);
     } finally {
       setLoading(false);
     }
@@ -83,10 +87,10 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
         className="card p-6 sm:p-8"
       >
         <div className="text-center mb-6">
-          <span className="t-hand block mb-1">Confirmação</span>
-          <h2 className="t-h2">Confirmar Presença</h2>
+          <span className="t-hand block mb-1">{dict.eyebrow}</span>
+          <h2 className="t-h2">{dict.title}</h2>
           <p className="t-body mt-1 max-w-md mx-auto">
-            Avise {parentsNames} se você poderá celebrar esse momento especial.
+            {t(dict.subtitle, { parents: parentsNames })}
           </p>
         </div>
 
@@ -104,13 +108,13 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
             <div>
               <h3 className="t-h3">
                 {submitted === 'CONFIRMED'
-                  ? 'Presença confirmada!'
-                  : 'Resposta registrada'}
+                  ? dict.confirmedTitle
+                  : dict.declinedTitle}
               </h3>
               <p className="t-body mt-1 max-w-sm mx-auto">
                 {submitted === 'CONFIRMED'
-                  ? 'Que alegria! Sua confirmação foi enviada para os papais.'
-                  : 'Obrigado por avisar! Você ainda pode deixar um recado ou presente a qualquer momento.'}
+                  ? dict.confirmedMessage
+                  : dict.declinedMessage}
               </p>
             </div>
             <button
@@ -118,7 +122,7 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
               onClick={handleReset}
               className="btn btn-sm btn-secondary"
             >
-              Confirmar outra pessoa
+              {dict.confirmAnother}
             </button>
           </div>
         ) : (
@@ -149,7 +153,7 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
                 >
                   <CalendarCheck className="w-4 h-4" />
                 </div>
-                <span className="text-sm font-semibold leading-tight">Vou sim!</span>
+                <span className="text-sm font-semibold leading-tight">{dict.willAttend}</span>
               </button>
 
               <button
@@ -170,26 +174,26 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
                 >
                   <XCircle className="w-4 h-4" />
                 </div>
-                <span className="text-sm font-semibold leading-tight">Não poderei ir</span>
+                <span className="text-sm font-semibold leading-tight">{dict.wontAttend}</span>
               </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="field-label">Seu nome *</label>
+                <label className="field-label">{dict.nameLabel}</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Ex: Maria Clara"
+                  placeholder={dict.namePlaceholder}
                   className="field-input"
                 />
               </div>
 
               {status === 'CONFIRMED' && (
                 <div>
-                  <label className="field-label">Acompanhantes (além de você)</label>
+                  <label className="field-label">{dict.companionsLabel}</label>
                   <div className="relative">
                     <Users className="w-4 h-4 text-charcoal-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <select
@@ -197,12 +201,12 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
                       onChange={(e) => setCompanions(Number(e.target.value))}
                       className="field-input pl-9"
                     >
-                      <option value={0}>Só eu (0 acompanhantes)</option>
-                      <option value={1}>+1 acompanhante</option>
-                      <option value={2}>+2 acompanhantes</option>
-                      <option value={3}>+3 acompanhantes</option>
-                      <option value={4}>+4 acompanhantes</option>
-                      <option value={5}>+5 acompanhantes</option>
+                      <option value={0}>{dict.companionsZero}</option>
+                      <option value={1}>{t(dict.companionSingular, { count: 1 })}</option>
+                      <option value={2}>{t(dict.companionPlural, { count: 2 })}</option>
+                      <option value={3}>{t(dict.companionPlural, { count: 3 })}</option>
+                      <option value={4}>{t(dict.companionPlural, { count: 4 })}</option>
+                      <option value={5}>{t(dict.companionPlural, { count: 5 })}</option>
                     </select>
                   </div>
                 </div>
@@ -211,36 +215,36 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="field-label">WhatsApp (opcional)</label>
+                <label className="field-label">{dict.phoneLabel}</label>
                 <input
                   type="tel"
                   maxLength={15}
                   value={phone}
                   onChange={(e) => setPhone(formatPhone(e.target.value))}
-                  placeholder="(11) 99999-9999"
+                  placeholder={dict.phonePlaceholder}
                   className="field-input"
                 />
               </div>
 
               <div>
-                <label className="field-label">E-mail (opcional)</label>
+                <label className="field-label">{dict.emailLabel}</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="voce@email.com"
+                  placeholder={dict.emailPlaceholder}
                   className="field-input"
                 />
               </div>
             </div>
 
             <div>
-              <label className="field-label">Recado opcional</label>
+              <label className="field-label">{dict.messageLabel}</label>
               <textarea
                 rows={2}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Ex: Mal podemos esperar!"
+                placeholder={dict.messagePlaceholder}
                 className="field-input h-auto py-2.5 resize-none"
               />
             </div>
@@ -253,10 +257,10 @@ export default function RsvpSection({ eventId, parentsNames }: RsvpSectionProps)
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Enviando...</span>
+                  <span>{dict.submitting}</span>
                 </>
               ) : (
-                <span>Enviar confirmação</span>
+                <span>{dict.submitButton}</span>
               )}
             </button>
           </form>

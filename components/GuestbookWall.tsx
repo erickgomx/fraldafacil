@@ -59,7 +59,7 @@ export default function GuestbookWall({
       return;
     }
     if (trimmedMsg.length < 2) {
-      setError('Escreva um recado de carinho para os papais.');
+      setError(dict.freeForm.errorMessageRequired);
       return;
     }
 
@@ -77,7 +77,7 @@ export default function GuestbookWall({
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || 'Não foi possível enviar seu recado.');
+        throw new Error(data.error || dict.freeForm.errorFallback);
       }
 
       const created: GuestMessageData = data.guestMessage
@@ -104,7 +104,7 @@ export default function GuestbookWall({
       onMessageAdded?.();
       setTimeout(() => setSentSuccess(false), 4000);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erro ao enviar recado.');
+      setError(err instanceof Error ? err.message : dict.freeForm.errorGeneric);
     } finally {
       setSubmitting(false);
     }
@@ -135,7 +135,7 @@ export default function GuestbookWall({
           {sentSuccess && (
             <div className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2 justify-center">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Seu recado de carinho foi publicado no mural!</span>
+              <span>{dict.freeForm.success}</span>
             </div>
           )}
 
@@ -147,7 +147,7 @@ export default function GuestbookWall({
                 className="btn btn-md btn-secondary inline-flex items-center gap-2"
               >
                 <MessageSquarePlus className="w-4 h-4 text-terracotta" />
-                <span>Deixar um recado de carinho</span>
+                <span>{dict.freeForm.cta}</span>
               </button>
             </div>
           ) : (
@@ -156,7 +156,7 @@ export default function GuestbookWall({
               className="card p-5 sm:p-6 space-y-4 text-left"
             >
               <div className="flex items-center justify-between">
-                <h3 className="t-h3">Deixar um recado de carinho</h3>
+                <h3 className="t-h3">{dict.freeForm.title}</h3>
                 <button
                   type="button"
                   onClick={() => {
@@ -165,7 +165,7 @@ export default function GuestbookWall({
                   }}
                   className="text-xs text-charcoal-500 hover:text-charcoal-900"
                 >
-                  Cancelar
+                  {dict.freeForm.cancel}
                 </button>
               </div>
 
@@ -177,25 +177,25 @@ export default function GuestbookWall({
               )}
 
               <div>
-                <label className="field-label">Seu nome *</label>
+                <label className="field-label">{dict.freeForm.nameLabel}</label>
                 <input
                   type="text"
                   required
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Ex: Tia Ana"
+                  placeholder={dict.freeForm.namePlaceholder}
                   className="field-input"
                 />
               </div>
 
               <div>
-                <label className="field-label">Seu recado *</label>
+                <label className="field-label">{dict.freeForm.messageLabel}</label>
                 <textarea
                   rows={3}
                   required
                   value={guestMessage}
                   onChange={(e) => setGuestMessage(e.target.value)}
-                  placeholder="Escreva uma mensagem especial para os papais e o bebê..."
+                  placeholder={dict.freeForm.messagePlaceholder}
                   className="field-input h-auto py-2.5 resize-none"
                 />
               </div>
@@ -208,12 +208,12 @@ export default function GuestbookWall({
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Publicando...</span>
+                    <span>{dict.freeForm.submitting}</span>
                   </>
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Publicar recado</span>
+                    <span>{dict.freeForm.submitButton}</span>
                   </>
                 )}
               </button>

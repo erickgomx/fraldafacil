@@ -102,9 +102,6 @@ interface ConfigClientProps {
     mpConnected?: boolean;
     mpUserId?: string | null;
     feePayer?: 'GUEST' | 'PARENTS';
-    raffleEnabled?: boolean;
-    rafflePrize?: string | null;
-    raffleDrawnAt?: string | null;
   };
 }
 
@@ -180,9 +177,6 @@ export default function ConfigClient({ event }: ConfigClientProps) {
   const [pixKey, setPixKey] = useState(event.pixKey || '');
   const [feePayer, setFeePayer] = useState<'GUEST' | 'PARENTS'>(event.feePayer || 'GUEST');
   const [mpConnected, setMpConnected] = useState(Boolean(event.mpConnected));
-  const [raffleEnabled, setRaffleEnabled] = useState(Boolean(event.raffleEnabled));
-  const [rafflePrize, setRafflePrize] = useState(event.rafflePrize || '');
-  const isRaffleLocked = Boolean(event.raffleDrawnAt);
 
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(event.coverImageUrl || null);
   const [uploadingCover, setUploadingCover] = useState(false);
@@ -261,10 +255,6 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       storyMessage,
       pixKey,
       feePayer,
-      ...(!isRaffleLocked && {
-        raffleEnabled,
-        rafflePrize: raffleEnabled ? rafflePrize : null,
-      }),
     };
   }, [
     event.id,
@@ -284,9 +274,6 @@ export default function ConfigClient({ event }: ConfigClientProps) {
     storyMessage,
     pixKey,
     feePayer,
-    isRaffleLocked,
-    raffleEnabled,
-    rafflePrize,
   ]);
 
   const serializedPayload = useMemo(() => JSON.stringify(currentPayload), [currentPayload]);
@@ -811,12 +798,12 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                 </div>
 
                 <div>
-                  <label className="field-label">Horário (opcional)</label>
+                  <label className="field-label">{dict.eventForm.eventTimeLabel}</label>
                   <input
                     type="text"
                     value={eventTime}
                     onChange={(e) => setEventTime(e.target.value)}
-                    placeholder="Ex: 15h às 19h"
+                    placeholder={dict.eventForm.eventTimePlaceholder}
                     className="field-input"
                   />
                 </div>
@@ -824,13 +811,13 @@ export default function ConfigClient({ event }: ConfigClientProps) {
 
               <div className="space-y-3">
                 <div>
-                  <label className="field-label">Local / Endereço (opcional)</label>
+                  <label className="field-label">{dict.eventForm.eventLocationLabel}</label>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
                       value={eventLocation}
                       onChange={(e) => setEventLocation(e.target.value)}
-                      placeholder="Ex: Salão de Festas ou Rua Augusta, 1500"
+                      placeholder={dict.eventForm.eventLocationPlaceholder}
                       className="field-input flex-1"
                     />
                     <button
@@ -839,7 +826,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       className="btn btn-md btn-secondary shrink-0 px-4"
                     >
                       <MapPin className="w-4 h-4 text-terracotta" />
-                      <span>Selecionar no mapa</span>
+                      <span>{dict.eventForm.selectOnMapButton}</span>
                     </button>
                   </div>
                 </div>
@@ -848,10 +835,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-charcoal-800 dark:text-stone-200">
                       {eventLocationUrl
-                        ? 'Localização vinculada para abrir no app do Maps'
+                        ? dict.eventForm.mapLinkedHint
                         : eventLocation.trim()
-                          ? 'Os convidados poderão abrir o endereço no app do Maps'
-                          : 'Use o mapa gratuito para marcar o ponto exato do evento'}
+                          ? dict.eventForm.mapAutoHint
+                          : dict.eventForm.mapEmptyHint}
                     </p>
                   </div>
 
@@ -864,7 +851,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                         className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#201D25] border border-warm-border dark:border-[#3F3848] px-3 py-1.5 text-xs font-semibold text-terracotta hover:bg-cream-100 transition"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Abrir no Maps</span>
+                        <span>{dict.eventForm.openInMapsButton}</span>
                       </a>
                     )}
 
@@ -873,19 +860,21 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       onClick={() => setShowCustomLocationUrl((prev) => !prev)}
                       className="text-xs font-medium text-charcoal-500 hover:text-charcoal-900 underline underline-offset-2 cursor-pointer"
                     >
-                      {showCustomLocationUrl ? 'Ocultar link de Live' : 'É evento online / Live?'}
+                      {showCustomLocationUrl
+                        ? dict.eventForm.hideLiveLink
+                        : dict.eventForm.onlineEventQuestion}
                     </button>
                   </div>
                 </div>
 
                 {showCustomLocationUrl && (
                   <div>
-                    <label className="field-label">Link da Live / Transmissão (opcional)</label>
+                    <label className="field-label">{dict.eventForm.liveUrlLabel}</label>
                     <input
                       type="url"
                       value={eventLocationUrl}
                       onChange={(e) => setEventLocationUrl(e.target.value)}
-                      placeholder="https://meet.google.com/... ou https://youtube.com/..."
+                      placeholder={dict.eventForm.liveUrlPlaceholder}
                       className="field-input"
                     />
                   </div>
@@ -904,28 +893,28 @@ export default function ConfigClient({ event }: ConfigClientProps) {
               />
 
               <div>
-                <label className="field-label">Meta de pacotes de fralda (opcional)</label>
+                <label className="field-label">{dict.eventForm.diaperGoalLabel}</label>
                 <input
                   type="number"
                   min={1}
                   max={1000}
                   value={diaperGoal}
                   onChange={(e) => setDiaperGoal(e.target.value)}
-                  placeholder="Ex: 50"
+                  placeholder={dict.eventForm.diaperGoalPlaceholder}
                   className="field-input"
                 />
                 <p className="t-caption mt-1">
-                  Exibe uma barra de progresso discreta na página pública para motivar os convidados.
+                  {dict.eventForm.diaperGoalHint}
                 </p>
               </div>
 
               <div className="pt-2 border-t border-warm-border/70 flex items-start justify-between gap-4">
                 <div>
                   <span className="text-sm font-medium text-charcoal-900 block">
-                    Permitir recados sem precisar presentear
+                    {dict.eventForm.allowFreeMessagesTitle}
                   </span>
                   <span className="t-caption block mt-0.5">
-                    Convidados podem deixar uma mensagem de carinho no mural mesmo sem comprar um presente.
+                    {dict.eventForm.allowFreeMessagesHint}
                   </span>
                 </div>
                 <button
@@ -934,7 +923,7 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                   className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors mt-0.5 cursor-pointer ${
                     allowFreeMessages ? 'bg-charcoal-900' : 'bg-stone-200'
                   }`}
-                  aria-label="Permitir recados sem precisar presentear"
+                  aria-label={dict.eventForm.allowFreeMessagesTitle}
                 >
                   <span
                     className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
@@ -1049,10 +1038,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       <Lock className="w-4 h-4 text-emerald-600" />
                     </div>
                     <strong className="text-sm font-semibold text-charcoal-900 block">
-                      Conexão 100% segura
+                      {dict.mpSection.benefitCards[0].title}
                     </strong>
                     <p className="t-caption leading-relaxed">
-                      Você autoriza direto no ambiente oficial do Mercado Pago. Nós nunca vemos sua senha nem movimentamos sua conta.
+                      {dict.mpSection.benefitCards[0].description}
                     </p>
                   </div>
 
@@ -1064,10 +1053,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       <Zap className="w-4 h-4 text-amber-600" />
                     </div>
                     <strong className="text-sm font-semibold text-charcoal-900 block">
-                      Recebimento instantâneo
+                      {dict.mpSection.benefitCards[1].title}
                     </strong>
                     <p className="t-caption leading-relaxed">
-                      Cada presente pago via Pix ou cartão cai direto no seu saldo do Mercado Pago para sacar via Pix quando quiser.
+                      {dict.mpSection.benefitCards[1].description}
                     </p>
                   </div>
 
@@ -1079,10 +1068,10 @@ export default function ConfigClient({ event }: ConfigClientProps) {
                       <Sparkles className="w-4 h-4 text-terracotta" />
                     </div>
                     <strong className="text-sm font-semibold text-charcoal-900 block">
-                      Página liberada na hora
+                      {dict.mpSection.benefitCards[2].title}
                     </strong>
                     <p className="t-caption leading-relaxed">
-                      Assim que concluir, você volta automaticamente para cá e seus convidados já podem presentear.
+                      {dict.mpSection.benefitCards[2].description}
                     </p>
                   </div>
                 </div>
@@ -1215,73 +1204,6 @@ export default function ConfigClient({ event }: ConfigClientProps) {
       {/* ABA 3: CONTA */}
       {activeTab === 'extras' && (
         <div className="space-y-6">
-          {/* Sorteio (desativado) */}
-          {false && (
-          <section className="card p-5 sm:p-6 space-y-4">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="t-h3">
-                  {dict.raffleSection.title}
-                </h2>
-                <p className="t-body mt-0.5">
-                  {dict.raffleSection.subtitle}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                disabled={isRaffleLocked}
-                onClick={() => setRaffleEnabled((prev) => !prev)}
-                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors mt-1 ${
-                  isRaffleLocked ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
-                } ${raffleEnabled ? 'bg-charcoal-900' : 'bg-stone-200'}`}
-                aria-label={dict.raffleSection.toggleAria}
-              >
-                <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    raffleEnabled ? 'translate-x-6' : 'translate-x-1'
-                  }`}
-                />
-              </button>
-            </div>
-
-            {raffleEnabled && (
-              <div className="pt-3 border-t border-warm-border/70 space-y-2">
-                <label className="field-label">
-                  {dict.raffleSection.prizeLabel}
-                </label>
-                <input
-                  type="text"
-                  disabled={isRaffleLocked}
-                  value={rafflePrize}
-                  onChange={(e) => setRafflePrize(e.target.value)}
-                  placeholder={dict.raffleSection.prizePlaceholder}
-                  className="field-input bg-cream-50/40 focus:bg-white disabled:opacity-60"
-                />
-                {isRaffleLocked && (
-                  <p className="text-xs text-amber-700">{dict.raffleSection.lockedNotice}</p>
-                )}
-              </div>
-            )}
-
-            <div className="pt-2 border-t border-warm-border/70 flex justify-end">
-              <button
-                type="button"
-                disabled={loading || !hasUnsavedChanges}
-                onClick={() => void saveChanges()}
-                className="btn btn-md btn-primary"
-              >
-                {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Save className="w-4 h-4" />
-                )}
-                <span>{loading ? dict.savingButton : dict.saveChangesButton}</span>
-              </button>
-            </div>
-          </section>
-          )}
-
           {/* Excluir conta */}
           <section className="card p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

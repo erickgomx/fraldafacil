@@ -6,13 +6,11 @@ import {
   Check,
   Share2,
   MessageCircle,
-  Trophy,
   ExternalLink,
   Search,
   ChevronDown,
   ChevronUp,
   Users,
-  Ticket,
   Download,
   Image as ImageIcon,
   CalendarCheck2,
@@ -36,7 +34,6 @@ interface DashboardOrderItem {
   payerPhone: string | null;
   giftTitle: string;
   pollGuess: string | null;
-  raffleTicketNumber?: number | null;
   createdAt: string;
   payerMessage: string | null;
   thankedAt?: string | null;
@@ -80,11 +77,6 @@ interface DashboardClientProps {
     pixKey: string | null;
     mpConnected?: boolean;
     feePayer?: 'GUEST' | 'PARENTS';
-    raffleEnabled?: boolean;
-    rafflePrize?: string | null;
-    raffleWinnerName?: string | null;
-    raffleWinnerTicket?: number | null;
-    raffleDrawnAt?: string | null;
   };
   metrics: {
     totalGross: number;
@@ -97,7 +89,6 @@ interface DashboardClientProps {
     boyPercent: number;
     girlPercent: number;
     totalMessages?: number;
-    raffleParticipantsCount?: number;
   };
   orders?: DashboardOrderItem[];
   pollVotes?: DashboardPollVote[];
@@ -217,136 +208,69 @@ export default function DashboardClient({
   }, [rsvps]);
 
   const handleExportOrdersCsv = () => {
+    const csv = dict.orders.csv;
     const headers = [
-      'Data',
-      'Convidado',
-      'Telefone',
-      'Presente',
-      'Valor Bruto (R$)',
-      'Valor Líquido (R$)',
-      'Pagamento',
-      'Palpite',
-      'Número da Sorte',
-      'Já agradeci',
-      'Recado',
+      csv.date,
+      csv.guest,
+      csv.phone,
+      csv.gift,
+      csv.grossAmount,
+      csv.netAmount,
+      csv.paymentMethod,
+      csv.guess,
+      csv.thanked,
+      csv.message,
     ];
     const rows = orders.map((o) => [
-      new Date(o.createdAt).toLocaleString('pt-BR'),
+      formatDate(o.createdAt, {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
       o.payerName,
       o.payerPhone || '',
       formatOrderItemsSummary(o.itemsJson, localizeGiftTitle(o.giftTitle, locale)),
-      o.amount.toFixed(2).replace('.', ','),
-      o.netAmount.toFixed(2).replace('.', ','),
-      o.paymentMethod === 'CREDIT_CARD' ? 'Cartão' : 'Pix',
-      o.pollGuess === 'BOY' ? 'Menino' : o.pollGuess === 'GIRL' ? 'Menina' : '',
-      o.raffleTicketNumber ? `#${String(o.raffleTicketNumber).padStart(3, '0')}` : '',
-      thankedMap[o.id] ? 'Sim' : 'Não',
+      locale === 'en' ? o.amount.toFixed(2) : o.amount.toFixed(2).replace('.', ','),
+      locale === 'en' ? o.netAmount.toFixed(2) : o.netAmount.toFixed(2).replace('.', ','),
+      o.paymentMethod === 'CREDIT_CARD' ? csv.paymentCard : csv.paymentPix,
+      o.pollGuess === 'BOY' ? csv.guessBoy : o.pollGuess === 'GIRL' ? csv.guessGirl : '',
+      thankedMap[o.id] ? csv.yes : csv.no,
       o.payerMessage || '',
     ]);
-    downloadCsvFile(`presentes-${event.slug}.csv`, headers, rows);
+    downloadCsvFile(`${csv.filePrefix}-${event.slug}.csv`, headers, rows);
   };
 
   const handleExportRsvpsCsv = () => {
+    const csv = dict.rsvp.csv;
     const headers = [
-      'Data',
-      'Convidado',
-      'Status',
-      'Acompanhantes',
-      'Total Pessoas',
-      'Telefone',
-      'E-mail',
-      'Mensagem',
+      csv.date,
+      csv.guest,
+      csv.status,
+      csv.companions,
+      csv.totalPeople,
+      csv.phone,
+      csv.email,
+      csv.message,
     ];
     const rows = rsvps.map((r) => [
-      new Date(r.createdAt).toLocaleString('pt-BR'),
+      formatDate(r.createdAt, {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
       r.guestName,
-      r.status === 'CONFIRMED' ? 'Confirmado' : 'Não poderá ir',
+      r.status === 'CONFIRMED' ? csv.statusConfirmed : csv.statusDeclined,
       r.status === 'CONFIRMED' ? r.companions : 0,
       r.status === 'CONFIRMED' ? 1 + (r.companions || 0) : 0,
       r.guestPhone || '',
       r.guestEmail || '',
       r.message || '',
     ]);
-    downloadCsvFile(`presencas-${event.slug}.csv`, headers, rows);
-  };
-
-  const [raffleWinner, setRaffleWinner] = useState<{
-    name: string;
-    ticketNumber: number;
-    drawnAt: string;
-  } | null>(
-    event.raffleDrawnAt && event.raffleWinnerName && event.raffleWinnerTicket
-      ? {
-          name: event.raffleWinnerName,
-          ticketNumber: event.raffleWinnerTicket,
-          drawnAt: event.raffleDrawnAt,
-        }
-      : null
-  );
-  const [confirmDraw, setConfirmDraw] = useState(false);
-  const [drawingRaffle, setDrawingRaffle] = useState(false);
-  const [raffleError, setRaffleError] = useState('');
-  const [isRaffleEnabled, setIsRaffleEnabled] = useState(Boolean(event.raffleEnabled));
-  const [currentRafflePrize, setCurrentRafflePrize] = useState(event.rafflePrize || '');
-  const [enablingRaffle, setEnablingRaffle] = useState(false);
-
-  const handleQuickEnableRaffle = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setEnablingRaffle(true);
-    setRaffleError('');
-    try {
-      const trimmedPrize = currentRafflePrize.trim() || null;
-      const res = await fetch('/api/events', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: event.id,
-          raffleEnabled: true,
-          rafflePrize: trimmedPrize,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || dict.raffle.drawErrorFallback);
-      }
-      setCurrentRafflePrize(trimmedPrize || '');
-      setIsRaffleEnabled(true);
-    } catch (err: unknown) {
-      setRaffleError(err instanceof Error ? err.message : dict.raffle.drawUnknownError);
-    } finally {
-      setEnablingRaffle(false);
-    }
-  };
-
-  const handleDrawRaffle = async () => {
-    setDrawingRaffle(true);
-    setRaffleError('');
-    try {
-      const res = await fetch('/api/events/raffle/draw', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ eventId: event.id }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || dict.raffle.drawErrorFallback);
-      }
-      setRaffleWinner({
-        name: data.winner.name,
-        ticketNumber: data.winner.ticketNumber,
-        drawnAt: data.winner.drawnAt,
-      });
-      setConfirmDraw(false);
-      confetti({
-        particleCount: 110,
-        spread: 85,
-        colors: ['#E87A64', '#5B9BD5', '#E07A9A', '#F5D06B', '#5BB38E'],
-      });
-    } catch (err: unknown) {
-      setRaffleError(err instanceof Error ? err.message : dict.raffle.drawUnknownError);
-    } finally {
-      setDrawingRaffle(false);
-    }
+    downloadCsvFile(`${csv.filePrefix}-${event.slug}.csv`, headers, rows);
   };
 
   const handleConfirmReveal = async () => {
@@ -520,7 +444,7 @@ export default function DashboardClient({
               className="btn btn-md btn-secondary"
             >
               <ImageIcon className="w-4 h-4 text-terracotta" />
-              <span>Gerar Convite (Imagem)</span>
+              <span>{dict.generateInvite}</span>
             </button>
 
             <button
@@ -991,141 +915,12 @@ export default function DashboardClient({
         </section>
       )}
 
-      {/* Sorteio entre convidados (desativado) */}
-      {false && (
-      <section className="card p-5 sm:p-7 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Ticket className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-              <h2 className="t-h3">
-                {isRaffleEnabled && currentRafflePrize.trim()
-                  ? t(dict.raffle.titleWithPrize, { prize: currentRafflePrize.trim() })
-                  : dict.raffle.titleDefault}
-              </h2>
-              <span
-                className={`badge border ${
-                  !isRaffleEnabled
-                    ? 'bg-cream-100 text-charcoal-600 border-warm-border'
-                    : raffleWinner
-                    ? 'bg-charcoal-900 text-white border-charcoal-900'
-                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                }`}
-              >
-                {!isRaffleEnabled
-                  ? dict.raffle.optionalBadge
-                  : raffleWinner
-                  ? dict.raffle.drawnBadge
-                  : dict.raffle.activeBadge}
-              </span>
-            </div>
-
-            <p className="t-body">
-              {!isRaffleEnabled
-                ? dict.raffle.inactiveDescription
-                : raffleWinner
-                ? dict.raffle.drawnSubtitle
-                : t(dict.raffle.participantsSubtitle, {
-                    count: metrics.raffleParticipantsCount ?? 0,
-                  })}
-            </p>
-          </div>
-
-          {isRaffleEnabled && !raffleWinner && (
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <Link
-                href="/painel/configuracoes?tab=extras"
-                className="text-xs font-medium text-charcoal-600 hover:text-terracotta underline underline-offset-2"
-              >
-                {dict.raffle.editSettingsLink}
-              </Link>
-
-              {!confirmDraw ? (
-                <button
-                  type="button"
-                  disabled={!metrics.raffleParticipantsCount}
-                  onClick={() => setConfirmDraw(true)}
-                  className="btn btn-md btn-primary"
-                >
-                  {dict.raffle.drawButton}
-                </button>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={drawingRaffle}
-                    onClick={handleDrawRaffle}
-                    className="btn btn-md btn-primary"
-                  >
-                    {drawingRaffle ? dict.raffle.drawingButton : dict.raffle.confirmDrawButton}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={drawingRaffle}
-                    onClick={() => setConfirmDraw(false)}
-                    className="btn btn-md btn-secondary"
-                  >
-                    {dict.raffle.cancelButton}
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {!isRaffleEnabled && (
-          <form
-            onSubmit={handleQuickEnableRaffle}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1"
-          >
-            <input
-              type="text"
-              value={currentRafflePrize}
-              onChange={(e) => setCurrentRafflePrize(e.target.value)}
-              placeholder={dict.raffle.prizeInputPlaceholder}
-              className="field-input flex-1"
-            />
-            <button
-              type="submit"
-              disabled={enablingRaffle}
-              className="btn btn-md btn-primary shrink-0"
-            >
-              {enablingRaffle ? dict.raffle.enablingButton : dict.raffle.enableNowButton}
-            </button>
-          </form>
-        )}
-
-        {raffleError && <p className="text-sm text-rose-600">{raffleError}</p>}
-
-        {isRaffleEnabled && raffleWinner && (
-          <div className="p-4 rounded-xl bg-cream-50 border border-warm-border flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
-                <Trophy className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-xs text-charcoal-500 block">
-                  {dict.raffle.winnerLabel}
-                </span>
-                <strong className="font-sans text-base font-semibold text-charcoal-900">
-                  {raffleWinner?.name}
-                </strong>
-              </div>
-            </div>
-            <span className="px-3 py-1.5 rounded-lg bg-charcoal-900 text-white text-xs font-semibold tabular-nums">
-              #{String(raffleWinner?.ticketNumber ?? 0).padStart(3, '0')}
-            </span>
-          </div>
-        )}
-      </section>
-      )}
-
       {/* Confirmações de Presença (RSVP) */}
       <section className="card p-5 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <CalendarCheck2 className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
-            <h2 className="t-h3">Confirmações de Presença (RSVP)</h2>
+            <h2 className="t-h3">{dict.rsvp.title}</h2>
             <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-600 tabular-nums">
               {rsvps.length}
             </span>
@@ -1138,32 +933,32 @@ export default function DashboardClient({
               className="btn btn-sm btn-secondary self-start sm:self-auto"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Exportar CSV</span>
+              <span>{dict.rsvp.exportCsv}</span>
             </button>
           )}
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
-            <span className="text-xs text-emerald-800 block">Confirmados</span>
+            <span className="text-xs text-emerald-800 block">{dict.rsvp.statConfirmed}</span>
             <strong className="text-lg font-semibold text-emerald-900 tabular-nums">
               {rsvpStats.confirmedCount}
             </strong>
           </div>
           <div className="p-3 rounded-xl bg-cream-50 border border-warm-border">
-            <span className="text-xs text-charcoal-500 block">Acompanhantes</span>
+            <span className="text-xs text-charcoal-500 block">{dict.rsvp.statCompanions}</span>
             <strong className="text-lg font-semibold text-charcoal-900 tabular-nums">
               +{rsvpStats.totalCompanions}
             </strong>
           </div>
           <div className="p-3 rounded-xl bg-cream-50 border border-warm-border">
-            <span className="text-xs text-charcoal-500 block">Total de pessoas</span>
+            <span className="text-xs text-charcoal-500 block">{dict.rsvp.statTotal}</span>
             <strong className="text-lg font-semibold text-charcoal-900 tabular-nums">
               {rsvpStats.totalPeople}
             </strong>
           </div>
           <div className="p-3 rounded-xl bg-cream-50 border border-warm-border">
-            <span className="text-xs text-charcoal-500 block">Não poderão ir</span>
+            <span className="text-xs text-charcoal-500 block">{dict.rsvp.statDeclined}</span>
             <strong className="text-lg font-semibold text-charcoal-700 tabular-nums">
               {rsvpStats.declinedCount}
             </strong>
@@ -1173,7 +968,7 @@ export default function DashboardClient({
         {rsvps.length === 0 ? (
           <div className="py-6 px-4 text-center bg-cream-50/40 rounded-xl border border-dashed border-warm-border">
             <p className="t-body max-w-md mx-auto">
-              Nenhuma confirmação de presença ainda. Quando os convidados responderem na sua página, a lista aparece aqui.
+              {dict.rsvp.empty}
             </p>
           </div>
         ) : (
@@ -1197,11 +992,11 @@ export default function DashboardClient({
                             : 'bg-cream-100 text-charcoal-600 border-warm-border'
                         }`}
                       >
-                        {isConfirmed ? 'Confirmado' : 'Não vai'}
+                        {isConfirmed ? dict.rsvp.badgeConfirmed : dict.rsvp.badgeDeclined}
                       </span>
                       {isConfirmed && rsvp.companions > 0 && (
                         <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-700">
-                          +{rsvp.companions} acomp.
+                          {t(dict.rsvp.companionsBadge, { count: rsvp.companions })}
                         </span>
                       )}
                     </div>
@@ -1249,7 +1044,7 @@ export default function DashboardClient({
                 className="btn btn-sm btn-secondary"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Exportar CSV</span>
+                <span>{dict.orders.exportCsv}</span>
               </button>
               <Link
                 href="/painel/recados"
@@ -1325,12 +1120,6 @@ export default function DashboardClient({
                             {order.pollGuess === 'BOY' ? gendersDict.boy : gendersDict.girl}
                           </span>
                         )}
-                        {order.raffleTicketNumber !== null &&
-                          order.raffleTicketNumber !== undefined && (
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-cream-100 border border-warm-border text-charcoal-700 tabular-nums">
-                              #{String(order.raffleTicketNumber).padStart(3, '0')}
-                            </span>
-                          )}
                       </div>
 
                       {order.payerMessage && (
@@ -1378,7 +1167,7 @@ export default function DashboardClient({
                           ) : (
                             <Circle className="w-3.5 h-3.5 text-charcoal-400" />
                           )}
-                          <span>{isThanked ? 'Já agradeci' : 'Marcar agradecido'}</span>
+                          <span>{isThanked ? dict.orders.thankedBadge : dict.orders.markThanked}</span>
                         </button>
                       </div>
                     </div>

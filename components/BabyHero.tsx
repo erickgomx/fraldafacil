@@ -333,7 +333,10 @@ export default function BabyHero({
                     <span className="inline-flex items-center gap-1.5 font-medium text-charcoal-700">
                       <Gift className="w-3.5 h-3.5 text-terracotta" />
                       <span>
-                        {totalApprovedOrders} de {diaperGoal} pacotes garantidos
+                        {t(dict.diaperGoalProgress, {
+                          count: totalApprovedOrders,
+                          goal: diaperGoal,
+                        })}
                       </span>
                     </span>
                     <span className="font-semibold text-charcoal-900 tabular-nums">
@@ -354,8 +357,8 @@ export default function BabyHero({
                   <Gift className="w-3.5 h-3.5 text-terracotta" />
                   <span>
                     {totalApprovedOrders === 1
-                      ? '1 presente já recebido'
-                      : `${totalApprovedOrders} presentes já recebidos`}
+                      ? dict.receivedGiftSingular
+                      : t(dict.receivedGiftPlural, { count: totalApprovedOrders })}
                   </span>
                 </div>
               )}

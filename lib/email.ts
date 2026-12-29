@@ -6,7 +6,7 @@
  * - Recuperação de senha
  * - Boas-vindas na criação da página do chá
  * - Notificação aos pais quando um presente é aprovado
- * - Comprovante ao convidado (incluindo Número da Sorte quando houver)
+ * - Comprovante ao convidado
  *
  * Arquitetura de envio:
  * - Utiliza a API REST oficial do Resend via chamada nativa `fetch` com timeout de 5s.
@@ -46,7 +46,6 @@ export interface SendParentGiftReceivedEmailInput {
   paymentMethod: string;
   pollGuess?: string | null;
   message?: string | null;
-  raffleTicketNumber?: number | null;
 }
 
 export interface SendGuestGiftConfirmationEmailInput {
@@ -58,8 +57,6 @@ export interface SendGuestGiftConfirmationEmailInput {
   amountPaid: number;
   paymentMethod: string;
   message?: string | null;
-  raffleTicketNumber?: number | null;
-  rafflePrize?: string | null;
 }
 
 function getPublicAppBaseUrl(): string {
@@ -521,7 +518,6 @@ export async function sendParentGiftReceivedEmail({
   paymentMethod,
   pollGuess,
   message,
-  raffleTicketNumber,
 }: SendParentGiftReceivedEmailInput): Promise<{ success: boolean; error?: string }> {
   const baseUrl = getPublicAppBaseUrl();
   const dashboardUrl = `${baseUrl}/painel`;
@@ -533,10 +529,6 @@ export async function sendParentGiftReceivedEmail({
   const guessLabel =
     pollGuess === 'BOY' ? 'Menino 💙' : pollGuess === 'GIRL' ? 'Menina 🌸' : null;
   const safeMessage = message && message.trim() ? escapeHtml(message.trim()) : null;
-  const ticketLabel =
-    typeof raffleTicketNumber === 'number'
-      ? `Nº #${String(raffleTicketNumber).padStart(3, '0')}`
-      : null;
 
   const html = renderEmailLayout({
     title: 'Novo Presente Recebido',
@@ -558,12 +550,7 @@ export async function sendParentGiftReceivedEmail({
         </p>
         ${
           guessLabel
-            ? `<p style="margin: 0 0 8px 0; font-size: 13px; color: #524B5A;"><strong>Palpite no Bolão:</strong> ${escapeHtml(guessLabel)}</p>`
-            : ''
-        }
-        ${
-          ticketLabel
-            ? `<p style="margin: 0; font-size: 13px; color: #524B5A;"><strong>Número da Sorte gerado:</strong> <span style="font-family: monospace; font-weight: 700;">${escapeHtml(ticketLabel)}</span></p>`
+            ? `<p style="margin: 0; font-size: 13px; color: #524B5A;"><strong>Palpite no Bolão:</strong> ${escapeHtml(guessLabel)}</p>`
             : ''
         }
       </div>
@@ -599,7 +586,7 @@ export async function sendParentGiftReceivedEmail({
     to,
     subject: `Novo presente recebido de ${safeSubjectGuest} — Fralda Online`,
     html,
-    devSummary: `Presente: ${giftTitle} | Líquido: ${formatBRL(netAmount)} | Ticket: ${ticketLabel || 'N/A'}`,
+    devSummary: `Presente: ${giftTitle} | Líquido: ${formatBRL(netAmount)}`,
   });
 }
 
@@ -612,8 +599,6 @@ export async function sendGuestGiftConfirmationEmail({
   amountPaid,
   paymentMethod,
   message,
-  raffleTicketNumber,
-  rafflePrize,
 }: SendGuestGiftConfirmationEmailInput): Promise<{ success: boolean; error?: string }> {
   if (!isDeliverableGuestEmail(to)) {
     return { success: true };
@@ -627,14 +612,8 @@ export async function sendGuestGiftConfirmationEmail({
   const safeGift = escapeHtml(giftTitle || 'Presente em Dinheiro');
   const methodLabel = paymentMethod === 'CREDIT_CARD' ? 'Cartão de Crédito' : 'Pix';
   const safeMessage = message && message.trim() ? escapeHtml(message.trim()) : null;
-  const paddedTicket =
-    typeof raffleTicketNumber === 'number'
-      ? String(raffleTicketNumber).padStart(3, '0')
-      : null;
 
-  const subject = paddedTicket
-    ? `Presente confirmado + Seu Número da Sorte #${paddedTicket} — Fralda Online`
-    : `Presente confirmado para ${sanitizeSubjectSegment(parentsNames || 'os pais')} — Fralda Online`;
+  const subject = `Presente confirmado para ${sanitizeSubjectSegment(parentsNames || 'os pais')} — Fralda Online`;
 
   const html = renderEmailLayout({
     title: 'Presente Confirmado',
@@ -654,28 +633,6 @@ export async function sendGuestGiftConfirmationEmail({
           <strong>Valor pago (${escapeHtml(methodLabel)}):</strong> ${escapeHtml(formatBRL(amountPaid))}
         </p>
       </div>
-
-      ${
-        paddedTicket
-          ? `
-        <div style="background-color: #FFF6F3; border: 2px solid #E87A64; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 20px;">
-          <span style="display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: #E87A64; font-weight: 700; margin-bottom: 6px;">
-            Seu Número da Sorte Oficial
-          </span>
-          <strong style="display: block; font-size: 28px; font-family: monospace; color: #2B2630; margin: 4px 0;">
-            Nº #${escapeHtml(paddedTicket)}
-          </strong>
-          <p style="margin: 6px 0 0 0; font-size: 12px; color: #675F70;">
-            ${
-              rafflePrize && rafflePrize.trim()
-                ? `Você já está concorrendo a: <strong>${escapeHtml(rafflePrize.trim())}</strong>.`
-                : 'Você já está concorrendo ao sorteio do chá!'
-            }
-          </p>
-        </div>
-      `
-          : ''
-      }
 
       ${
         safeMessage
@@ -708,6 +665,6 @@ export async function sendGuestGiftConfirmationEmail({
     to: targetEmail,
     subject,
     html,
-    devSummary: `Comprovante convidado | Presente: ${giftTitle} | Número da Sorte: ${paddedTicket ? `#${paddedTicket}` : 'N/A'}`,
+    devSummary: `Comprovante convidado | Presente: ${giftTitle}`,
   });
 }

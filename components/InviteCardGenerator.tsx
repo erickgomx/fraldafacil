@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { Download, Loader2, X, Sparkles } from 'lucide-react';
+import { useI18n } from '@/components/LanguageProvider';
+import { painelDict } from '@/lib/i18n/dictionaries/painel';
 
 export interface InviteCardEvent {
   slug: string;
@@ -52,18 +54,6 @@ function loadImage(src: string, useCors = true): Promise<HTMLImageElement> {
   });
 }
 
-function formatEventDatePt(dateStr?: string | null): string | null {
-  if (!dateStr) return null;
-  const d = new Date(dateStr);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
 function resolveCssFontFamily(cssVar: string, fallback: string): string {
   if (typeof window === 'undefined') return fallback;
   try {
@@ -106,6 +96,8 @@ export default function InviteCardGenerator({
   onClose,
   event,
 }: InviteCardGeneratorProps) {
+  const { locale, t, formatDate } = useI18n();
+  const dict = painelDict[locale].inviteCard;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const defaultTemplate: InviteTemplateId =
     event.eventType === 'FRALDA' ? 'ursinho' : 'balao';
@@ -191,10 +183,10 @@ export default function InviteCardGenerator({
       // 2. Top Ribbon Text (centered at y = 186 along curved ribbon)
       const kicker =
         event.eventType === 'FRALDA'
-          ? 'CHÁ DE FRALDAS'
+          ? dict.kickerFralda
           : event.eventType === 'AMBOS'
-          ? 'CHÁ REVELAÇÃO & FRALDAS'
-          : 'CHÁ REVELAÇÃO';
+          ? dict.kickerAmbos
+          : dict.kickerRevelacao;
 
       ctx.save();
       ctx.fillStyle = '#5A3E30';
@@ -216,7 +208,7 @@ export default function InviteCardGenerator({
       const displayName =
         event.babyName ||
         (event.boyName && event.girlName
-          ? `${event.boyName} ou ${event.girlName}`
+          ? `${event.boyName} ${dict.orWord} ${event.girlName}`
           : event.boyName || event.girlName || event.parentsNames);
 
       ctx.save();
@@ -230,7 +222,7 @@ export default function InviteCardGenerator({
       ctx.restore();
 
       // 4. Parents Line (around y = 1085, flanked by SVG leaf sprigs)
-      const parentsText = `Com carinho, ${event.parentsNames}`;
+      const parentsText = t(dict.parentsLine, { parents: event.parentsNames });
       ctx.save();
       ctx.fillStyle = '#5A3E30';
       ctx.textAlign = 'center';
@@ -242,11 +234,18 @@ export default function InviteCardGenerator({
       ctx.restore();
 
       // 5. Date Ribbon Text (around y = 1190)
-      const formattedDate = formatEventDatePt(event.eventDate);
+      const formattedDate = event.eventDate
+        ? formatDate(event.eventDate, {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'UTC',
+          })
+        : null;
       const dateBannerText =
         formattedDate && event.eventTime
           ? `${formattedDate} • ${event.eventTime}`
-          : formattedDate || event.eventTime || 'Em breve';
+          : formattedDate || event.eventTime || dict.soonLabel;
 
       ctx.save();
       ctx.fillStyle = '#5A3E30';
@@ -282,7 +281,7 @@ export default function InviteCardGenerator({
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = `600 31px ${serifFont}`;
-      ctx.fillText('Confirme presença e escolha seu presente:', W / 2, 1396);
+      ctx.fillText(dict.qrPrompt, W / 2, 1396);
       ctx.restore();
 
       // White rounded card behind QR code
@@ -331,7 +330,7 @@ export default function InviteCardGenerator({
       // Footer
       ctx.fillStyle = '#7A6357';
       ctx.font = `500 24px ${sansFont}`;
-      ctx.fillText('Criado com carinho em fralda.online', W / 2, 1868);
+      ctx.fillText(dict.footerBrand, W / 2, 1868);
       ctx.restore();
 
       if (!cancelled) {
@@ -345,7 +344,7 @@ export default function InviteCardGenerator({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, event, template]);
+  }, [isOpen, event, template, dict, t, formatDate]);
 
   if (!isOpen) return null;
 
@@ -356,7 +355,7 @@ export default function InviteCardGenerator({
     try {
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
-      link.download = `convite-${event.slug}.png`;
+      link.download = `${dict.filePrefix}-${event.slug}.png`;
       link.href = dataUrl;
       document.body.appendChild(link);
       link.click();
@@ -372,7 +371,7 @@ export default function InviteCardGenerator({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Gerar convite em imagem"
+      aria-label={dict.dialogAria}
     >
       <div
         className="bg-white rounded-2xl border border-warm-border shadow-elevated w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]"
@@ -381,13 +380,13 @@ export default function InviteCardGenerator({
         <div className="px-5 py-4 border-b border-warm-border/70 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-terracotta" />
-            <h2 className="t-h3">Convite para WhatsApp / Stories</h2>
+            <h2 className="t-h3">{dict.title}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-charcoal-500 hover:text-charcoal-900 hover:bg-cream-100 transition"
-            aria-label="Fechar"
+            aria-label={dict.closeAria}
           >
             <X className="w-4 h-4" />
           </button>
@@ -398,7 +397,7 @@ export default function InviteCardGenerator({
           <div
             className="inline-flex items-center gap-1 p-1 rounded-xl bg-cream-100 border border-warm-border mb-4"
             role="group"
-            aria-label="Escolher modelo de convite"
+            aria-label={dict.templateGroupAria}
           >
             <button
               type="button"
@@ -409,7 +408,7 @@ export default function InviteCardGenerator({
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
-              Balão Aquarela
+              {dict.templateBalloon}
             </button>
             <button
               type="button"
@@ -420,7 +419,7 @@ export default function InviteCardGenerator({
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
-              Ursinho Aquarela
+              {dict.templateBear}
             </button>
           </div>
 
@@ -432,12 +431,12 @@ export default function InviteCardGenerator({
             {rendering && (
               <div className="absolute inset-0 bg-cream-50/80 flex flex-col items-center justify-center gap-2 text-charcoal-600">
                 <Loader2 className="w-6 h-6 animate-spin text-terracotta" />
-                <span className="text-xs font-medium">Preparando convite...</span>
+                <span className="text-xs font-medium">{dict.preparing}</span>
               </div>
             )}
           </div>
           <p className="t-caption text-center mt-3">
-            Formato vertical (1080×1920) pronto para enviar no WhatsApp ou postar nos Stories.
+            {dict.formatHint}
           </p>
         </div>
 
@@ -447,7 +446,7 @@ export default function InviteCardGenerator({
             onClick={onClose}
             className="btn btn-md btn-secondary"
           >
-            Fechar
+            {dict.closeButton}
           </button>
           <button
             type="button"
@@ -460,7 +459,7 @@ export default function InviteCardGenerator({
             ) : (
               <Download className="w-4 h-4" />
             )}
-            <span>Baixar Convite (PNG)</span>
+            <span>{dict.downloadButton}</span>
           </button>
         </div>
       </div>

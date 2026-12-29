@@ -190,32 +190,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Se o sorteio estiver ativo, exige identificação mínima (nome + e-mail ou WhatsApp)
-    const isRaffleActive = false;
-    if (isRaffleActive) {
-      const trimmedName = parsedName.value;
-      const hasValidName =
-        trimmedName.length >= 2 && trimmedName.toLowerCase() !== 'convidado anônimo';
-      const cardEmail = parsedCardEmail.value;
-      const effectiveEmailForCheck =
-        trimmedEmail ||
-        (cardEmail && cardEmail.toLowerCase() !== 'convidado@fralda.online' ? cardEmail : '');
-      const cleanPhoneDigits = cleanDigits(parsedPhone.value);
-      const hasValidContact =
-        (effectiveEmailForCheck !== '' && isValidEmail(effectiveEmailForCheck)) ||
-        cleanPhoneDigits.length >= 10;
-
-      if (!hasValidName || !hasValidContact) {
-        return NextResponse.json(
-          {
-            error:
-              'Para concorrer ao sorteio deste chá, informe seu nome e pelo menos um e-mail ou WhatsApp de contato.',
-          },
-          { status: 400 }
-        );
-      }
-    }
-
     const allowPollGuess = event.eventType !== 'FRALDA' && !event.revealedGender;
 
     // O valor é sempre validado pelo servidor quando há carrinho multi-itens ou presente do catálogo
@@ -418,14 +392,8 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    let raffleTicketNumber: number | null = null;
     if (result.status === 'approved') {
       await approveOrder(order.id);
-      const updatedOrder = await prisma.order.findUnique({
-        where: { id: order.id },
-        select: { raffleTicketNumber: true },
-      });
-      raffleTicketNumber = updatedOrder?.raffleTicketNumber ?? null;
     } else if (result.status === 'rejected' || result.status === 'cancelled') {
       await rejectOrder(order.id);
     }
@@ -436,7 +404,6 @@ export async function POST(req: NextRequest) {
       status: result.status,
       statusDetail: result.statusDetail,
       message: cardStatusMessage(result.status, result.statusDetail),
-      raffleTicketNumber,
     });
   } catch (error) {
     console.error('Erro ao processar pagamento com cartão:', error);

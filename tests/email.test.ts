@@ -57,7 +57,7 @@ describe('transactional email service', () => {
     assert.equal(fetchCalls, 0);
   });
 
-  it('envia comprovante ao convidado com número da sorte e escapa XSS', async () => {
+  it('envia comprovante ao convidado e escapa XSS', async () => {
     process.env.RESEND_API_KEY = 're_test_key';
     process.env.NEXT_PUBLIC_APP_URL = 'https://www.fralda.online';
 
@@ -76,16 +76,12 @@ describe('transactional email service', () => {
       amountPaid: 106.04,
       paymentMethod: 'PIX',
       message: '<img src=x onerror=alert(2)>Parabéns!',
-      raffleTicketNumber: 7,
-      rafflePrize: 'Cafeteira <script>',
     });
 
     assert.equal(result.success, true);
     assert.ok(capturedPayload);
     const payload = capturedPayload as { to: string[]; subject: string; html: string };
     assert.deepEqual(payload.to, ['convidado.real@exemplo.com']);
-    assert.ok(payload.subject.includes('#007'));
-    assert.ok(payload.html.includes('Nº #007'));
     assert.ok(payload.html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
     assert.ok(!payload.html.includes('<script>'));
     assert.ok(!payload.html.includes('<img src=x'));
@@ -112,7 +108,6 @@ describe('transactional email service', () => {
       paymentMethod: 'CREDIT_CARD',
       pollGuess: 'GIRL',
       message: 'Muita saúde! <script>x</script>',
-      raffleTicketNumber: 12,
     });
     assert.equal(parentRes.success, true);
 
@@ -126,7 +121,6 @@ describe('transactional email service', () => {
 
     assert.equal(capturedHtmls.length, 2);
     assert.ok(capturedHtmls[0].includes('Menina'));
-    assert.ok(capturedHtmls[0].includes('Nº #012'));
     assert.ok(capturedHtmls[0].includes('Cartão de Crédito'));
     assert.ok(!capturedHtmls[0].includes('<script>'));
     assert.ok(capturedHtmls[1].includes('cha-da-clara'));

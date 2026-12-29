@@ -254,6 +254,8 @@ const GiftCard = forwardRef<
   },
   ref
 ) {
+  const { locale } = useI18n();
+  const dict = eventDict[locale].catalog;
   return (
     <motion.article
       ref={ref}
@@ -283,7 +285,7 @@ const GiftCard = forwardRef<
         {isMostPopular && (
           <span className="badge absolute top-3 left-3 bg-terracotta text-white border border-terracotta/80 shadow-subtle inline-flex items-center gap-1">
             <Heart className="w-3 h-3 fill-current" aria-hidden="true" />
-            <span>Mais escolhido</span>
+            <span>{dict.mostPopularBadge}</span>
           </span>
         )}
         <span className="badge absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-charcoal-600 border border-warm-border/50">
@@ -318,7 +320,7 @@ const GiftCard = forwardRef<
                   <button
                     type="button"
                     onClick={() => onUpdateCartQty(-1)}
-                    aria-label="Remover um da sacola"
+                    aria-label={dict.cart.removeOneAria}
                     className="px-2 h-full hover:bg-cream-200 text-charcoal-800 transition flex items-center justify-center"
                   >
                     <Minus className="w-3 h-3" />
@@ -329,7 +331,7 @@ const GiftCard = forwardRef<
                   <button
                     type="button"
                     onClick={() => onUpdateCartQty(1)}
-                    aria-label="Adicionar mais um à sacola"
+                    aria-label={dict.cart.addOneAria}
                     className="px-2 h-full hover:bg-cream-200 text-charcoal-800 transition flex items-center justify-center"
                   >
                     <Plus className="w-3 h-3" />
@@ -341,10 +343,10 @@ const GiftCard = forwardRef<
                   onClick={onAddToCart}
                   whileTap={{ scale: 0.96 }}
                   className="btn btn-sm btn-secondary !px-2.5 text-xs shrink-0"
-                  title="Adicionar à sacola"
+                  title={dict.cart.addTitle}
                 >
                   <ShoppingBag className="w-3.5 h-3.5 text-charcoal-600 shrink-0" />
-                  <span>+ Sacola</span>
+                  <span>{dict.cart.addButton}</span>
                 </motion.button>
               )
             )}

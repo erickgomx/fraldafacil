@@ -14,7 +14,6 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
-  Ticket,
 } from 'lucide-react';
 import { GiftItemData, CartItemData } from './DiaperCatalog';
 import { CardPayment, initMercadoPago } from '@mercadopago/sdk-react';
@@ -46,9 +45,6 @@ interface PixCheckoutModalProps {
   isDemo?: boolean;
   eventType?: string;
   revealedGender?: string | null;
-  raffleEnabled?: boolean;
-  rafflePrize?: string | null;
-  raffleDrawnAt?: string | null;
   onPaymentSuccess?: () => void;
 }
 
@@ -66,9 +62,6 @@ export default function PixCheckoutModal({
   isDemo = false,
   eventType = 'REVELACAO',
   revealedGender = null,
-  raffleEnabled = false,
-  rafflePrize = null,
-  raffleDrawnAt = null,
   onPaymentSuccess,
 }: PixCheckoutModalProps) {
   const { locale, mpLocale, t, formatCurrency } = useI18n();
@@ -91,7 +84,6 @@ export default function PixCheckoutModal({
   const [error, setError] = useState('');
 
   const showPollOption = eventType !== 'FRALDA' && !revealedGender;
-  const isRaffleActive = false;
 
   const [orderId, setOrderId] = useState<string>('');
   const [qrCode, setQrCode] = useState<string>('');
@@ -101,7 +93,6 @@ export default function PixCheckoutModal({
 
   const [cardBrickReady, setCardBrickReady] = useState(false);
   const [cardProcessing, setCardProcessing] = useState(false);
-  const [raffleTicketNumber, setRaffleTicketNumber] = useState<number | null>(null);
   const [readyPublicKey, setReadyPublicKey] = useState<string>('');
 
   const effectivePublicKey = useMemo(
@@ -158,7 +149,6 @@ export default function PixCheckoutModal({
     setError('');
     setCardBrickReady(false);
     setCardProcessing(false);
-    setRaffleTicketNumber(null);
   }, [selectedGift, initialGuess, isOpen, showPollOption]);
 
   const checkStatus = useCallback(
@@ -200,9 +190,6 @@ export default function PixCheckoutModal({
         const data = await res.json();
 
         if (data.status === 'APPROVED') {
-          if (typeof data.raffleTicketNumber === 'number') {
-            setRaffleTicketNumber(data.raffleTicketNumber);
-          }
           handleSuccess();
         } else if (data.status === 'REJECTED') {
           if (isManual) {
@@ -306,22 +293,7 @@ export default function PixCheckoutModal({
       return;
     }
 
-    const phoneDigits = cleanDigits(payerPhone);
-    if (isRaffleActive && !isDemo) {
-      if (trimmedName.length < 2 || trimmedName.toLowerCase() === 'convidado anônimo') {
-        setError(dict.errors.raffleNeedName);
-        return;
-      }
-      if ((!trimmedEmail || !isValidEmail(trimmedEmail)) && phoneDigits.length < 10) {
-        setError(dict.errors.raffleNeedContact);
-        return;
-      }
-    }
-
     if (isDemo) {
-      if (isRaffleActive) {
-        setRaffleTicketNumber(Math.floor(15 + Math.random() * 80));
-      }
       handleSuccess();
       return;
     }
@@ -410,9 +382,6 @@ export default function PixCheckoutModal({
       }
 
       if (data.status === 'approved') {
-        if (typeof data.raffleTicketNumber === 'number') {
-          setRaffleTicketNumber(data.raffleTicketNumber);
-        }
         handleSuccess();
       } else if (data.status === 'in_process' || data.status === 'pending') {
         setOrderId(data.orderId);
@@ -726,36 +695,15 @@ export default function PixCheckoutModal({
                   </div>
 
                   <div className="p-4 rounded-2xl border border-warm-border bg-cream-50/40 space-y-4">
-                    {isRaffleActive && (
-                      <div className="p-3 rounded-xl bg-cream-100/80 border border-terracotta/30 flex items-start gap-2.5">
-                        <Ticket className="w-4 h-4 text-terracotta shrink-0 mt-0.5" />
-                        <div className="text-left">
-                          <span className="block text-xs font-semibold text-charcoal-900">
-                            {dict.form.raffleBannerTitle}
-                          </span>
-                          <span className="block text-xs text-charcoal-600 leading-relaxed">
-                            {rafflePrize
-                              ? t(dict.form.raffleBannerWithPrize, { prize: rafflePrize })
-                              : dict.form.raffleBannerWithoutPrize}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
                     <div>
                       <label className="field-label">
-                        {isRaffleActive ? dict.form.nameLabelRequired : dict.form.nameLabelOptional}
+                        {dict.form.nameLabelOptional}
                       </label>
                       <input
                         type="text"
-                        required={isRaffleActive && !isDemo}
                         value={payerName}
                         onChange={(e) => setPayerName(e.target.value)}
-                        placeholder={
-                          isRaffleActive
-                            ? dict.form.namePlaceholderRequired
-                            : dict.form.namePlaceholderOptional
-                        }
+                        placeholder={dict.form.namePlaceholderOptional}
                         className="field-input"
                       />
                     </div>
@@ -816,20 +764,52 @@ export default function PixCheckoutModal({
                       />
                     </div>
 
-                    {isRaffleActive ? (
-                      <div className="space-y-3 pt-2 border-t border-warm-border/60">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div>
-                            <label className="field-label">
-                              {dict.form.emailLabel}
-                            </label>
-                            <input
-                              type="email"
-                              value={payerEmail}
-                              onChange={(e) => setPayerEmail(e.target.value)}
-                              placeholder={dict.form.emailPlaceholderRaffle}
-                              className="field-input"
-                            />
+                    <div className="pt-2 border-t border-warm-border/60">
+                      <button
+                        type="button"
+                        onClick={() => setShowContactFields((prev) => !prev)}
+                        className="w-full flex items-center justify-between text-left text-xs text-charcoal-600 hover:text-charcoal-900 py-1 transition"
+                      >
+                        <span>
+                          {dict.form.optionalContactToggle}{' '}
+                          <span className="text-charcoal-400">{dict.form.optionalContactHint}</span>
+                        </span>
+                        {showContactFields ? (
+                          <ChevronUp className="w-4 h-4 shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 shrink-0" />
+                        )}
+                      </button>
+
+                      {showContactFields && (
+                        <div className="mt-3 space-y-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                              <label className="field-label">
+                                {dict.form.yourEmailLabel}
+                              </label>
+                              <input
+                                type="email"
+                                value={payerEmail}
+                                onChange={(e) => setPayerEmail(e.target.value)}
+                                placeholder={dict.form.yourEmailPlaceholder}
+                                className="field-input"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="field-label">
+                                {dict.form.yourCpfLabel}
+                              </label>
+                              <input
+                                type="text"
+                                maxLength={14}
+                                value={payerCpf}
+                                onChange={(e) => setPayerCpf(formatCpf(e.target.value))}
+                                placeholder="000.000.000-00"
+                                className="field-input tabular-nums"
+                              />
+                            </div>
                           </div>
 
                           <div>
@@ -846,91 +826,8 @@ export default function PixCheckoutModal({
                             />
                           </div>
                         </div>
-
-                        <p className="t-caption">
-                          {dict.form.raffleContactHint}
-                        </p>
-
-                        <div>
-                          <label className="field-label">
-                            {dict.form.cpfOptionalLabel}
-                          </label>
-                          <input
-                            type="text"
-                            maxLength={14}
-                            value={payerCpf}
-                            onChange={(e) => setPayerCpf(formatCpf(e.target.value))}
-                            placeholder="000.000.000-00"
-                            className="field-input tabular-nums"
-                          />
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="pt-2 border-t border-warm-border/60">
-                        <button
-                          type="button"
-                          onClick={() => setShowContactFields((prev) => !prev)}
-                          className="w-full flex items-center justify-between text-left text-xs text-charcoal-600 hover:text-charcoal-900 py-1 transition"
-                        >
-                          <span>
-                            {dict.form.optionalContactToggle}{' '}
-                            <span className="text-charcoal-400">{dict.form.optionalContactHint}</span>
-                          </span>
-                          {showContactFields ? (
-                            <ChevronUp className="w-4 h-4 shrink-0" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4 shrink-0" />
-                          )}
-                        </button>
-
-                        {showContactFields && (
-                          <div className="mt-3 space-y-3">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                              <div>
-                                <label className="field-label">
-                                  {dict.form.yourEmailLabel}
-                                </label>
-                                <input
-                                  type="email"
-                                  value={payerEmail}
-                                  onChange={(e) => setPayerEmail(e.target.value)}
-                                  placeholder={dict.form.yourEmailPlaceholder}
-                                  className="field-input"
-                                />
-                              </div>
-
-                              <div>
-                                <label className="field-label">
-                                  {dict.form.yourCpfLabel}
-                                </label>
-                                <input
-                                  type="text"
-                                  maxLength={14}
-                                  value={payerCpf}
-                                  onChange={(e) => setPayerCpf(formatCpf(e.target.value))}
-                                  placeholder="000.000.000-00"
-                                  className="field-input tabular-nums"
-                                />
-                              </div>
-                            </div>
-
-                            <div>
-                              <label className="field-label">
-                                {dict.form.whatsappLabel}
-                              </label>
-                              <input
-                                type="tel"
-                                maxLength={15}
-                                value={payerPhone}
-                                onChange={(e) => setPayerPhone(formatPhone(e.target.value))}
-                                placeholder="(11) 99999-9999"
-                                className="field-input"
-                              />
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
 
                   <button
@@ -1148,25 +1045,6 @@ export default function PixCheckoutModal({
                     ? dict.successStep.bodyWithMessage
                     : dict.successStep.bodyWithoutMessage}
                 </p>
-
-                {raffleTicketNumber !== null && (
-                  <div className="mb-6 mx-auto max-w-xs rounded-2xl bg-cream-50 border-2 border-terracotta/40 p-4 shadow-subtle">
-                    <span className="t-caption font-semibold text-terracotta block mb-1">
-                      {dict.successStep.raffleBadge}
-                    </span>
-                    <strong className="t-metric block my-1">
-                      Nº #{String(raffleTicketNumber).padStart(3, '0')}
-                    </strong>
-                    <p className="t-caption mt-1">
-                      {dict.successStep.raffleParticipating}
-                    </p>
-                    <div className="mt-3 pt-2.5 border-t border-warm-border/70 text-xs font-medium text-terracotta">
-                      {isValidEmail(payerEmail)
-                        ? t(dict.successStep.raffleCopySent, { email: payerEmail.trim() })
-                        : dict.successStep.raffleScreenshotHint}
-                    </div>
-                  </div>
-                )}
 
                 <button
                   onClick={handleClose}

@@ -411,7 +411,7 @@ const es: LegalDict = {
     s2GuestsTitle: 'Invitados y Pagadores',
     s2GuestsItems: [
       { label: 'Nombre del Invitado:', text: 'Visible en el muro de mensajes y en el panel de los padres.' },
-      { label: 'Correo y WhatsApp (opcional):', text: 'Envío del comprobante y Número de la Suerte.' },
+      { label: 'Correo y WhatsApp (opcional):', text: 'Envío del comprobante de confirmación del regalo.' },
       { label: 'CPF:', text: 'Solicitado únicamente en la etapa de checkout (Pix o Tarjeta) cuando es necesario y procesado por Mercado Pago para emisión, antifraude y normas del Banco Central. CPF, teléfono y correo se anonimizan automáticamente 90 días después de finalizar el evento.' },
       { label: 'Mensajes y Fotos:', text: 'Permanecen almacenados mientras la página del evento esté activa y pueden eliminarse en cualquier momento por los padres o al borrar la página.' },
     ],

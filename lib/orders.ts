@@ -42,9 +42,6 @@ export async function approveOrder(orderId: string): Promise<boolean> {
           select: {
             slug: true,
             parentsNames: true,
-            raffleEnabled: true,
-            raffleDrawnAt: true,
-            rafflePrize: true,
             user: { select: { email: true } },
           },
         },
@@ -75,10 +72,6 @@ export async function approveOrder(orderId: string): Promise<boolean> {
       });
     }
 
-    let assignedTicket: number | null = order.raffleTicketNumber;
-
-    assignedTicket = null;
-
     let resolvedGiftTitle = order.giftItem?.title || 'Presente em Dinheiro';
     if (order.itemsJson) {
       try {
@@ -97,7 +90,6 @@ export async function approveOrder(orderId: string): Promise<boolean> {
       parentEmail: order.event?.user?.email || null,
       parentsNames: order.event?.parentsNames || 'Papais',
       eventSlug: order.event?.slug || '',
-      rafflePrize: order.event?.rafflePrize || null,
       guestName: order.payerName,
       payerEmail: order.payerEmail,
       giftTitle: resolvedGiftTitle,
@@ -106,7 +98,6 @@ export async function approveOrder(orderId: string): Promise<boolean> {
       paymentMethod: order.paymentMethod,
       pollGuess: order.pollGuess,
       message: order.payerMessage,
-      raffleTicketNumber: assignedTicket,
     };
   });
 
@@ -128,7 +119,6 @@ export async function approveOrder(orderId: string): Promise<boolean> {
           paymentMethod: emailPayload.paymentMethod,
           pollGuess: emailPayload.pollGuess,
           message: emailPayload.message,
-          raffleTicketNumber: emailPayload.raffleTicketNumber,
         })
       );
     }
@@ -144,8 +134,6 @@ export async function approveOrder(orderId: string): Promise<boolean> {
           amountPaid: emailPayload.amountPaid,
           paymentMethod: emailPayload.paymentMethod,
           message: emailPayload.message,
-          raffleTicketNumber: emailPayload.raffleTicketNumber,
-          rafflePrize: emailPayload.rafflePrize,
         })
       );
     }
@@ -170,8 +158,7 @@ export async function rejectOrder(orderId: string) {
 
 /**
  * Marca um pedido como estornado (REFUNDED) ou contestado (CHARGED_BACK),
- * limpando o Número da Sorte (se o sorteio ainda não foi realizado) e removendo
- * eventual recado público vinculado no mural.
+ * removendo eventual recado público vinculado no mural.
  */
 export async function refundOrChargebackOrder(
   orderId: string,
@@ -190,26 +177,6 @@ export async function refundOrChargebackOrder(
 
     if (count === 0) {
       return false;
-    }
-
-    const order = await tx.order.findUnique({
-      where: { id: orderId },
-      select: {
-        id: true,
-        raffleTicketNumber: true,
-        event: {
-          select: {
-            raffleDrawnAt: true,
-          },
-        },
-      },
-    });
-
-    if (order && order.raffleTicketNumber !== null && !order.event?.raffleDrawnAt) {
-      await tx.order.update({
-        where: { id: order.id },
-        data: { raffleTicketNumber: null },
-      });
     }
 
     await tx.guestMessage.deleteMany({

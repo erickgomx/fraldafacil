@@ -129,8 +129,6 @@ export async function PUT(req: NextRequest) {
         ...(pixKey !== undefined && { pixKey: pixKey ? String(pixKey).trim().slice(0, 120) : null }),
         ...(validRevealedGender !== undefined && { revealedGender: validRevealedGender }),
         ...(feePayer !== undefined && { feePayer: feePayer === 'PARENTS' ? 'PARENTS' : 'GUEST' }),
-        raffleEnabled: false,
-        rafflePrize: null,
       },
     });
 

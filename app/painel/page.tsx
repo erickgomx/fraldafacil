@@ -45,11 +45,6 @@ export default async function PainelPage() {
           pixKey: true,
           mpConnected: true,
           feePayer: true,
-          raffleEnabled: true,
-          rafflePrize: true,
-          raffleWinnerName: true,
-          raffleWinnerTicket: true,
-          raffleDrawnAt: true,
         },
       },
     },
@@ -71,7 +66,6 @@ export default async function PainelPage() {
       payerName: true,
       payerPhone: true,
       pollGuess: true,
-      raffleTicketNumber: true,
       createdAt: true,
       payerMessage: true,
       thankedAt: true,
@@ -125,7 +119,6 @@ export default async function PainelPage() {
   const totalVotes = boyVotes + girlVotes;
   const boyPercent = totalVotes > 0 ? Math.round((boyVotes / totalVotes) * 100) : 50;
   const girlPercent = totalVotes > 0 ? 100 - boyPercent : 50;
-  const raffleParticipantsCount = approvedOrders.filter((o) => o.raffleTicketNumber !== null).length;
 
   return (
     <DashboardClient
@@ -147,11 +140,6 @@ export default async function PainelPage() {
         pixKey: event.pixKey,
         mpConnected: event.mpConnected,
         feePayer: (event.feePayer as 'GUEST' | 'PARENTS') || 'GUEST',
-        raffleEnabled: event.raffleEnabled,
-        rafflePrize: event.rafflePrize,
-        raffleWinnerName: event.raffleWinnerName,
-        raffleWinnerTicket: event.raffleWinnerTicket,
-        raffleDrawnAt: event.raffleDrawnAt ? event.raffleDrawnAt.toISOString() : null,
       }}
       metrics={{
         totalGross,
@@ -164,7 +152,6 @@ export default async function PainelPage() {
         boyPercent,
         girlPercent,
         totalMessages,
-        raffleParticipantsCount,
       }}
       orders={approvedOrders.map((o) => ({
         id: o.id,
@@ -175,7 +162,6 @@ export default async function PainelPage() {
         payerPhone: o.payerPhone,
         giftTitle: o.giftItem?.title || 'Presente em Dinheiro',
         pollGuess: o.pollGuess,
-        raffleTicketNumber: o.raffleTicketNumber,
         createdAt: o.createdAt.toISOString(),
         payerMessage: o.payerMessage,
         thankedAt: o.thankedAt ? o.thankedAt.toISOString() : null,

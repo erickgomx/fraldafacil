@@ -8,7 +8,7 @@ import GuestbookWall, { GuestMessageData } from '@/components/GuestbookWall';
 import RsvpSection from '@/components/RsvpSection';
 import PixCheckoutModal from '@/components/PixCheckoutModal';
 import { useRouter } from 'next/navigation';
-import { Share2, Check, Ticket, Trophy, Clock, ShoppingBag, Search, Loader2, X } from 'lucide-react';
+import { Share2, Check, Clock, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -39,11 +39,6 @@ interface PublicEventClientProps {
     feePayer?: 'GUEST' | 'PARENTS';
     mpConnected?: boolean;
     mpPublicKey?: string | null;
-    raffleEnabled?: boolean;
-    rafflePrize?: string | null;
-    raffleWinnerName?: string | null;
-    raffleWinnerTicket?: number | null;
-    raffleDrawnAt?: string | null;
   };
   initialItems: GiftItemData[];
   initialMessages: GuestMessageData[];
@@ -72,15 +67,6 @@ export default function PublicEventClient({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalGuess, setModalGuess] = useState<'BOY' | 'GIRL' | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
-
-  const [showRaffleLookup, setShowRaffleLookup] = useState(false);
-  const [lookupQuery, setLookupQuery] = useState('');
-  const [lookupLoading, setLookupLoading] = useState(false);
-  const [lookupError, setLookupError] = useState('');
-  const [lookupResult, setLookupResult] = useState<{
-    tickets: number[];
-    payerName: string | null;
-  } | null>(null);
 
   const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const totalCartAmount = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -135,32 +121,6 @@ export default function PublicEventClient({
     setSelectedGift(null);
     setModalGuess(guess);
     setIsModalOpen(true);
-  };
-
-  const handleRaffleLookup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = lookupQuery.trim();
-    if (!q) return;
-    setLookupLoading(true);
-    setLookupError('');
-    setLookupResult(null);
-    try {
-      const res = await fetch(
-        `/api/events/raffle/lookup?eventId=${encodeURIComponent(event.id)}&query=${encodeURIComponent(q)}`
-      );
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error || 'Não foi possível consultar seu número.');
-      }
-      setLookupResult({
-        tickets: Array.isArray(data.tickets) ? data.tickets : [],
-        payerName: data.payerName || null,
-      });
-    } catch (err: unknown) {
-      setLookupError(err instanceof Error ? err.message : 'Erro ao consultar número.');
-    } finally {
-      setLookupLoading(false);
-    }
   };
 
   const handleShare = async () => {
@@ -244,138 +204,6 @@ export default function PublicEventClient({
         />
       )}
 
-      {event.raffleEnabled && (
-        <section className="max-w-3xl mx-auto px-6 mt-8">
-          {event.raffleDrawnAt && event.raffleWinnerName && event.raffleWinnerTicket ? (
-            <div className="card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
-                  <Trophy className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-terracotta block">
-                    {dict.raffleDrawnEyebrow}
-                  </span>
-                  <p className="t-h3">
-                    {t(dict.raffleWinnerCongratulation, { winner: event.raffleWinnerName })}
-                  </p>
-                  {event.rafflePrize && (
-                    <p className="t-body">
-                      {t(dict.rafflePrizePrefix, { prize: event.rafflePrize })}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <span className="badge px-3.5 py-1.5 bg-charcoal-900 text-white tabular-nums shrink-0">
-                Nº #{String(event.raffleWinnerTicket).padStart(3, '0')}
-              </span>
-            </div>
-          ) : (
-            <div className="card p-5 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-cream-100 border border-warm-border text-terracotta flex items-center justify-center shrink-0">
-                <Ticket className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <span className="text-xs font-semibold text-terracotta block">
-                  {dict.raffleActiveEyebrow}
-                </span>
-                <p className="t-body">
-                  {dict.raffleActiveBefore}{' '}
-                  <strong className="font-semibold text-charcoal-900">
-                    {dict.raffleActiveHighlight}
-                  </strong>
-                  {event.rafflePrize ? (
-                    <>
-                      {' '}
-                      {dict.raffleActiveWithPrize}{' '}
-                      <strong className="font-semibold text-charcoal-900">
-                        {event.rafflePrize}
-                      </strong>
-                      .
-                    </>
-                  ) : (
-                    dict.raffleActiveWithoutPrize
-                  )}
-                </p>
-              </div>
-            </div>
-          )}
-
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={() => {
-                setShowRaffleLookup((prev) => !prev);
-                setLookupError('');
-              }}
-              className="text-xs font-medium text-charcoal-600 hover:text-charcoal-900 underline underline-offset-4 inline-flex items-center gap-1.5"
-            >
-              <Search className="w-3.5 h-3.5 text-terracotta" />
-              <span>Consultar meu número da sorte</span>
-            </button>
-
-            {showRaffleLookup && (
-              <div className="mt-3 card p-4 sm:p-5">
-                <form
-                  onSubmit={handleRaffleLookup}
-                  className="flex flex-col sm:flex-row gap-2"
-                >
-                  <input
-                    type="text"
-                    value={lookupQuery}
-                    onChange={(e) => setLookupQuery(e.target.value)}
-                    placeholder="Digite seu e-mail ou CPF usado no presente"
-                    className="field-input flex-1 text-sm"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    disabled={lookupLoading}
-                    className="btn btn-sm btn-primary shrink-0"
-                  >
-                    {lookupLoading ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <span>Consultar</span>
-                    )}
-                  </button>
-                </form>
-
-                {lookupError && (
-                  <p className="mt-2.5 text-xs text-dusty-rose">{lookupError}</p>
-                )}
-
-                {lookupResult && (
-                  <div className="mt-3 pt-3 border-t border-warm-border/60 text-sm">
-                    {lookupResult.tickets.length > 0 ? (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-charcoal-600 text-xs">
-                          {lookupResult.payerName
-                            ? `Números de ${lookupResult.payerName}:`
-                            : 'Seus números da sorte:'}
-                        </span>
-                        {lookupResult.tickets.map((num) => (
-                          <span
-                            key={num}
-                            className="badge px-2.5 py-1 bg-charcoal-900 text-white tabular-nums"
-                          >
-                            Nº #{String(num).padStart(3, '0')}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-charcoal-500">
-                        Nenhum número encontrado para este e-mail ou CPF. Verifique se o pagamento já foi aprovado.
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
       {!event.mpConnected && (
         <section className="max-w-3xl mx-auto px-6 mt-8">
           <div className="rounded-2xl bg-amber-50/90 border border-amber-200/90 p-5 flex items-start gap-3.5 shadow-subtle">
@@ -426,9 +254,6 @@ export default function PublicEventClient({
         mpPublicKey={event.mpPublicKey}
         eventType={event.eventType}
         revealedGender={event.revealedGender}
-        raffleEnabled={event.raffleEnabled}
-        rafflePrize={event.rafflePrize}
-        raffleDrawnAt={event.raffleDrawnAt}
         onPaymentSuccess={() => {
           if (checkoutCartMode) {
             setCartItems([]);
@@ -449,8 +274,13 @@ export default function PublicEventClient({
               <span className="inline-flex items-center gap-2 text-sm font-semibold">
                 <ShoppingBag className="w-4 h-4 text-terracotta shrink-0" />
                 <span>
-                  Finalizar {totalCartCount}{' '}
-                  {totalCartCount === 1 ? 'presente' : 'presentes'}
+                  {t(dict.cart.checkoutLabel, {
+                    count: totalCartCount,
+                    itemWord:
+                      totalCartCount === 1
+                        ? dict.cart.giftSingular
+                        : dict.cart.giftPlural,
+                  })}
                 </span>
               </span>
               <span className="text-sm font-semibold tabular-nums bg-white/15 px-2.5 py-1 rounded-lg">
@@ -460,8 +290,8 @@ export default function PublicEventClient({
             <button
               type="button"
               onClick={() => setCartItems([])}
-              aria-label="Limpar sacola"
-              title="Limpar sacola"
+              aria-label={dict.cart.clearAria}
+              title={dict.cart.clearAria}
               className="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-stone-300 hover:text-white transition shrink-0"
             >
               <X className="w-4 h-4" />

@@ -8,7 +8,7 @@ import DiaperCatalog, { GiftItemData } from '@/components/DiaperCatalog';
 import GuestbookWall, { GuestMessageData } from '@/components/GuestbookWall';
 import PixCheckoutModal from '@/components/PixCheckoutModal';
 import Link from 'next/link';
-import { ArrowRight, Eye, RefreshCw, Ticket, Trophy } from 'lucide-react';
+import { ArrowRight, Eye, RefreshCw } from 'lucide-react';
 import { getDefaultGiftItems } from '@/lib/default-gifts';
 import ThemeToggle from '@/components/ThemeToggle';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -209,7 +209,6 @@ export default function DemoClient() {
         isDemo={true}
         eventType="REVELACAO"
         revealedGender={revealedGender}
-        raffleEnabled={false}
         onPaymentSuccess={() => {
           const messageText =
             revealedGender === 'GIRL'
