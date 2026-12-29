@@ -320,10 +320,22 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: unknown) {
     console.error('Erro ao criar pedido Pix:', error);
-    const msg =
+    const rawMsg = error instanceof Error ? error.message : '';
+    const lowerMsg = rawMsg.toLowerCase();
+
+    let friendlyMsg =
       process.env.NODE_ENV === 'production'
         ? 'Não foi possível gerar o pagamento Pix no momento. Por favor, tente novamente em instantes.'
-        : (error instanceof Error ? error.message : 'Erro ao processar Pix.');
-    return NextResponse.json({ error: msg }, { status: 500 });
+        : rawMsg || 'Erro ao processar Pix.';
+
+    if (lowerMsg.includes('without key enabled for qr')) {
+      friendlyMsg =
+        'A conta do Mercado Pago do organizador ainda não possui uma chave Pix ativa. Cadastre uma chave Pix no app do Mercado Pago e tente novamente.';
+    } else if (lowerMsg.includes('application_fee')) {
+      friendlyMsg =
+        'A conta do Mercado Pago deste evento precisa ser reconectada via OAuth nas configurações do painel para processar o pagamento.';
+    }
+
+    return NextResponse.json({ error: friendlyMsg }, { status: 500 });
   }
 }
