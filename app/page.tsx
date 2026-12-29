@@ -3,7 +3,6 @@ import { buildHomeGraphJsonLd, safeJsonLdStringify } from '@/lib/seo';
 import PanelPreviewShowcase from '@/components/PanelPreviewShowcase';
 import DiaperCalculator from '@/components/DiaperCalculator';
 import { Navbar } from '@/components/landing/Navbar';
-import { LandingIntroSplash } from '@/components/landing/LandingIntroSplash';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { BenefitsSection } from '@/components/landing/BenefitsSection';
 import { ComparisonSection } from '@/components/landing/ComparisonSection';
@@ -52,7 +51,6 @@ export default function HomePage() {
         }}
       />
       <div className="min-h-screen bg-cream-50 text-charcoal-900 overflow-x-hidden">
-        <LandingIntroSplash />
         <Navbar />
         <main>
           <HeroSection />
