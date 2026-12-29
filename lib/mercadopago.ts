@@ -272,6 +272,22 @@ export async function createCardPayment(input: CreateCardInput): Promise<CardPay
     external_reference: input.orderId,
     statement_descriptor: 'FRALDAONLINE',
     binary_mode: false,
+    additional_info: {
+      items: [
+        {
+          id: input.orderId,
+          title: input.description.slice(0, 120),
+          description: input.description.slice(0, 250),
+          category_id: 'others',
+          quantity: 1,
+          unit_price: Number(input.amount.toFixed(2)),
+        },
+      ],
+      payer: {
+        first_name: nameParts[0] || 'Convidado',
+        last_name: nameParts.slice(1).join(' ') || 'Especial',
+      },
+    },
     ...(notificationUrl ? { notification_url: notificationUrl } : {}),
   });
 
@@ -401,6 +417,23 @@ export async function createPixPayment(input: CreatePixInput): Promise<PixPaymen
           : {}),
       },
       external_reference: input.orderId,
+      statement_descriptor: 'FRALDAONLINE',
+      additional_info: {
+        items: [
+          {
+            id: input.orderId,
+            title: input.description.slice(0, 120),
+            description: input.description.slice(0, 250),
+            category_id: 'others',
+            quantity: 1,
+            unit_price: Number(input.amount.toFixed(2)),
+          },
+        ],
+        payer: {
+          first_name: firstName,
+          last_name: lastName,
+        },
+      },
       ...(notificationUrl ? { notification_url: notificationUrl } : {}),
     };
 
