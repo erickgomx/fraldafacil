@@ -270,7 +270,6 @@ export async function createCardPayment(input: CreateCardInput): Promise<CardPay
   const cleanCpf = input.identification?.number
     ? String(input.identification.number).replace(/\D/g, '')
     : '';
-  const notificationUrl = getNotificationUrl();
 
   const buildBody = (includeFee: boolean) => ({
     transaction_amount: Number(input.amount.toFixed(2)),
@@ -314,7 +313,6 @@ export async function createCardPayment(input: CreateCardInput): Promise<CardPay
         last_name: nameParts.slice(1).join(' ') || 'Especial',
       },
     },
-    ...(notificationUrl ? { notification_url: notificationUrl } : {}),
   });
 
   let activeToken = decryptedSellerToken;
@@ -413,7 +411,6 @@ export async function createPixPayment(input: CreatePixInput): Promise<PixPaymen
     throw new Error('A conta do Mercado Pago dos pais precisa estar conectada para gerar pagamentos Pix.');
   }
 
-  const notificationUrl = getNotificationUrl();
   const nameParts = input.payerName.trim().split(/\s+/);
   const firstName = nameParts[0] || 'Convidado';
   const lastName = nameParts.slice(1).join(' ') || 'Especial';
@@ -455,7 +452,6 @@ export async function createPixPayment(input: CreatePixInput): Promise<PixPaymen
           },
         ],
       },
-      ...(notificationUrl ? { notification_url: notificationUrl } : {}),
     };
 
     if (includeApplicationFee && input.applicationFee && input.applicationFee > 0) {
