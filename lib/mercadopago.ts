@@ -69,12 +69,36 @@ function buildIdempotencyKey(base: string, suffix?: string): string {
   return `${cleanBase.slice(0, maxBaseLen)}-${suffix}`.slice(0, 64);
 }
 
-/** Constrói a URL oficial de Webhooks v2 quando `NEXT_PUBLIC_APP_URL` é HTTPS público. */
+/** Constrói a URL oficial de Webhooks v2 validada quando `NEXT_PUBLIC_APP_URL` é HTTPS público. */
 function getNotificationUrl(): string | undefined {
-  const rawAppUrl = (process.env.NEXT_PUBLIC_APP_URL || '').trim().replace(/\/$/, '');
-  return rawAppUrl.startsWith('https://')
-    ? `${rawAppUrl}/api/webhooks/mercadopago?source_news=webhooks`
-    : undefined;
+  const rawAppUrl = (process.env.NEXT_PUBLIC_APP_URL || '')
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .replace(/[\r\n\t]+/g, '')
+    .replace(/\/+$/, '');
+
+  const candidate = rawAppUrl || (process.env.NODE_ENV === 'production' ? 'https://www.fralda.online' : '');
+  if (!candidate.startsWith('https://')) {
+    return undefined;
+  }
+
+  try {
+    const parsed = new URL(candidate);
+    if (
+      parsed.protocol !== 'https:' ||
+      !parsed.hostname ||
+      parsed.hostname === 'localhost' ||
+      parsed.hostname === '127.0.0.1' ||
+      parsed.hostname.endsWith('.local')
+    ) {
+      return undefined;
+    }
+    return `${parsed.origin}/api/webhooks/mercadopago`;
+  } catch {
+    return process.env.NODE_ENV === 'production'
+      ? 'https://www.fralda.online/api/webhooks/mercadopago'
+      : undefined;
+  }
 }
 
 /** Detecta erros de autenticação/token expirado retornados pela API ou SDK do Mercado Pago. */
