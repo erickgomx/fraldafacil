@@ -55,10 +55,12 @@ const hand = localFont({
 });
 
 const canonicalSiteUrl = getCanonicalSiteUrl();
+const fbAppId = process.env.NEXT_PUBLIC_FB_APP_ID?.trim();
 
 // Metadados canônicos de SEO, OpenGraph e Favicon
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalSiteUrl),
+  ...(fbAppId ? { facebook: { appId: fbAppId } } : {}),
   title: {
     default: 'Chá de Fraldas Online e Revelação com Pix | Fralda Online',
     template: '%s | Fralda Online',
