@@ -16,6 +16,8 @@ const pt = {
     s1P1After:
       ') é uma solução tecnológica que disponibiliza infraestrutura digital para criação de páginas comemorativas de Chás de Bebê e Chás Revelação.',
     s1P2: 'A plataforma permite a criação de listas virtuais onde os presentes em fraldas e artigos infantis são representados simbolicamente em cotas financeiras, viabilizando o recebimento do saldo diretamente na conta do organizador através de arranjos de pagamento seguros.',
+    s1Operator:
+      'Responsável legal: Erick Gomes Barbosa Freire da Silva, CPF 115.231.384-32, domiciliado em Goianinha/RN, Brasil. Contato oficial: ifraldaonline@gmail.com.',
     s2Title: 'Responsabilidade sobre Menores (Conformidade com a LGPD)',
     s2IntroBefore: 'Ao cadastrar uma página de Chá, o organizador',
     s2IntroBold: 'declara e garante expressamente',
@@ -67,13 +69,16 @@ const pt = {
       'Publicar mensagens ofensivas, difamatórias ou ilegais no mural de recados.',
     ],
     s4Outro:
-      'A identificação de fraudes implicará o cancelamento imediato da página e comunicação às autoridades competentes.',
-    s5Title: 'Encerramento e Exclusão da Conta',
+      'A identificação de fraudes implicará o cancelamento imediato da página e comunicação às autoridades competentes. O Bolão Menino ou Menina possui caráter exclusivamente recreativo, sem cobrança para votar e sem premiação em dinheiro.',
+    s5Title: 'Reembolsos, Estornos e Contestações (Chargebacks)',
     s5Body:
-      'O organizador possui o direito de solicitar o encerramento do seu evento e a exclusão da sua conta a qualquer momento (diretamente pelo painel ou via suporte). Para solicitar a exclusão de dados nos moldes da LGPD, basta entrar em contato com nossa equipe em',
-    s6Title: 'Legislação Aplicável e Foro',
+      'Como os valores são transacionados diretamente para a conta do organizador via Mercado Pago, eventuais solicitações de reembolso, estorno ou contestação (chargeback) seguem as regras operacionais e prazos do próprio Mercado Pago e da bandeira do cartão. Eventuais custos de disputa ou chargeback podem ser descontados pelo gateway diretamente do saldo da conta conectada.',
+    s6Title: 'Encerramento e Exclusão da Conta',
     s6Body:
-      'Estes Termos são regidos e interpretados de acordo com a legislação da República Federativa do Brasil, em especial o Código Civil, o Código de Defesa do Consumidor e a Lei Geral de Proteção de Dados (LGPD). Fica eleito o foro da Comarca do domicílio do consumidor para dirimir quaisquer controvérsias decorrentes destes Termos.',
+      'O organizador possui o direito de solicitar o encerramento do seu evento e a exclusão da sua conta a qualquer momento (diretamente pelo painel ou via suporte). Para solicitar a exclusão de dados nos moldes da LGPD, basta entrar em contato com nossa equipe em',
+    s7Title: 'Legislação Aplicável e Foro',
+    s7Body:
+      'Estes Termos podem ser atualizados periodicamente para refletir mudanças legais ou técnicas, com aviso prévio na plataforma em caso de alterações relevantes. Eles são regidos e interpretados de acordo com a legislação da República Federativa do Brasil, em especial o Código Civil, o Código de Defesa do Consumidor e a Lei Geral de Proteção de Dados (LGPD). Fica eleito o foro da Comarca do domicílio do consumidor para dirimir quaisquer controvérsias decorrentes destes Termos.',
     footerPrompt: 'Ficou com alguma dúvida sobre nossos termos? Fale com nosso suporte em',
   },
   privacy: {
@@ -89,20 +94,21 @@ const pt = {
     s1P1Bold: 'Controladora',
     s1P1After:
       'dos dados pessoais tratados no contexto do cadastro e gestão dos Chás de Bebê e Revelação, bem como do processamento de presentes e recados.',
-    s1P2: 'Para qualquer dúvida sobre privacidade ou para exercer seus direitos como titular, nosso canal oficial de contato com o Encarregado de Proteção de Dados (DPO) é:',
+    s1P2: 'O controlador e Encarregado de Proteção de Dados (DPO) é Erick Gomes Barbosa Freire da Silva (CPF 115.231.384-32, Goianinha/RN, Brasil). Para dúvidas sobre privacidade ou para exercer seus direitos como titular, utilize o canal oficial:',
     s2Title: 'Dados Pessoais Coletados e Finalidades',
     s2Intro: 'Coletamos estritamente os dados necessários para o funcionamento e a segurança do serviço:',
     s2ParentsTitle: 'Organizadores (Pais)',
     s2ParentsItems: [
       { label: 'Nome Completo e E-mail:', text: 'Criação de conta, login e comunicações essenciais.' },
       { label: 'Senha Criptografada:', text: 'Protegida via hash irreversível bcrypt (10 rounds).' },
-      { label: 'Chave Pix e Integração MP:', text: 'Liquidação e split das cotas de presentes (cifradas via AES-256-GCM).' },
+      { label: 'Chave Pix de referência (opcional):', text: 'Armazenada apenas para controle do organizador; o recebimento e o split ocorrem via integração OAuth do Mercado Pago.' },
+      { label: 'Tokens de integração Mercado Pago:', text: 'Tokens OAuth de acesso e renovação cifrados em repouso via AES-256-GCM.' },
     ],
     s2GuestsTitle: 'Convidados e Pagadores',
     s2GuestsItems: [
       { label: 'Nome do Convidado:', text: 'Exibição no mural de recados e no painel dos pais.' },
       { label: 'E-mail e WhatsApp (opcional):', text: 'Envio de comprovante de confirmação do presente.' },
-      { label: 'CPF:', text: 'Solicitado apenas na etapa de checkout (Pix ou Cartão) quando necessário e processado pelo Mercado Pago para emissão, antifraude e exigência regulatória do BACEN. CPF, telefone e e-mail são anonimizados automaticamente 90 dias após a conclusão do evento.' },
+      { label: 'CPF:', text: 'Solicitado apenas na etapa de checkout (Pix ou Cartão) quando necessário e processado pelo Mercado Pago para emissão, antifraude e exigência regulatória do BACEN. Para pedidos finalizados (aprovados, recusados, estornados ou contestados), o telefone é removido e CPF e e-mail são mascarados automaticamente após 90 dias da criação do pedido.' },
       { label: 'Recados e Fotos:', text: 'Permanecem armazenados enquanto a página do evento estiver ativa, podendo ser removidos a qualquer momento pelos pais ou na exclusão da página.' },
     ],
     s3Title: 'Proteção Especial a Dados de Crianças (Artigo 14 da LGPD)',
@@ -172,6 +178,8 @@ const en: LegalDict = {
     s1P1After:
       ') is a technology platform providing digital infrastructure to create celebratory Baby Shower and Gender Reveal pages.',
     s1P2: 'The platform lets organizers build virtual gift registries where diapers and baby items are represented symbolically as monetary shares, enabling proceeds to go directly to the organizer’s account via secure payment rails.',
+    s1Operator:
+      'Legal operator: Erick Gomes Barbosa Freire da Silva, CPF 115.231.384-32, Goianinha/RN, Brazil. Official contact: ifraldaonline@gmail.com.',
     s2Title: 'Responsibility Regarding Minors (LGPD Compliance)',
     s2IntroBefore: 'When registering a Baby Shower page, the organizer',
     s2IntroBold: 'expressly represents and warrants',
@@ -179,7 +187,7 @@ const en: LegalDict = {
       'that they are the parent or legal guardian of the baby/unborn child, having full legal capacity and authority to:',
     s2List: [
       'Register the baby’s name or potential name options;',
-      'Upload ultrasound images or family photographs onto the event page;',
+      'Upload ultrasound images or family photographs onto the event page (avoiding exposing sensitive medical or personal data);',
       'Share the event link with guests and family members.',
     ],
     s2Outro:
@@ -223,17 +231,20 @@ const en: LegalDict = {
       'Post offensive, defamatory, or unlawful content on the guestbook wall.',
     ],
     s4Outro:
-      'Detected fraud results in immediate page termination and reporting to the competent authorities.',
-    s5Title: 'Account Termination & Deletion',
+      'Detected fraud results in immediate page termination and reporting to the competent authorities. The Boy or Girl Poll is strictly recreational, free to vote, and offers no cash prizes.',
+    s5Title: 'Refunds, Reversals & Chargebacks',
     s5Body:
-      'The organizer may end their event and permanently delete their account at any time (directly from settings or via support). For LGPD data deletion requests, contact our team at',
-    s6Title: 'Governing Law & Jurisdiction',
+      'Because funds are processed directly into the organizer’s Mercado Pago account, any refund, reversal, or chargeback request follows Mercado Pago’s and the card network’s operational rules and timelines. Dispute or chargeback costs may be deducted directly by the gateway from the connected account balance.',
+    s6Title: 'Account Termination & Deletion',
     s6Body:
-      'These Terms are governed by the laws of the Federative Republic of Brazil, notably the Civil Code, Consumer Protection Code, and General Data Protection Law (LGPD). The court of the consumer’s domicile shall have jurisdiction over disputes arising from these Terms.',
+      'The organizer may end their event and permanently delete their account at any time (directly from settings or via support). For LGPD data deletion requests, contact our team at',
+    s7Title: 'Governing Law & Jurisdiction',
+    s7Body:
+      'These Terms may be updated periodically to reflect legal or technical changes, with notice on the platform for material updates. They are governed by the laws of the Federative Republic of Brazil, notably the Civil Code, Consumer Protection Code, and General Data Protection Law (LGPD). The court of the consumer’s domicile shall have jurisdiction over disputes arising from these Terms.',
     footerPrompt: 'Have questions about our terms? Contact our support team at',
   },
   privacy: {
-    badge: 'Compliance with Brazil’s General Data Protection Law (Law No. 13.709/2018 - LGPD)',
+    badge: 'Compliance with Brazil’s General Data Protection Law (Law No. 13,709/2018 - LGPD)',
     title: 'Privacy & Data Protection Policy',
     intro:
       'At Fralda Online, the privacy of your family and guests is handled with the highest technical care and respect. This policy clearly explains how we collect, store, and protect personal data.',
@@ -245,20 +256,21 @@ const en: LegalDict = {
     s1P1Bold: 'Data Controller',
     s1P1After:
       'for personal data processed during account signup, Baby Shower / Gender Reveal management, gift processing, and guestbook notes.',
-    s1P2: 'For privacy inquiries or to exercise your data subject rights, our Data Protection Officer (DPO) contact is:',
+    s1P2: 'The Data Controller and Data Protection Officer (DPO) is Erick Gomes Barbosa Freire da Silva (CPF 115.231.384-32, Goianinha/RN, Brazil). For privacy inquiries or to exercise your data subject rights, contact:',
     s2Title: 'Personal Data Collected & Purposes',
     s2Intro: 'We collect strictly the data needed to operate and secure the service:',
     s2ParentsTitle: 'Organizers (Parents)',
     s2ParentsItems: [
       { label: 'Full Name & Email:', text: 'Account creation, authentication, and essential alerts.' },
       { label: 'Encrypted Password:', text: 'Protected via irreversible bcrypt hashing (10 rounds).' },
-      { label: 'Pix Key & MP OAuth:', text: 'Payment settlement and split payouts (encrypted with AES-256-GCM).' },
+      { label: 'Reference Pix Key (optional):', text: 'Stored only for organizer reference; settlements and splits run through the Mercado Pago OAuth integration.' },
+      { label: 'Mercado Pago Integration Tokens:', text: 'OAuth access and refresh tokens encrypted at rest using AES-256-GCM.' },
     ],
     s2GuestsTitle: 'Guests & Payers',
     s2GuestsItems: [
       { label: 'Guest Name:', text: 'Displayed on the guestbook wall and parents’ dashboard.' },
       { label: 'Email & WhatsApp (optional):', text: 'Delivery of gift confirmation receipts.' },
-      { label: 'CPF (Brazilian Tax ID):', text: 'Requested only at the checkout step (Pix or Card) when needed and processed by Mercado Pago for issuance, anti-fraud, and Central Bank rules. CPF, phone, and email are automatically anonymized 90 days after the event ends.' },
+      { label: 'CPF (Brazilian Tax ID):', text: 'Requested only at the checkout step (Pix or Card) when needed and processed by Mercado Pago for issuance, anti-fraud, and Central Bank rules. For finalized orders (approved, rejected, refunded, or charged back), phone numbers are removed and CPF and email are automatically masked 90 days after order creation.' },
       { label: 'Messages & Photos:', text: 'Stored while the event page remains active and can be removed at any time by the parents or upon page deletion.' },
     ],
     s3Title: 'Special Protection for Children’s Data (LGPD Art. 14)',
@@ -326,6 +338,8 @@ const es: LegalDict = {
     s1P1After:
       ') es una solución tecnológica que brinda infraestructura digital para crear páginas conmemorativas de Baby Showers y Revelación de Género.',
     s1P2: 'La plataforma permite crear listas virtuales donde los pañales y artículos infantiles se representan simbólicamente en aportes económicos, permitiendo recibir el saldo directamente en la cuenta del organizador mediante pagos seguros.',
+    s1Operator:
+      'Responsable legal: Erick Gomes Barbosa Freire da Silva, CPF 115.231.384-32, Goianinha/RN, Brasil. Contacto oficial: ifraldaonline@gmail.com.',
     s2Title: 'Responsabilidad sobre Menores (Cumplimiento LGPD)',
     s2IntroBefore: 'Al registrar una página de evento, el organizador',
     s2IntroBold: 'declara y garantiza expresamente',
@@ -333,7 +347,7 @@ const es: LegalDict = {
       'que es el padre, madre o tutor legal del bebé/por nacer, contando con plena capacidad jurídica para:',
     s2List: [
       'Registrar el nombre del bebé o posibles opciones de nombre;',
-      'Subir fotos de ecografías o fotografías familiares a la página del evento;',
+      'Subir fotos de ecografías o fotografías familiares a la página del evento (evitando exponer datos médicos o personales sensibles);',
       'Compartir el enlace del evento con sus invitados y círculo familiar.',
     ],
     s2Outro:
@@ -377,13 +391,16 @@ const es: LegalDict = {
       'Publicar mensajes ofensivos, difamatorios o ilegales en el muro de recuerdos.',
     ],
     s4Outro:
-      'La detección de fraude implicará la cancelación inmediata de la página y notificación a las autoridades competentes.',
-    s5Title: 'Cierre y Eliminación de Cuenta',
+      'La detección de fraude implicará la cancelación inmediata de la página y notificación a las autoridades competentes. La Porra Niño o Niña tiene carácter exclusivamente recreativo, sin costo para votar y sin premios en dinero.',
+    s5Title: 'Reembolsos, Devoluciones y Contracargos',
     s5Body:
-      'El organizador tiene derecho a finalizar su evento y eliminar su cuenta definitivamente en cualquier momento (desde el panel o vía soporte). Para solicitudes LGPD, contáctanos en',
-    s6Title: 'Legislación Aplicable y Jurisdicción',
+      'Como los fondos se procesan directamente en la cuenta de Mercado Pago del organizador, cualquier solicitud de reembolso, devolución o contracargo sigue las reglas y plazos operativos de Mercado Pago y de la red de tarjetas. Los costos de disputa o contracargo pueden descontarse directamente del saldo de la cuenta conectada.',
+    s6Title: 'Cierre y Eliminación de Cuenta',
     s6Body:
-      'Estos Términos se rigen por las leyes de la República Federativa de Brasil, especialmente el Código Civil, el Código de Defensa del Consumidor y la Ley General de Protección de Datos (LGPD). Se elige el fuero del domicilio del consumidor para resolver controversias.',
+      'El organizador tiene derecho a finalizar su evento y eliminar su cuenta definitivamente en cualquier momento (desde el panel o vía soporte). Para solicitudes LGPD, contáctanos en',
+    s7Title: 'Legislación Aplicable y Jurisdicción',
+    s7Body:
+      'Estos Términos pueden actualizarse periódicamente para reflejar cambios legales o técnicos, con aviso en la plataforma ante cambios relevantes. Se rigen por las leyes de la República Federativa de Brasil, especialmente el Código Civil, el Código de Defensa del Consumidor y la Ley General de Protección de Datos (LGPD). Se elige el fuero del domicilio del consumidor para resolver controversias.',
     footerPrompt: '¿Tienes dudas sobre nuestros términos? Escribe a nuestro soporte en',
   },
   privacy: {
@@ -399,20 +416,21 @@ const es: LegalDict = {
     s1P1Bold: 'Responsable del Tratamiento',
     s1P1After:
       'de los datos personales tratados en el registro y gestión de Baby Showers, procesamiento de regalos y muro de mensajes.',
-    s1P2: 'Para dudas sobre privacidad o ejercer tus derechos, el contacto oficial de nuestro Delegado de Protección de Datos (DPO) es:',
+    s1P2: 'El Responsable del Tratamiento y Delegado de Protección de Datos (DPO) es Erick Gomes Barbosa Freire da Silva (CPF 115.231.384-32, Goianinha/RN, Brasil). Para dudas sobre privacidad o ejercer tus derechos, escribe a:',
     s2Title: 'Datos Personales Recopilados y Finalidades',
     s2Intro: 'Recopilamos estrictamente los datos necesarios para el funcionamiento y seguridad del servicio:',
     s2ParentsTitle: 'Organizadores (Padres)',
     s2ParentsItems: [
       { label: 'Nombre Completo y Correo:', text: 'Creación de cuenta, acceso y notificaciones esenciales.' },
       { label: 'Contraseña Cifrada:', text: 'Protegida con hash irreversible bcrypt (10 rondas).' },
-      { label: 'Clave Pix e Integración MP:', text: 'Liquidación y split de regalos (cifrados con AES-256-GCM).' },
+      { label: 'Clave Pix de referencia (opcional):', text: 'Almacenada solo como referencia del organizador; el cobro y el split se realizan vía integración OAuth de Mercado Pago.' },
+      { label: 'Tokens de integración Mercado Pago:', text: 'Tokens OAuth de acceso y actualización cifrados en reposo mediante AES-256-GCM.' },
     ],
     s2GuestsTitle: 'Invitados y Pagadores',
     s2GuestsItems: [
       { label: 'Nombre del Invitado:', text: 'Visible en el muro de mensajes y en el panel de los padres.' },
       { label: 'Correo y WhatsApp (opcional):', text: 'Envío del comprobante de confirmación del regalo.' },
-      { label: 'CPF:', text: 'Solicitado únicamente en la etapa de checkout (Pix o Tarjeta) cuando es necesario y procesado por Mercado Pago para emisión, antifraude y normas del Banco Central. CPF, teléfono y correo se anonimizan automáticamente 90 días después de finalizar el evento.' },
+      { label: 'CPF:', text: 'Solicitado únicamente en la etapa de checkout (Pix o Tarjeta) cuando es necesario y procesado por Mercado Pago para emisión, antifraude y normas del Banco Central. Para pedidos finalizados (aprobados, rechazados, reembolsados o disputados), el teléfono se elimina y CPF y correo se enmascaran automáticamente 90 días después de la creación del pedido.' },
       { label: 'Mensajes y Fotos:', text: 'Permanecen almacenados mientras la página del evento esté activa y pueden eliminarse en cualquier momento por los padres o al borrar la página.' },
     ],
     s3Title: 'Protección Especial de Datos de Menores (Art. 14 LGPD)',

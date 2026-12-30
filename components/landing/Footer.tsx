@@ -106,10 +106,10 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:suporte@fralda.online"
+                  href="mailto:ifraldaonline@gmail.com"
                   className="hover:text-terracotta transition-colors break-all"
                 >
-                  suporte@fralda.online
+                  ifraldaonline@gmail.com
                 </a>
               </li>
             </ul>

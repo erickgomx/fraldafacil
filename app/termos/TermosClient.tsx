@@ -73,6 +73,7 @@ export default function TermosClient() {
               {dict.s1P1After}
             </p>
             <p>{dict.s1P2}</p>
+            <p className="text-charcoal-600">{dict.s1Operator}</p>
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
@@ -149,10 +150,7 @@ export default function TermosClient() {
               <span className="text-charcoal-400 tabular-nums text-sm">05.</span>
               <span>{dict.s5Title}</span>
             </h2>
-            <p>
-              {dict.s5Body}{' '}
-              <strong className="text-charcoal-900">suporte@fralda.online</strong>.
-            </p>
+            <p>{dict.s5Body}</p>
           </section>
 
           <section className="space-y-3 pt-6 border-t border-warm-border/60">
@@ -160,15 +158,26 @@ export default function TermosClient() {
               <span className="text-charcoal-400 tabular-nums text-sm">06.</span>
               <span>{dict.s6Title}</span>
             </h2>
-            <p>{dict.s6Body}</p>
+            <p>
+              {dict.s6Body}{' '}
+              <strong className="text-charcoal-900">ifraldaonline@gmail.com</strong>.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-6 border-t border-warm-border/60">
+            <h2 className="t-h3 flex items-center gap-2">
+              <span className="text-charcoal-400 tabular-nums text-sm">07.</span>
+              <span>{dict.s7Title}</span>
+            </h2>
+            <p>{dict.s7Body}</p>
           </section>
         </div>
 
         <div className="mt-12 text-center t-caption">
           <p>
             {dict.footerPrompt}{' '}
-            <a href="mailto:suporte@fralda.online" className="text-charcoal-900 font-medium underline">
-              suporte@fralda.online
+            <a href="mailto:ifraldaonline@gmail.com" className="text-charcoal-900 font-medium underline">
+              ifraldaonline@gmail.com
             </a>
           </p>
         </div>

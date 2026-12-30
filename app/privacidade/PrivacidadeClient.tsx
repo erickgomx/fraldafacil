@@ -73,7 +73,7 @@ export default function PrivacidadeClient() {
             </p>
             <p>
               {dict.s1P2}{' '}
-              <strong className="text-charcoal-900">suporte@fralda.online</strong>.
+              <strong className="text-charcoal-900">ifraldaonline@gmail.com</strong>.
             </p>
           </section>
 
@@ -179,7 +179,7 @@ export default function PrivacidadeClient() {
             </div>
             <p className="mt-3">
               {dict.s6OutroBefore}{' '}
-              <strong className="text-charcoal-900">suporte@fralda.online</strong>{' '}
+              <strong className="text-charcoal-900">ifraldaonline@gmail.com</strong>{' '}
               {dict.s6OutroAfter}
             </p>
           </section>
@@ -214,8 +214,8 @@ export default function PrivacidadeClient() {
           <p>{dict.footerTitle}</p>
           <p className="mt-1">
             {dict.footerContactPrefix}{' '}
-            <a href="mailto:suporte@fralda.online" className="text-charcoal-900 font-medium underline">
-              suporte@fralda.online
+            <a href="mailto:ifraldaonline@gmail.com" className="text-charcoal-900 font-medium underline">
+              ifraldaonline@gmail.com
             </a>
           </p>
         </div>
