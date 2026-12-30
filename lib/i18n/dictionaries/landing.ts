@@ -140,7 +140,7 @@ const pt = {
     eyebrow: 'Taxas transparentes',
     title: 'Grátis para criar sua lista no Pix. Pague só quando receber.',
     subtitle:
-      'Sem mensalidade. Cobramos 4,99% + taxa do Mercado Pago (0,99% no Pix ou 3,99% no cartão).',
+      'Sem mensalidade. Cobramos 4,99% + taxa do Mercado Pago (0,99% no Pix ou a partir de 3,99% no cartão).',
     freePrice: 'R$ 0',
     freeLabel: 'para criar e usar',
     guestTitle: 'Repassar ao convidado',
@@ -417,7 +417,7 @@ const pt = {
       eyebrow: 'Preço & Transparência',
       title: 'Grátis para criar. Você só paga se receber presentes.',
       subtitle:
-        'Sem mensalidade. Cobramos 4,99% + taxa do Mercado Pago (0,99% no Pix ou 3,99% no cartão).',
+        'Sem mensalidade. Cobramos 4,99% + taxa do Mercado Pago (0,99% no Pix ou a partir de 3,99% no cartão).',
       pillars: [
         {
           title: 'Grátis para criar',
@@ -444,7 +444,7 @@ const pt = {
       pixTitle: 'Pagamento via Pix',
       pixBadge: '4,99% + 0,99% MP',
       cardTitle: 'Cartão de Crédito',
-      cardBadge: '4,99% + 3,99% MP',
+      cardBadge: '4,99% + a partir de 3,99% MP',
       guestPaysLabel: 'Convidado paga',
       youReceiveLabel: 'Você recebe líquido',
       securityLine: 'O dinheiro vai direto para sua conta com segurança pelo',
@@ -458,7 +458,7 @@ const pt = {
       items: [
         {
           q: 'Preciso pagar alguma coisa para criar minha lista?',
-          a: 'Não! Criar, personalizar sua página com fotos e compartilhar o link com os convidados é 100% gratuito (R$ 0) e sem mensalidade. Só existe taxa quando um presente é confirmado (4,99% da plataforma + 0,99% no Pix ou 3,99% no cartão do Mercado Pago), e no painel vocês escolhem se ela é repassada ao convidado ou assumida pelos pais.',
+          a: 'Não! Criar, personalizar sua página com fotos e compartilhar o link com os convidados é 100% gratuito (R$ 0) e sem mensalidade. Só existe taxa quando um presente é confirmado (4,99% da plataforma + 0,99% no Pix ou a partir de 3,99% no cartão do Mercado Pago), e no painel vocês escolhem se ela é repassada ao convidado ou assumida pelos pais.',
         },
         {
           q: 'Como e quando o dinheiro dos presentes cai na minha conta?',
@@ -653,7 +653,7 @@ const en: LandingDict = {
     eyebrow: 'Transparent pricing',
     title: 'Free to create. Only pay when you receive.',
     subtitle:
-      'No monthly fee. Just 4.99% + Mercado Pago fee (0.99% Pix or 3.99% card).',
+      'No monthly fee. Just 4.99% + Mercado Pago fee (0.99% Pix or from 3.99% card).',
     freePrice: 'R$ 0',
     freeLabel: 'to create & share',
     guestTitle: 'Pass fees to guest',
@@ -931,7 +931,7 @@ const en: LandingDict = {
       eyebrow: 'Pricing & Transparency',
       title: 'Free to create. You only pay when you receive gifts.',
       subtitle:
-        'No monthly fee. We charge 4.99% + Mercado Pago fee (0.99% Pix or 3.99% card).',
+        'No monthly fee. We charge 4.99% + Mercado Pago fee (0.99% Pix or from 3.99% card).',
       pillars: [
         {
           title: 'Free to create',
@@ -958,7 +958,7 @@ const en: LandingDict = {
       pixTitle: 'Pix Payment',
       pixBadge: '4.99% + 0.99% MP',
       cardTitle: 'Credit Card',
-      cardBadge: '4.99% + 3.99% MP',
+      cardBadge: '4.99% + from 3.99% MP',
       guestPaysLabel: 'Guest pays',
       youReceiveLabel: 'You receive net',
       securityLine: 'Funds settle straight into your account safely via',
@@ -972,7 +972,7 @@ const en: LandingDict = {
       items: [
         {
           q: 'Do I need to pay anything to create my registry?',
-          a: 'No! Creating, customizing your page with photos, and sharing the link with guests is 100% free (R$ 0) with no monthly fees. Fees apply only when a gift is confirmed (4.99% platform fee + 0.99% Pix or 3.99% card from Mercado Pago), and you choose in settings whether guests or parents cover it.',
+          a: 'No! Creating, customizing your page with photos, and sharing the link with guests is 100% free (R$ 0) with no monthly fees. Fees apply only when a gift is confirmed (4.99% platform fee + 0.99% Pix or starting at 3.99% card from Mercado Pago), and you choose in settings whether guests or parents cover it.',
         },
         {
           q: 'How and when does gift money reach my account?',
@@ -1165,7 +1165,7 @@ const es: LandingDict = {
     eyebrow: 'Costos transparentes',
     title: 'Gratis para crear. Solo pagas cuando recibes.',
     subtitle:
-      'Sin mensualidad. Cobramos 4,99% + costo de Mercado Pago (0,99% Pix o 3,99% tarjeta).',
+      'Sin mensualidad. Cobramos 4,99% + costo de Mercado Pago (0,99% Pix o desde 3,99% tarjeta).',
     freePrice: 'R$ 0',
     freeLabel: 'para crear y usar',
     guestTitle: 'Trasladar al invitado',
@@ -1443,7 +1443,7 @@ const es: LandingDict = {
       eyebrow: 'Precio y Transparencia',
       title: 'Gratis para crear. Solo pagas si recibes regalos.',
       subtitle:
-        'Sin mensualidad. Cobramos 4,99% + tarifa de Mercado Pago (0,99% Pix o 3,99% tarjeta).',
+        'Sin mensualidad. Cobramos 4,99% + tarifa de Mercado Pago (0,99% Pix o desde 3,99% tarjeta).',
       pillars: [
         {
           title: 'Gratis para crear',
@@ -1470,7 +1470,7 @@ const es: LandingDict = {
       pixTitle: 'Pago vía Pix',
       pixBadge: '4,99% + 0,99% MP',
       cardTitle: 'Tarjeta de Crédito',
-      cardBadge: '4,99% + 3,99% MP',
+      cardBadge: '4,99% + desde 3,99% MP',
       guestPaysLabel: 'Invitado paga',
       youReceiveLabel: 'Recibes neto',
       securityLine: 'El dinero llega directo a tu cuenta con seguridad por',
@@ -1484,7 +1484,7 @@ const es: LandingDict = {
       items: [
         {
           q: '¿Debo pagar algo para crear mi lista?',
-          a: '¡No! Crear, personalizar tu página con fotos y compartir el enlace con tus invitados es 100% gratis (R$ 0) y sin mensualidad. Solo aplica comisión cuando se confirma un regalo (4,99% de la plataforma + 0,99% Pix o 3,99% tarjeta de Mercado Pago), y en el panel eliges si la asume el invitado o los padres.',
+          a: '¡No! Crear, personalizar tu página con fotos y compartir el enlace con tus invitados es 100% gratis (R$ 0) y sin mensualidad. Solo aplica comisión cuando se confirma un regalo (4,99% de la plataforma + 0,99% Pix o desde 3,99% tarjeta de Mercado Pago), y en el panel eliges si la asume el invitado o los padres.',
         },
         {
           q: '¿Cómo y cuándo llega el dinero de los regalos a mi cuenta?',

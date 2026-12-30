@@ -38,7 +38,7 @@ const pt = {
     parentsNet: 'Repassado aos pais',
     netPayoutLabel: 'Cerca de 95,01% líquido',
     gatewayFee: 'Taxas Mercado Pago',
-    gatewayRatesLabel: 'Pix 0,99% · Cartão 3,99%',
+    gatewayRatesLabel: 'Pix 0,99% · Cartão a partir de 3,99%',
   },
   panels: {
     funnelTitle: 'Conversão de pedidos',
@@ -301,7 +301,7 @@ const en: AdminDict = {
     parentsNet: 'Paid out to parents',
     netPayoutLabel: 'About 95.01% net payout',
     gatewayFee: 'Mercado Pago fees',
-    gatewayRatesLabel: 'PIX 0.99% · Card 3.99%',
+    gatewayRatesLabel: 'PIX 0.99% · Card from 3.99%',
   },
   panels: {
     funnelTitle: 'Order conversion',
@@ -562,7 +562,7 @@ const es: AdminDict = {
     parentsNet: 'Transferido a los padres',
     netPayoutLabel: 'Cerca de 95,01% neto',
     gatewayFee: 'Comisiones Mercado Pago',
-    gatewayRatesLabel: 'PIX 0,99% · Tarjeta 3,99%',
+    gatewayRatesLabel: 'PIX 0,99% · Tarjeta desde 3,99%',
   },
   panels: {
     funnelTitle: 'Conversión de pedidos',

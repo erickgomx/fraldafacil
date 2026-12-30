@@ -39,7 +39,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Quanto custa criar a lista de chá de fraldas online?',
-    a: 'Criar, personalizar e compartilhar o link do seu chá é 100% gratuito e sem mensalidade. A tarifa (4,99% da plataforma + taxa do Mercado Pago de 0,99% no Pix ou 3,99% no cartão) só incide sobre presentes confirmados, e você decide se repassa ao convidado ou assume.',
+    a: 'Criar, personalizar e compartilhar o link do seu chá é 100% gratuito e sem mensalidade. A tarifa (4,99% da plataforma + taxa do Mercado Pago de 0,99% no Pix ou a partir de 3,99% no cartão) só incide sobre presentes confirmados, e você decide se repassa ao convidado ou assume.',
   },
 ] as const;
 

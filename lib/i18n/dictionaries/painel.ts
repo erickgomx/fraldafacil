@@ -401,7 +401,7 @@ const pt = {
     feesSection: {
       title: 'Quem paga as taxas?',
       subtitle:
-        'Todo pagamento tem a taxa da plataforma (4,99%) mais a tarifa do Mercado Pago (0,99% no Pix ou 3,99% no cartão). Escolha quem arca com esse custo:',
+        'Todo pagamento tem a taxa da plataforma (4,99%) mais a tarifa do Mercado Pago (0,99% no Pix ou a partir de 3,99% no cartão). Escolha quem arca com esse custo:',
       guestTitle: 'Convidado paga a taxa',
       recommendedBadge: 'Mais usado',
       guestBody:
@@ -852,7 +852,7 @@ const en: PainelDict = {
     feesSection: {
       title: 'Who covers the fees?',
       subtitle:
-        'Each payment includes the 4.99% platform fee plus Mercado Pago’s fee (0.99% Pix or 3.99% card). Choose who pays:',
+        'Each payment includes the 4.99% platform fee plus Mercado Pago’s fee (0.99% Pix or from 3.99% card). Choose who pays:',
       guestTitle: 'Guest pays the fee',
       recommendedBadge: 'Most common',
       guestBody:
@@ -1301,7 +1301,7 @@ const es: PainelDict = {
     feesSection: {
       title: '¿Quién paga las comisiones?',
       subtitle:
-        'Cada pago tiene la comisión de la plataforma (4,99%) más la tarifa de Mercado Pago (0,99% en Pix o 3,99% en tarjeta). Elige quién asume el costo:',
+        'Cada pago tiene la comisión de la plataforma (4,99%) más la tarifa de Mercado Pago (0,99% en Pix o desde 3,99% en tarjeta). Elige quién asume el costo:',
       guestTitle: 'El invitado paga la comisión',
       recommendedBadge: 'Más usado',
       guestBody:

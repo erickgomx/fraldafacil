@@ -41,7 +41,7 @@ const pt = {
       },
       {
         label: 'Taxa do Gateway de Pagamento (Mercado Pago):',
-        text: '0,99% para liquidações via Pix ou 3,99% para pagamentos no Cartão de Crédito.',
+        text: '0,99% para liquidações via Pix ou a partir de 3,99% para pagamentos no Cartão de Crédito.',
       },
     ],
     s3OptionsIntro: 'O organizador pode optar livremente nas configurações do painel por:',
@@ -203,7 +203,7 @@ const en: LegalDict = {
       },
       {
         label: 'Payment Gateway Fee (Mercado Pago):',
-        text: '0.99% for Pix settlements or 3.99% for Credit Card payments.',
+        text: '0.99% for Pix settlements or starting at 3.99% for Credit Card payments.',
       },
     ],
     s3OptionsIntro: 'In dashboard settings, the organizer may freely choose:',
@@ -363,7 +363,7 @@ const es: LegalDict = {
       },
       {
         label: 'Tarifa de Pasarela de Pago (Mercado Pago):',
-        text: '0,99% para pagos vía Pix o 3,99% para pagos con Tarjeta de Crédito.',
+        text: '0,99% para pagos vía Pix o desde 3,99% para pagos con Tarjeta de Crédito.',
       },
     ],
     s3OptionsIntro: 'En la configuración del panel, el organizador puede elegir libremente:',
